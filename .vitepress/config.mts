@@ -78,7 +78,12 @@ export default withMermaid(
             { text: '🤖 AI Agent Frameworks', link: '/guides/ai-research/ai_agent_frameworks_deep_dive' },
             { text: '📚 RAG Database Guide', link: '/guides/rag_database_guide' },
             { text: '🗄️ ORM Comparison Analysis', link: '/guides/orm_comparison_analysis' },
-            { text: '⚖️ Drizzle vs Prisma Verdict', link: '/guides/orm_drizzle_vs_prisma_verdict' }
+            { text: '⚖️ Drizzle vs Prisma Verdict', link: '/guides/orm_drizzle_vs_prisma_verdict' },
+            { text: '🏢 Số Hóa Doanh Nghiệp (Excel/VBA → Cloud)', link: '/guides/rea-research/enterprise_excel_vba_digital_transformation_roadmap' },
+            { text: '🔬 Nghiên Cứu REA AI', link: '/guides/rea-research/rea_research_report' },
+            { text: '⚖️ REA Deep Analysis & Debate', link: '/guides/rea-research/rea_deep_analysis_debate' },
+            { text: '🛠️ Cẩm Nang Thực Chiến REA', link: '/guides/rea-research/rea_practical_implementation_playbook' },
+            { text: '🛡️ Phòng Thủ Chống REA', link: '/guides/rea-research/anti-rea-defense-guide' }
           ]
         },
         {
@@ -173,6 +178,17 @@ export default withMermaid(
             { text: '🌐 SDP, ICE, STUN & TURN', link: '/guides/realtime/sdp_ice_stun_turn_architectures' },
             { text: '🔄 OT vs CRDT Deep Dive', link: '/guides/realtime/ot_crdt_deep_dive' },
             { text: '📊 Realtime RAG Database Guide', link: '/guides/realtime/rag_database_guide' }
+          ]
+        },
+        {
+          text: '🏢 Chuyển Đổi Số & Reverse Engineering AI',
+          collapsed: false,
+          items: [
+            { text: '🚀 Số Hóa Doanh Nghiệp (Excel/VBA → Đa Nền Tảng)', link: '/guides/rea-research/enterprise_excel_vba_digital_transformation_roadmap' },
+            { text: '🔬 Nghiên Cứu REA AI Tổng Quan', link: '/guides/rea-research/rea_research_report' },
+            { text: '⚖️ REA Deep Analysis & Debate (Antigravity)', link: '/guides/rea-research/rea_deep_analysis_debate' },
+            { text: '🛠️ Cẩm Nang Thực Chiến REA (Prompts & Playbook)', link: '/guides/rea-research/rea_practical_implementation_playbook' },
+            { text: '🛡️ Phòng Thủ Chống REA — 6 Layer Defense', link: '/guides/rea-research/anti-rea-defense-guide' },
           ]
         },
         {

@@ -292,3 +292,15 @@ Dành cho kỹ sư thiết kế và nhà đầu tư hệ thống điện mặt t
 |---|---|:---:|
 | [🔍 ORM Comparison Analysis (Merged Final)](/guides/orm_comparison_analysis) | So sánh toàn diện 6 ORM (Prisma, Drizzle, Kysely, Knex, TypeORM, MikroORM), benchmark performance, type safety, query capabilities, Decision Matrix trọng số 150 điểm, schema migration guide Prisma → Drizzle, và stack công nghệ final. | `Toàn Diện` |
 | [⚖️ Drizzle vs Prisma — Verdict & Deep Debate](/guides/orm_drizzle_vs_prisma_verdict) | Phân tích sâu 4 tiêu chí trọng tâm (Performance, Complex Query, Stored Procedure, Dễ phát triển), 12-round head-to-head, weighted scoring 103/130 vs 74/130, và khuyến nghị cuối cùng cho dự án EduMathMind. | `Verdict` |
+
+---
+
+### 9. 🏢 Chuyển Đổi Số Doanh Nghiệp & Reverse Engineering AI (REA)
+
+| Bài Viết | Trọng Tâm Nghiên Cứu | Phân Loại |
+|---|---|:---:|
+| [🚀 Số Hóa Doanh Nghiệp: Từ Excel/VBA Sang Đa Nền Tảng](/guides/rea-research/enterprise_excel_vba_digital_transformation_roadmap) | Bóc tách logic VBA/UserForm, xử lý rào cản nhị phân/mật khẩu bằng REA, Clean-Room Architecture (Web, Mobile, Desktop), số hóa hợp đồng & pháp lý bằng RAG, lộ trình chuyển đổi zero-risk. | `Chiến Lược` |
+| [🔬 Nghiên Cứu Reverse Engineering AI (REA)](/guides/rea-research/rea_research_report) | Nghiên cứu SOTA các giải pháp REA (morluto/rea, Open-ReverseLab, GhidraMCP, LLM4Decompile), so sánh 12 tiêu chí, tích hợp agentic loop. | `Chuyên Sâu` |
+| [⚖️ Deep Analysis & Debate: REA cho Antigravity IDE](/guides/rea-research/rea_deep_analysis_debate) | Phân tích chi tiết 207 MCP tools I/O format, so sánh REA Full vs LeanREA vs Behavioral RE, 4 vòng debate và khuyến nghị kiến trúc Subagent cách ly. | `Chuyên Sâu` |
+| [🛠️ Cẩm Nang Thực Chiến REA: Hướng Dẫn & Prompts](/guides/rea-research/rea_practical_implementation_playbook) | Hướng dẫn vận hành chi tiết, thư viện prompt mẫu chuẩn hóa và kịch bản thực tế cho 4 trường phái: LeanREA, REA Full, Open-ReverseLab và Behavioral RE. | `Thực Chiến` |
+| [🛡️ Phòng Thủ Chống REA — 6 Layer Defense](/guides/rea-research/anti-rea-defense-guide) | Mô hình Defense-in-Depth 6 lớp: API Hardening, Client-Side Protection, Anti-Bot, Runtime Hardening, Crypto Defense, Monitoring. Code mẫu NestJS/Express/Docker. | `Thực Chiến` |
