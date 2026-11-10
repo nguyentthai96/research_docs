@@ -15,6 +15,14 @@ graph TD
     Guides --> AI["🤖 AI & Graph Mining"]
     Guides --> RAG["📚 RAG & Vector DB"]
     Guides --> ORM["🗄️ ORM & Database"]
+    Guides --> REA["🏢 Digital Transformation & REA"]
+    
+    REA --> REAIndex["📂 REA Research Hub<br/>(5 tài liệu, Blog Public)"]
+    REAIndex --> Enterprise["Số Hóa Doanh Nghiệp Excel/VBA<br/>(Clean-Room, Multi-platform, RAG)"]
+    REAIndex --> REAReport["Nghiên Cứu REA AI<br/>(SOTA Reverse Engineering AI Tools)"]
+    REAIndex --> READebate["Deep Analysis & Debate REA<br/>(LeanREA vs Full REA, 12 Criteria)"]
+    REAIndex --> AntiREA["Phòng Thủ Chống REA<br/>(6 Layer Defense-in-Depth)"]
+    REAIndex --> REAPlaybook["Cẩm Nang Thực Chiến REA<br/>(Prompts & Quy Trình 4 Trường Phái)"]
     
     Scaling --> ScalingGuide["System Scaling & Performance Guide<br/>(10K - 1B Users, Latency, Caching, DB)"]
     Scaling --> RustGuide["Rust Zero to Hero Guide<br/>(Memory, Concurrency, Async, Tokio)"]
@@ -101,3 +109,20 @@ Phân tích, so sánh và đánh giá các ORM/Query Builder trong hệ sinh th�
 |---|---|:---:|:---:|
 | **ORM Comparison Analysis (Merged Final)** | So sánh toàn diện 6 ORM (Prisma, Drizzle, Kysely, Knex, TypeORM, MikroORM), Decision Matrix trọng số 150 điểm, code examples thực tế EduMathMind, schema migration guide. | `Toàn Diện` | [Đọc ngay →](./orm_comparison_analysis) |
 | **Drizzle vs Prisma — Verdict & Deep Debate** | Phân tích sâu 4 tiêu chí trọng tâm (Performance, Complex Query, Stored Procedure, Dễ phát triển), 12-round head-to-head, weighted scoring, khuyến nghị cuối cùng. | `Chuyên Sâu` | [Đọc ngay →](./orm_drizzle_vs_prisma_verdict) |
+
+---
+
+## 6. 🏢 Chuyển Đổi Số Doanh Nghiệp & Reverse Engineering AI (REA)
+
+> 📂 **Đã tổ chức thành bộ tài liệu chuyên đề riêng** — [Xem REA Research Hub →](./rea-research/README.md)
+
+Chiến lược hiện đại hóa hệ thống legacy (Excel/VBA, p-code, DLL, ODBC) sang kiến trúc phần mềm đa nền tảng hiện đại, nghiên cứu công nghệ Reverse Engineering AI, và phòng thủ chống REA:
+
+| Tài Liệu | Trọng Tâm Kiến Trúc | Cấp Độ | Liên Kết |
+|---|---|:---:|:---:|
+| **📂 REA Research Hub (Index)** | Tổng mục lục 5 tài liệu REA, lộ trình đọc khuyến nghị, key takeaways, blog kinh nghiệm public. | `Tổng Quan` | [Đọc ngay →](./rea-research/README.md) |
+| **Số Hóa Doanh Nghiệp: Từ Excel/VBA Sang Đa Nền Tảng** | Bóc tách logic VBA/UserForm, xử lý rào cản nhị phân/mật khẩu bằng REA, Clean-Room Architecture (Web, Mobile, Desktop), số hóa hợp đồng & pháp lý bằng RAG, lộ trình chuyển đổi zero-risk. | `Chiến Lược` | [Đọc ngay →](./rea-research/enterprise_excel_vba_digital_transformation_roadmap) |
+| **Nghiên Cứu Reverse Engineering AI (REA)** | Nghiên cứu SOTA các giải pháp REA (morluto/rea, Open-ReverseLab, GhidraMCP, LLM4Decompile), so sánh 12 tiêu chí, tích hợp agentic loop. | `Chuyên Sâu` | [Đọc ngay →](./rea-research/rea_research_report) |
+| **Deep Analysis & Debate: REA cho Antigravity IDE** | Phân tích chi tiết 207 MCP tools I/O format, so sánh REA Full vs LeanREA vs Behavioral RE, 4 vòng debate và khuyến nghị kiến trúc Subagent cách ly. | `Chuyên Sâu` | [Đọc ngay →](./rea-research/rea_deep_analysis_debate) |
+| **Cẩm Nang Thực Chiến REA: Hướng Dẫn & Prompts Mẫu** | Hướng dẫn vận hành chi tiết, thư viện prompt mẫu chuẩn hóa và kịch bản thực tế cho 4 trường phái: LeanREA, REA Full, Open-ReverseLab và Behavioral RE. | `Thực Chiến` | [Đọc ngay →](./rea-research/rea_practical_implementation_playbook) |
+| **🛡️ Phòng Thủ Chống REA — 6 Layer Defense** | Mô hình Defense-in-Depth 6 lớp: API Hardening, Client-Side Protection, Anti-Bot, Runtime Hardening, Crypto Defense, Monitoring. Code mẫu NestJS/Express/Docker. | `Thực Chiến` | [Đọc ngay →](./rea-research/anti-rea-defense-guide) |
