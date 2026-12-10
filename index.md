@@ -10,6 +10,9 @@ hero:
       text: 🗺️ Khám Phá Bản Đồ Tri Thức
       link: "#ban-do-tri-thuc"
     - theme: alt
+      text: 🎓 Cẩm Nang Senior / Tech Lead
+      link: /guides/software-engineer-senior-tech-lead-handbook
+    - theme: alt
       text: 🚀 Bắt Đầu Đọc Tài Liệu
       link: /guides/system-scaling-performance-guide
     - theme: alt
@@ -20,6 +23,10 @@ hero:
       link: https://github.com/nguyentthai96/research_docs
 
 features:
+  - icon: 🎓
+    title: Cẩm Nang Senior / Tech Lead
+    details: Tổng hợp toàn diện 12 trụ cột ôn tập Software Engineer → Senior → Technical Lead, Trade-offs, bẫy production, 25 Q&A thực chiến và Cheat Sheet 60 giây.
+    link: /guides/software-engineer-senior-tech-lead-handbook
   - icon: 🚀
     title: System Scaling & Performance
     details: Các chỉ số TPS/QPS/RPS/IOPS, phân vị Latency P50-P99.9, kiến trúc qua các mốc 10K đến 1B users và chiến lược caching/sharding thực chiến.
@@ -115,9 +122,15 @@ graph TD
 
 ## 🧭 Lộ Trình Đọc Gợi Ý (Curated Learning Paths)
 
-Tùy theo mục tiêu nghiên cứu và vai trò kỹ thuật, bạn có thể tham khảo một trong 4 lộ trình sau:
+Tùy theo mục tiêu nghiên cứu và vai trò kỹ thuật, bạn có thể tham khảo một trong 5 lộ trình sau:
 
 ::: tabs
+== 🎓 Lộ Trình Ôn Tập Senior / Tech Lead
+Dành cho kỹ sư ôn tập toàn diện kiến trúc, vận hành production và phỏng vấn cấp độ Senior / Technical Lead:
+1. **Cẩm nang tổng hợp 12 trụ cột:** [Cẩm Nang Ôn Tập Senior / Tech Lead](/guides/software-engineer-senior-tech-lead-handbook) (CS/Concurrency, OOP/SOLID/GoF, DB/ORM, Redis, Messaging, Distributed Systems, Security, K8s/SRE, Leadership & 25 Q&A)
+2. **Nền tảng thiết kế:** [OOP Principles](/oop-principles/) → [SOLID Principles](/solid-principles/) → [23 GoF Design Patterns](/design-patterns/)
+3. **Scaling, Cache & Messaging:** [System Scaling & Performance](/guides/system-scaling-performance-guide) → [Redis Deep Dive](/guides/redis_deep_dive) → [Message Queue, Broker & Spring Boot](/guides/message-queue-broker-architecture-guide)
+4. **Kiến trúc phân tán & Saga:** [Microservices 1M TPS](/papers/ARCHITECTURE_microservice_1M_TPS_multi_domain) → [Spring Cloud, K8s, Istio & Temporal](/papers/ANALYSIS_spring_cloud_k8s_istio_temporal_ecosystem) → [Temporal Saga vs Spring](/papers/RESEARCH_temporal_saga_vs_spring_ecosystem)
 == 🚀 Lộ Trình 1: Backend & Distributed Systems Architect
 Dành cho kỹ sư backend muốn làm chủ kiến trúc chịu tải cao và hệ thống phân tán:
 1. **Nền tảng hướng đối tượng:** [OOP Principles](/oop-principles/) → [SOLID Principles](/solid-principles/) → [23 GoF Design Patterns](/design-patterns/)
@@ -152,6 +165,14 @@ Dành cho kỹ sư thiết kế và nhà đầu tư hệ thống điện mặt t
 ---
 
 ## 📚 Bản Đồ Chỉ Mục Chi Tiết Theo Nội Dung (Full Topic Directory)
+
+### 0. 🎓 Cẩm Nang Ôn Tập Tổng Hợp (Senior / Technical Lead)
+
+| Bài Viết | Trọng Tâm Nghiên Cứu | Phân Loại |
+|---|---|:---:|
+| [🎓 Cẩm Nang Ôn Tập Software Engineer → Senior → Technical Lead](/guides/software-engineer-senior-tech-lead-handbook) | Tổng hợp toàn diện 12 trụ cột: CS/Concurrency & Runtime, OOP/SOLID/GoF, DB/MVCC/ORM, Redis Caching, Kafka/RabbitMQ/Outbox, Distributed Systems 1M+ TPS, Networking/API, Security Defense-in-Depth, K8s/SRE/Observability, Testing/Frontend/Realtime/AI-RAG, Leadership (ADR/RFC/Tech Debt) & 25 Q&A thực chiến (tích hợp đọc TTS trên web). | `Master Guide` |
+
+---
 
 ### 1. 🚀 System Engineering & Scaling
 

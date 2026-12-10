@@ -10,6 +10,7 @@
 graph TD
     Guides["🧭 Engineering Guides"]
     
+    Guides --> Handbook["🎓 Cẩm Nang Senior / Tech Lead<br/>(12 Trụ Cột, Trade-offs, 25 Q&A)"]
     Guides --> Scaling["🚀 Scaling & Systems"]
     Guides --> Realtime["⚡ Realtime & WebRTC"]
     Guides --> AI["🤖 AI & Graph Mining"]
@@ -46,8 +47,16 @@ graph TD
 
     classDef default fill:#1e1e2e,stroke:#3b4252,stroke-width:1px,color:#eceff4;
     classDef highlight fill:#2e3440,stroke:#88c0d0,stroke-width:2px,color:#88c0d0;
-    class ScalingGuide,MQGuide,RustGuide,WebRTC,AIAgents,RAGGuide,ORMCompare highlight;
+    class Handbook,ScalingGuide,MQGuide,RustGuide,WebRTC,AIAgents,RAGGuide,ORMCompare highlight;
 ```
+
+---
+
+## 0. 🎓 Cẩm Nang Ôn Tập Tổng Hợp (Senior / Technical Lead)
+
+| Tài Liệu | Trọng Tâm Kiến Trúc | Cấp Độ | Liên Kết |
+|---|---|:---:|:---:|
+| **Cẩm Nang Ôn Tập Software Engineer → Senior → Technical Lead** | Tổng hợp toàn diện 12 trụ cột: CS/Concurrency & Runtime, OOP/SOLID/GoF, DB/MVCC/ORM, Redis Caching, Kafka/RabbitMQ/Outbox, Distributed Systems 1M+ TPS, Networking/API, Security Defense-in-Depth, K8s/SRE/Observability, Testing/Frontend/Realtime/AI-RAG, Leadership (ADR/RFC/Tech Debt) & 25 Q&A thực chiến. | `Senior / Lead` | [Đọc ngay →](./software-engineer-senior-tech-lead-handbook) |
 
 ---
 

@@ -72,6 +72,7 @@ export default withMermaid(
           text: 'Guides & Scaling',
           items: [
             { text: '🧭 Tất Cả Guides (Hub)', link: '/guides/' },
+            { text: '🎓 Cẩm Nang Ôn Tập Senior / Tech Lead', link: '/guides/software-engineer-senior-tech-lead-handbook' },
             { text: '🚀 System Scaling & Performance', link: '/guides/system-scaling-performance-guide' },
             { text: '📨 Message Queue, Broker & Spring Boot', link: '/guides/message-queue-broker-architecture-guide' },
             { text: '🦀 Rust Zero to Hero Guide', link: '/guides/rust_zero_to_hero_guide' },
@@ -130,6 +131,7 @@ export default withMermaid(
           collapsed: false,
           items: [
             { text: '🏠 Trang Chủ', link: '/' },
+            { text: '🎓 Cẩm Nang Ôn Tập Senior / Tech Lead', link: '/guides/software-engineer-senior-tech-lead-handbook' },
             { text: '🧭 Engineering Guides Hub', link: '/guides/' },
             { text: '🏛️ Distributed Systems & Papers Hub', link: '/papers/' }
           ]
