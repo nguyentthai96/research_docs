@@ -124,7 +124,7 @@ Dành cho kỹ sư backend muốn làm chủ kiến trúc chịu tải cao và h
 2. **Kỹ nghệ Scaling:** [System Scaling & Performance Guide](/guides/system-scaling-performance-guide) (nắm vững Latency P50-P99.9, RPS, Caching, DB Sharding)
 3. **Lập trình hệ thống:** [Rust Zero to Hero Guide](/guides/rust_zero_to_hero_guide)
 4. **Kiến trúc quy mô siêu lớn:** [Microservices 1M TPS Multi-Domain](/papers/ARCHITECTURE_microservice_1M_TPS_multi_domain)
-5. **Messaging & Đồng thuận phân tán:** [Apache Kafka Zero to Advanced](/papers/RESEARCH_kafka_zero_to_advanced) → [ZooKeeper 1B TPS](/papers/ANALYSIS_zookeeper_spring_ecosystem_1B_TPS) → [Nacos Deep Dive](/papers/RESEARCH_nacos_deep_dive)
+5. **Messaging & Đồng thuận phân tán:** [Message Queue, Broker, RabbitMQ, Kafka & Spring Boot](/guides/message-queue-broker-architecture-guide) → [Apache Kafka Zero to Advanced](/papers/RESEARCH_kafka_zero_to_advanced) → [ZooKeeper 1B TPS](/papers/ANALYSIS_zookeeper_spring_ecosystem_1B_TPS) → [Nacos Deep Dive](/papers/RESEARCH_nacos_deep_dive)
 6. **Điều phối giao dịch:** [Temporal Saga vs Spring Ecosystem](/papers/RESEARCH_temporal_saga_vs_spring_ecosystem)
 == ⚡ Lộ Trình 2: Realtime Streaming & Collaboration Engineer
 Dành cho kỹ sư phát triển hạ tầng thoại, video, streaming và soạn thảo cộng tác thời gian thực:
@@ -174,6 +174,7 @@ Dành cho kỹ sư thiết kế và nhà đầu tư hệ thống điện mặt t
 | [☁️ Spring Cloud, K8s, Istio & Temporal Ecosystem](/papers/ANALYSIS_spring_cloud_k8s_istio_temporal_ecosystem) | Bức tranh tích hợp toàn diện: Container Orchestration (K8s), Service Mesh (Istio), Spring Cloud microservices và Workflow Engine (Temporal). | `Analysis` |
 | [🦁 ZooKeeper Ecosystem 1B TPS](/papers/ANALYSIS_zookeeper_spring_ecosystem_1B_TPS) | Kiến trúc cụm ZooKeeper chịu tải 1 tỷ truy vấn/ngày kết hợp hệ sinh thái Spring Boot: Quorum sizing, Cache sync, Read replicas. | `Analysis` |
 | [📬 Apache Kafka Zero to Advanced](/papers/RESEARCH_kafka_zero_to_advanced) | Cẩm nang Kafka chuyên sâu: Broker architecture, Partition log, Consumer group rebalance, Exactly-once semantics, Production tuning. | `Deep Research` |
+| [📨 Message Queue, Broker, AMQP, RabbitMQ, Kafka & Spring Boot](/guides/message-queue-broker-architecture-guide) | Phân biệt Queue vs Broker, AMQP vs RabbitMQ vs Kafka, ACK/NACK & 4 cơ chế thay thế, lộ trình 6 bước tự build Broker, cấu hình hay sai/bảo mật/hiệu năng Spring Boot & câu hỏi phỏng vấn Senior. | `Guide` |
 | [🔬 Nghiên Cứu Apache ZooKeeper](/papers/RESEARCH_apache_zookeeper) | Thuật toán đồng thuận Zab, cấu trúc dữ liệu znode, Watcher notification, cơ chế bầu chọn Leader và giải pháp chống Split-brain. | `Deep Research` |
 | [📘 Hướng Dẫn ZooKeeper + Spring Boot](/papers/GUIDE_zookeeper_spring_boot) | Thực hành kết nối ZooKeeper qua Apache Curator, cấu hình Distributed Lock, Leader Election và đăng ký dịch vụ trong Spring Boot. | `Guide` |
 | [🌐 Alibaba Nacos Deep Dive](/papers/RESEARCH_nacos_deep_dive) | Phân tích sâu Alibaba Nacos: Cơ chế Service Discovery (Raft/Distro protocol), Dynamic Config Management và so sánh với Eureka/Consul. | `Deep Research` |

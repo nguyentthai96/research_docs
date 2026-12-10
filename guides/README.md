@@ -25,6 +25,7 @@ graph TD
     REAIndex --> REAPlaybook["Cẩm Nang Thực Chiến REA<br/>(Prompts & Quy Trình 4 Trường Phái)"]
     
     Scaling --> ScalingGuide["System Scaling & Performance Guide<br/>(10K - 1B Users, Latency, Caching, DB)"]
+    Scaling --> MQGuide["Message Queue, Broker & Spring Boot<br/>(AMQP, RabbitMQ, Kafka, ACK/NACK, Tuning)"]
     Scaling --> RustGuide["Rust Zero to Hero Guide<br/>(Memory, Concurrency, Async, Tokio)"]
     
     Realtime --> WebRTC["WebRTC Deep Dive<br/>(Signaling, PeerConnection, Media)"]
@@ -45,7 +46,7 @@ graph TD
 
     classDef default fill:#1e1e2e,stroke:#3b4252,stroke-width:1px,color:#eceff4;
     classDef highlight fill:#2e3440,stroke:#88c0d0,stroke-width:2px,color:#88c0d0;
-    class ScalingGuide,RustGuide,WebRTC,AIAgents,RAGGuide,ORMCompare highlight;
+    class ScalingGuide,MQGuide,RustGuide,WebRTC,AIAgents,RAGGuide,ORMCompare highlight;
 ```
 
 ---
@@ -57,6 +58,7 @@ Các tài liệu nghiên cứu và cẩm nang thực chiến về hiệu năng, 
 | Tài Liệu | Trọng Tâm Kiến Trúc | Cấp Độ | Liên Kết |
 |---|---|:---:|:---:|
 | **System Scaling & Performance Guide** | Phân tích TPS/QPS/RPS/IOPS, phân vị Latency P50-P99.9, kiến trúc qua các mốc 10K → 500K → 1M → 10M → 1B Users, Caching & DB Sharding. | `Nâng Cao` | [Đọc ngay →](./system-scaling-performance-guide) |
+| **Message Queue, Broker, RabbitMQ, Kafka & Spring Boot** | Phân biệt Queue vs Broker, AMQP vs RabbitMQ vs Kafka, ACK/NACK & 4 cơ chế thay thế, lộ trình 6 bước tự build Broker, cấu hình hay sai/bảo mật/hiệu năng Spring Boot & câu hỏi phỏng vấn Tech Lead. | `Senior / Lead` | [Đọc ngay →](./message-queue-broker-architecture-guide) |
 | **Rust Zero to Hero Guide** | Lập trình hệ thống hiệu năng cao, Ownership/Borrowing, Concurrency không data-race, Async runtime Tokio. | `Từ Đầu → Pro` | [Đọc ngay →](./rust_zero_to_hero_guide) |
 
 ---
