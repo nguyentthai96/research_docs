@@ -1,7 +1,7 @@
 ---
 name: infinite-gratitude
-description: Multi-agent research that keeps bringing gifts back — like cats! Dispatch multiple agents to research a topic in parallel, compile findings, and iterate on new discoveries.
-argument-hint: "<topic>" [--depth quick|normal|deep] [--agents 1-10]
+description: "Multi-agent research that keeps bringing gifts back — like cats! Dispatch multiple agents to research a topic in parallel, compile findings, and iterate on new discoveries.
+argument-hint: \"<topic>\" [--depth quick|normal|deep] [--agents 1-10]"
 ---
 
 # Infinite Gratitude 🐾
