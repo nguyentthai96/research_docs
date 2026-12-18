@@ -9,6 +9,7 @@
     "docs:build": "vitepress build",
     "docs:preview": "vitepress preview",
     "tts:proxy": "node server/edge-tts-proxy.mjs",
+    "audio:build": "cd scripts/audio_pipeline && uv run python -m audio_pipeline.cli",
     "dev": "npm run tts:proxy & npm run docs:dev"
   },
   "keywords": [
@@ -29,7 +30,9 @@
   },
   "dependencies": {
     "@realtimex/piper-tts-web": "^1.1.1",
+    "@soundtouchjs/audio-worklet": "^2.1.1",
     "edge-tts-universal": "^1.0.6",
-    "kokoro-js": "^1.2.1"
+    "kokoro-js": "^1.2.1",
+    "ogg-opus-decoder": "^1.7.5"
   }
 }

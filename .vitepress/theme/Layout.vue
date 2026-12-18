@@ -10,11 +10,15 @@ const { Layout } = DefaultTheme
 <template>
   <Layout>
     <template #sidebar-nav-before>
-      <SidebarToggle />
-      <SidebarAutoCollapse />
+      <ClientOnly>
+        <SidebarToggle />
+        <SidebarAutoCollapse />
+      </ClientOnly>
     </template>
     <template #doc-after>
-      <TTSPlayer />
+      <ClientOnly>
+        <TTSPlayer />
+      </ClientOnly>
     </template>
   </Layout>
 </template>

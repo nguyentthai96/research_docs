@@ -14,7 +14,17 @@ import { expandAbbreviations } from '../../tts/preprocessing/tech-dictionary';
 import { handleBilingualText } from '../../tts/preprocessing/bilingual-handler';
 import { normalizeVietnamese } from '../../tts/preprocessing/normalizer';
 import { injectSSML, toPlainTextWithPauses } from '../../tts/preprocessing/ssml-injector';
-import type { PlaybackState, TTSVoice, TextSegment } from '../../tts/types';
+import { loadAudioManifest, normalizePageSlug } from '../../tts/streaming/range-streamer';
+import { PrebakedStreamController } from '../../tts/streaming/worklet-player';
+import type {
+  ArticleAudioEntry,
+  PlaybackState,
+  TextSegment,
+  TimestampCue,
+  TTSVoice,
+} from '../../tts/types';
+
+/// <reference types="vite/client" />
 
 // === State ===
 const state = ref<PlaybackState>('idle');
@@ -29,6 +39,15 @@ const cacheStats = ref({ count: 0, totalSizeMB: 0 });
 const isMinimized = ref(false);
 const audioCurrentTime = ref(0);
 const audioDuration = ref(0);
+
+// === Pre-baked Streaming State (Schema v2.1) ===
+const prebakedMode = ref(false);
+const manifestBaseUrl = ref('/research_docs/audio');
+const prebakedArticle = ref<ArticleAudioEntry | null>(null);
+const selectedPartIndex = ref(0);
+const activeCue = ref<TimestampCue | null>(null);
+let streamController: PrebakedStreamController | null = null;
+let lastHighlightedBlockId: string | null = null;
 
 // === VitePress ===
 const { page, isDark } = useData();
@@ -77,23 +96,62 @@ onMounted(async () => {
     cacheStats.value = await cache.getStats();
   } catch {}
 
-  // Register keyboard shortcuts
+  // Register keyboard shortcuts & click-to-seek on pre-baked blocks
   document.addEventListener('keydown', handleKeydown);
+  document.addEventListener('click', handleDocBlockClick);
+  await refreshPrebakedForPage();
 });
 
 onUnmounted(() => {
   stop();
   document.removeEventListener('keydown', handleKeydown);
+  document.removeEventListener('click', handleDocBlockClick);
   if (animationFrameId) cancelAnimationFrame(animationFrameId);
 });
 
 // Reset when page changes
-watch(() => page.value.relativePath, () => {
+watch(() => page.value.relativePath, async () => {
   stop();
   segments = [];
   preloadedAudio.clear();
   currentSegmentIndex.value = -1;
+  selectedPartIndex.value = 0;
+  await refreshPrebakedForPage();
 });
+
+async function refreshPrebakedForPage() {
+  if (typeof window === 'undefined') return;
+  const manifest = await loadAudioManifest();
+  const slug = normalizePageSlug(page.value.relativePath || '');
+  const entry = manifest?.articles?.[slug] || null;
+  if (entry && entry.parts && entry.parts.length > 0) {
+    prebakedArticle.value = entry;
+    manifestBaseUrl.value = manifest?.baseUrl || '/research_docs/audio';
+    prebakedMode.value = true;
+    const part = entry.parts[selectedPartIndex.value] || entry.parts[0];
+    audioDuration.value = (part?.durationMs || 0) / 1000;
+    currentEngine.value = 'prebaked-opus';
+  } else {
+    prebakedArticle.value = null;
+    prebakedMode.value = false;
+    audioDuration.value = 0;
+  }
+}
+
+function handleDocBlockClick(e: MouseEvent) {
+  if (!prebakedMode.value || !streamController) return;
+  if (state.value !== 'playing' && state.value !== 'paused') return;
+  const target = e.target as HTMLElement | null;
+  if (!target || target.closest('a, button, code, pre, summary, input, select')) return;
+  const blockEl = target.closest('.vp-doc [data-tts-block]') as HTMLElement | null;
+  const blockId = blockEl?.getAttribute('data-tts-block');
+  if (!blockId) return;
+  const cues = streamController.partTimestamps?.cues || [];
+  const cue = cues.find((c) => c.blockId === blockId);
+  if (cue) {
+    void streamController.seek(cue.startMs);
+  }
+}
 
 // === Available voices ===
 const availableVoices = computed(() => router.getAllVoices());
@@ -117,11 +175,34 @@ watch(selectedVoice, (newVoice, oldVoice) => {
 
 // === Progress ===
 const progress = computed(() => {
+  if (prebakedMode.value && audioDuration.value > 0) {
+    return Math.min(100, Math.round((audioCurrentTime.value / audioDuration.value) * 100));
+  }
   if (totalSegments.value === 0) return 0;
   return Math.round(((currentSegmentIndex.value + 1) / totalSegments.value) * 100);
 });
 
+function formatClock(totalSec: number): string {
+  const s = Math.max(0, Math.floor(totalSec));
+  const m = Math.floor(s / 60);
+  const rem = s % 60;
+  return `${m}:${String(rem).padStart(2, '0')}`;
+}
+
 const progressLabel = computed(() => {
+  if (prebakedMode.value && prebakedArticle.value) {
+    if (state.value === 'idle') {
+      const partInfo = prebakedArticle.value.partCount > 1 ? ` (Phần ${selectedPartIndex.value + 1}/${prebakedArticle.value.partCount})` : '';
+      return `🎧 Sẵn sàng phát HD Song ngữ${partInfo}`;
+    }
+    if (state.value === 'loading') return '⏳ Đang tải stream Opus...';
+    if (state.value === 'error') return `❌ ${error.value}`;
+    if (activeCue.value?.type === 'intro_dialogue' || activeCue.value?.blockId === null) {
+      return '🎙️ Giới thiệu Podcast (2 giọng · Anh Khôi & Mai Anh)';
+    }
+    const spLabel = activeCue.value?.speaker === 'male_host' ? 'Nam · Heading/Tóm tắt' : 'Nữ · Nội dung';
+    return `🎧 ${spLabel} (${formatClock(audioCurrentTime.value)} / ${formatClock(audioDuration.value)})`;
+  }
   if (state.value === 'idle') return '🔊 Nhấn Play để nghe bài viết';
   if (state.value === 'loading') return '⏳ Đang chuẩn bị...';
   if (state.value === 'error') return `❌ ${error.value}`;
@@ -131,6 +212,7 @@ const progressLabel = computed(() => {
 
 const engineBadge = computed(() => {
   const badges: Record<string, { label: string; color: string; glow: string }> = {
+    'prebaked-opus': { label: '🎧 VieNeu HD Opus', color: '#003171', glow: 'rgba(0,49,113,0.35)' },
     'edge-tts':    { label: '☁️ Edge TTS',    color: '#0078d4', glow: 'rgba(0,120,212,0.3)' },
     'vieneu':      { label: '🏆 VieNeu',      color: '#e91e63', glow: 'rgba(233,30,99,0.3)' },
     'kokoro-js':   { label: '🎙️ Kokoro',     color: '#ff9800', glow: 'rgba(255,152,0,0.3)' },
@@ -143,6 +225,10 @@ const engineBadge = computed(() => {
 
 // Estimated reading time
 const estimatedTime = computed(() => {
+  if (prebakedMode.value && audioDuration.value > 0) {
+    const mins = Math.max(1, Math.ceil(audioDuration.value / (60 * speed.value)));
+    return `~${mins} phút`;
+  }
   if (totalSegments.value === 0) return '';
   const totalChars = segments.reduce((sum, s) => sum + s.text.length, 0);
   const charsPerMin = 250 * speed.value; // ~250 chars/min for Vietnamese
@@ -151,7 +237,82 @@ const estimatedTime = computed(() => {
 });
 
 // === Actions ===
+async function startPrebakedPart(partIndex: number, startMs = 0) {
+  const entry = prebakedArticle.value;
+  if (!entry || !entry.parts[partIndex]) return;
+  const part = entry.parts[partIndex];
+
+  if (streamController) {
+    streamController.dispose();
+    streamController = null;
+  }
+
+  state.value = 'loading';
+  error.value = '';
+  currentEngine.value = 'prebaked-opus';
+  audioDuration.value = part.durationMs / 1000;
+  audioCurrentTime.value = startMs / 1000;
+  activeCue.value = null;
+
+  streamController = new PrebakedStreamController(manifestBaseUrl.value, part, cache, {
+    onBuffering: (loading) => {
+      if (loading && state.value === 'idle') state.value = 'loading';
+    },
+    onTimeUpdate: (timeMs, cue) => {
+      audioCurrentTime.value = timeMs / 1000;
+      activeCue.value = cue;
+      syncPrebakedHighlight(cue);
+    },
+    onEnded: () => {
+      if (entry.parts[partIndex + 1]) {
+        selectedPartIndex.value = partIndex + 1;
+        void startPrebakedPart(partIndex + 1, 0);
+      } else {
+        stop();
+      }
+    },
+    onError: (err) => {
+      console.warn('[TTSPlayer] Prebaked stream fallback to EngineRouter:', err.message);
+      prebakedMode.value = false;
+      streamController?.dispose();
+      streamController = null;
+    },
+  });
+
+  await streamController.init();
+  await streamController.play(startMs, speed.value);
+  state.value = 'playing';
+}
+
+function syncPrebakedHighlight(cue: TimestampCue | null) {
+  const nextId = cue?.blockId || null;
+  if (nextId === lastHighlightedBlockId) return;
+  lastHighlightedBlockId = nextId;
+  unhighlightAll();
+  if (!nextId) return; // intro_dialogue (`blockId: null`) never highlights or scrolls DOM
+  const el = document.querySelector(`.vp-doc [data-tts-block="${nextId}"]`) as HTMLElement | null;
+  if (el) {
+    el.classList.add('tts-reading');
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+}
+
 async function play() {
+  if (prebakedMode.value && prebakedArticle.value) {
+    if (state.value === 'paused' && streamController) {
+      await streamController.resume();
+      state.value = 'playing';
+      return;
+    }
+    try {
+      await startPrebakedPart(selectedPartIndex.value, 0);
+      return;
+    } catch {
+      // Fall through cleanly to EngineRouter live synthesis when Range/Wasm fails
+      prebakedMode.value = false;
+    }
+  }
+
   if (state.value === 'paused' && audioElement) {
     audioElement.play();
     state.value = 'playing';
@@ -355,7 +516,12 @@ function playAudio(blob: Blob, segmentIndex: number): Promise<void> {
   });
 }
 
-function pause() {
+async function pause() {
+  if (prebakedMode.value && streamController && state.value === 'playing') {
+    await streamController.pause();
+    state.value = 'paused';
+    return;
+  }
   if (audioElement && state.value === 'playing') {
     audioElement.pause();
     state.value = 'paused';
@@ -364,6 +530,14 @@ function pause() {
 }
 
 function stop() {
+  if (streamController) {
+    streamController.dispose();
+    streamController = null;
+  }
+  activeCue.value = null;
+  lastHighlightedBlockId = null;
+  audioCurrentTime.value = 0;
+
   if (audioElement) {
     audioElement.pause();
     URL.revokeObjectURL(audioElement.src);
@@ -378,6 +552,13 @@ function stop() {
 }
 
 function skipForward() {
+  if (prebakedMode.value && streamController?.partTimestamps) {
+    const cues = streamController.partTimestamps.cues;
+    const nowMs = audioCurrentTime.value * 1000;
+    const nextCue = cues.find((c) => c.startMs > nowMs + 300);
+    if (nextCue) void streamController.seek(nextCue.startMs);
+    return;
+  }
   if (currentSegmentIndex.value < totalSegments.value - 1) {
     if (audioElement) {
       audioElement.pause();
@@ -389,6 +570,13 @@ function skipForward() {
 }
 
 function skipBackward() {
+  if (prebakedMode.value && streamController?.partTimestamps) {
+    const cues = streamController.partTimestamps.cues;
+    const nowMs = audioCurrentTime.value * 1000;
+    const prevCue = [...cues].reverse().find((c) => c.startMs < nowMs - 1500);
+    void streamController.seek(prevCue ? prevCue.startMs : 0);
+    return;
+  }
   if (currentSegmentIndex.value > 0) {
     if (audioElement) {
       audioElement.pause();
@@ -399,8 +587,30 @@ function skipBackward() {
   }
 }
 
+function onProgressBarClick(e: MouseEvent) {
+  if (!prebakedMode.value || !streamController || audioDuration.value <= 0) return;
+  const bar = e.currentTarget as HTMLElement;
+  const rect = bar.getBoundingClientRect();
+  const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / Math.max(1, rect.width)));
+  void streamController.seek(ratio * audioDuration.value * 1000);
+}
+
+async function selectPart(newIndex: number) {
+  selectedPartIndex.value = newIndex;
+  if (prebakedArticle.value?.parts[newIndex]) {
+    audioDuration.value = prebakedArticle.value.parts[newIndex].durationMs / 1000;
+  }
+  if (state.value === 'playing' || state.value === 'paused') {
+    await startPrebakedPart(newIndex, 0);
+  }
+}
+
 function setSpeed(newSpeed: number) {
   speed.value = newSpeed;
+  if (prebakedMode.value && streamController) {
+    streamController.setSpeed(newSpeed);
+    return;
+  }
   if (audioElement) {
     audioElement.playbackRate = newSpeed;
   }
@@ -545,7 +755,7 @@ const SPEED_OPTIONS = [0.5, 0.75, 1.0, 1.25, 1.5, 2.0];
             @click="skipBackward"
             title="Đoạn trước (←)"
             aria-label="Đoạn trước"
-            :disabled="currentSegmentIndex <= 0"
+            :disabled="!prebakedMode && currentSegmentIndex <= 0"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
               <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
@@ -559,7 +769,7 @@ const SPEED_OPTIONS = [0.5, 0.75, 1.0, 1.25, 1.5, 2.0];
             @click="skipForward"
             title="Đoạn sau (→)"
             aria-label="Đoạn sau"
-            :disabled="currentSegmentIndex >= totalSegments - 1"
+            :disabled="!prebakedMode && currentSegmentIndex >= totalSegments - 1"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
               <path d="M16 6h2v12h-2z"/>
@@ -583,7 +793,12 @@ const SPEED_OPTIONS = [0.5, 0.75, 1.0, 1.25, 1.5, 2.0];
 
         <!-- Progress & Status -->
         <div class="tts-info">
-          <div class="tts-progress-bar" v-if="state !== 'idle'">
+          <div
+            class="tts-progress-bar"
+            :class="{ 'tts-seekable': prebakedMode }"
+            v-if="state !== 'idle'"
+            @click="onProgressBarClick"
+          >
             <div class="tts-progress-fill" :style="{ width: progress + '%' }">
               <div class="tts-progress-glow" />
             </div>
@@ -592,17 +807,38 @@ const SPEED_OPTIONS = [0.5, 0.75, 1.0, 1.25, 1.5, 2.0];
             <span class="tts-label">{{ progressLabel }}</span>
             <span v-if="estimatedTime && state !== 'idle'" class="tts-time">{{ estimatedTime }}</span>
           </div>
-          <span
-            v-if="currentEngine && state !== 'idle'"
-            class="tts-engine-badge"
-            :style="{ backgroundColor: engineBadge.color, boxShadow: `0 0 12px ${engineBadge.glow}` }"
-          >
-            {{ engineBadge.label }}
-          </span>
+          <div class="tts-badge-row" v-if="state !== 'idle' || prebakedMode">
+            <span
+              v-if="currentEngine && (state !== 'idle' || prebakedMode)"
+              class="tts-engine-badge"
+              :style="{ backgroundColor: engineBadge.color, boxShadow: `0 0 12px ${engineBadge.glow}` }"
+            >
+              {{ engineBadge.label }}
+            </span>
+            <span
+              v-if="prebakedMode && activeCue?.type === 'intro_dialogue'"
+              class="tts-intro-pill"
+            >
+              🎙️ Intro Podcast
+            </span>
+          </div>
         </div>
 
-        <!-- Speed & Settings -->
+        <!-- Speed, Part Selector & Settings -->
         <div class="tts-extra">
+          <select
+            v-if="prebakedMode && prebakedArticle && prebakedArticle.partCount > 1"
+            class="tts-part-select"
+            :value="selectedPartIndex"
+            @change="selectPart(parseInt(($event.target as HTMLSelectElement).value, 10))"
+            title="Chọn phần audio"
+            aria-label="Chọn phần audio"
+          >
+            <option v-for="p in prebakedArticle.parts" :key="p.partIndex" :value="p.partIndex">
+              Phần {{ p.partIndex + 1 }}/{{ prebakedArticle.partCount }}
+            </option>
+          </select>
+
           <select
             class="tts-speed"
             :value="speed"
@@ -862,6 +1098,44 @@ const SPEED_OPTIONS = [0.5, 0.75, 1.0, 1.25, 1.5, 2.0];
   border-radius: 4px;
   overflow: hidden;
   position: relative;
+}
+
+.tts-progress-bar.tts-seekable {
+  height: 6px;
+  cursor: pointer;
+}
+
+.tts-progress-bar.tts-seekable:hover {
+  height: 8px;
+}
+
+.tts-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tts-intro-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+  background: #FD9615;
+}
+
+.tts-part-select {
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
+  border: 1px solid rgba(0, 49, 113, 0.2);
+  border-radius: 8px;
+  padding: 5px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
 }
 
 .tts-progress-fill {

@@ -1,9 +1,9 @@
-// TTS Engine Types & Interfaces
+// TTS Engine Types & Pre-baked Streaming Schema v2.1 Interfaces
 
 export interface TTSEngine {
   readonly name: string;
   readonly type: 'cloud' | 'browser' | 'server';
-  
+
   isAvailable(): Promise<boolean>;
   synthesize(request: TTSRequest): Promise<TTSResult>;
   getVoices(): TTSVoice[];
@@ -66,11 +66,90 @@ export interface TTSCacheEntry {
   sizeBytes: number;
 }
 
-export const DEFAULT_CONFIG: TTSConfig = {
-  quality: 'balanced',
-  enableVieNeu: false,
-  edgeTtsProxy: '',
-  enablePreload: true,
-  cacheMaxSizeMB: 200,
-  defaultSpeed: 1.0,
-};
+// === Pre-baked Bilingual Ogg Opus Streaming Schema v2.1 ===
+
+export interface AudioManifestV21 {
+  schemaVersion: '2.1';
+  generatedAt: string;
+  baseUrl: string;
+  defaults: {
+    codec: 'opus';
+    sampleRateHz: number;
+    bitrateKbps: number;
+    loudnessLufs: number;
+  };
+  articles: Record<string, ArticleAudioEntry>;
+}
+
+export interface ArticleAudioEntry {
+  title: string;
+  contentHash: string;
+  languageMix: 'vi-en' | 'en' | 'vi';
+  totalDurationMs: number;
+  partCount: number;
+  parts: AudioPartEntry[];
+}
+
+export interface AudioPartEntry {
+  partIndex: number;
+  title: string;
+  h2Range: {
+    startSlug: string | null;
+    endSlug: string | null;
+  };
+  hasIntroDialogue: boolean;
+  audioUrl: string;
+  seekIndexUrl: string;
+  timestampsUrl: string;
+  durationMs: number;
+  bytes: number;
+  sha256: string;
+}
+
+export interface SeekPoint {
+  timeMs: number;
+  byteOffset: number;
+  byteLength: number;
+  granulePos: number;
+}
+
+export interface SeekIndex {
+  schemaVersion: '2.1';
+  codec: 'opus';
+  sampleRateHz: number;
+  preSkipSamples: number;
+  initByteEnd: number;
+  totalBytes: number;
+  totalDurationMs: number;
+  chunkSeconds: number;
+  points: SeekPoint[];
+}
+
+export interface AlignedWord {
+  text: string;
+  startMs: number;
+  endMs: number;
+  score?: number;
+}
+
+export type CueType = 'intro_dialogue' | 'heading' | 'callout' | 'body';
+export type SpeakerRole = 'male_host' | 'female_narrator';
+
+export interface TimestampCue {
+  cueId: string;
+  blockId: string | null;
+  type: CueType;
+  speaker: SpeakerRole;
+  voiceName: string;
+  startMs: number;
+  endMs: number;
+  textPreview: string;
+  words?: AlignedWord[];
+}
+
+export interface TimestampsDocument {
+  schemaVersion: '2.1';
+  partIndex: number;
+  durationMs: number;
+  cues: TimestampCue[];
+}

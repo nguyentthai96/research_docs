@@ -1,0 +1,252 @@
+{
+  "schemaVersion": "2.1",
+  "codec": "opus",
+  "sampleRateHz": 48000,
+  "preSkipSamples": 312,
+  "initByteEnd": 137,
+  "totalBytes": 1360212,
+  "totalDurationMs": 472660,
+  "chunkSeconds": 12.0,
+  "points": [
+    {
+      "timeMs": 0,
+      "byteOffset": 137,
+      "byteLength": 35613,
+      "granulePos": 576000
+    },
+    {
+      "timeMs": 12994,
+      "byteOffset": 35750,
+      "byteLength": 33328,
+      "granulePos": 1152000
+    },
+    {
+      "timeMs": 24994,
+      "byteOffset": 69078,
+      "byteLength": 37280,
+      "granulePos": 1728000
+    },
+    {
+      "timeMs": 36994,
+      "byteOffset": 106358,
+      "byteLength": 33960,
+      "granulePos": 2304000
+    },
+    {
+      "timeMs": 48994,
+      "byteOffset": 140318,
+      "byteLength": 36011,
+      "granulePos": 2880000
+    },
+    {
+      "timeMs": 60994,
+      "byteOffset": 176329,
+      "byteLength": 36383,
+      "granulePos": 3456000
+    },
+    {
+      "timeMs": 72994,
+      "byteOffset": 212712,
+      "byteLength": 34627,
+      "granulePos": 4032000
+    },
+    {
+      "timeMs": 84994,
+      "byteOffset": 247339,
+      "byteLength": 38035,
+      "granulePos": 4608000
+    },
+    {
+      "timeMs": 96994,
+      "byteOffset": 285374,
+      "byteLength": 30695,
+      "granulePos": 5184000
+    },
+    {
+      "timeMs": 108994,
+      "byteOffset": 316069,
+      "byteLength": 35098,
+      "granulePos": 5760000
+    },
+    {
+      "timeMs": 120994,
+      "byteOffset": 351167,
+      "byteLength": 33818,
+      "granulePos": 6336000
+    },
+    {
+      "timeMs": 132994,
+      "byteOffset": 384985,
+      "byteLength": 34146,
+      "granulePos": 6912000
+    },
+    {
+      "timeMs": 144994,
+      "byteOffset": 419131,
+      "byteLength": 36052,
+      "granulePos": 7488000
+    },
+    {
+      "timeMs": 156994,
+      "byteOffset": 455183,
+      "byteLength": 34722,
+      "granulePos": 8064000
+    },
+    {
+      "timeMs": 168994,
+      "byteOffset": 489905,
+      "byteLength": 33430,
+      "granulePos": 8640000
+    },
+    {
+      "timeMs": 180994,
+      "byteOffset": 523335,
+      "byteLength": 35415,
+      "granulePos": 9216000
+    },
+    {
+      "timeMs": 192994,
+      "byteOffset": 558750,
+      "byteLength": 33027,
+      "granulePos": 9792000
+    },
+    {
+      "timeMs": 204994,
+      "byteOffset": 591777,
+      "byteLength": 34317,
+      "granulePos": 10368000
+    },
+    {
+      "timeMs": 216994,
+      "byteOffset": 626094,
+      "byteLength": 34546,
+      "granulePos": 10944000
+    },
+    {
+      "timeMs": 228994,
+      "byteOffset": 660640,
+      "byteLength": 32787,
+      "granulePos": 11520000
+    },
+    {
+      "timeMs": 240994,
+      "byteOffset": 693427,
+      "byteLength": 34057,
+      "granulePos": 12096000
+    },
+    {
+      "timeMs": 252994,
+      "byteOffset": 727484,
+      "byteLength": 33441,
+      "granulePos": 12672000
+    },
+    {
+      "timeMs": 264994,
+      "byteOffset": 760925,
+      "byteLength": 36279,
+      "granulePos": 13248000
+    },
+    {
+      "timeMs": 276994,
+      "byteOffset": 797204,
+      "byteLength": 34894,
+      "granulePos": 13824000
+    },
+    {
+      "timeMs": 288994,
+      "byteOffset": 832098,
+      "byteLength": 35344,
+      "granulePos": 14400000
+    },
+    {
+      "timeMs": 300994,
+      "byteOffset": 867442,
+      "byteLength": 34503,
+      "granulePos": 14976000
+    },
+    {
+      "timeMs": 312994,
+      "byteOffset": 901945,
+      "byteLength": 32452,
+      "granulePos": 15552000
+    },
+    {
+      "timeMs": 324994,
+      "byteOffset": 934397,
+      "byteLength": 35676,
+      "granulePos": 16128000
+    },
+    {
+      "timeMs": 336994,
+      "byteOffset": 970073,
+      "byteLength": 33732,
+      "granulePos": 16704000
+    },
+    {
+      "timeMs": 348994,
+      "byteOffset": 1003805,
+      "byteLength": 36685,
+      "granulePos": 17280000
+    },
+    {
+      "timeMs": 360994,
+      "byteOffset": 1040490,
+      "byteLength": 35290,
+      "granulePos": 17856000
+    },
+    {
+      "timeMs": 372994,
+      "byteOffset": 1075780,
+      "byteLength": 31920,
+      "granulePos": 18432000
+    },
+    {
+      "timeMs": 384994,
+      "byteOffset": 1107700,
+      "byteLength": 32147,
+      "granulePos": 19008000
+    },
+    {
+      "timeMs": 396994,
+      "byteOffset": 1139847,
+      "byteLength": 36968,
+      "granulePos": 19584000
+    },
+    {
+      "timeMs": 408994,
+      "byteOffset": 1176815,
+      "byteLength": 31988,
+      "granulePos": 20160000
+    },
+    {
+      "timeMs": 420994,
+      "byteOffset": 1208803,
+      "byteLength": 38674,
+      "granulePos": 20736000
+    },
+    {
+      "timeMs": 432994,
+      "byteOffset": 1247477,
+      "byteLength": 35530,
+      "granulePos": 21312000
+    },
+    {
+      "timeMs": 444994,
+      "byteOffset": 1283007,
+      "byteLength": 34518,
+      "granulePos": 21888000
+    },
+    {
+      "timeMs": 456994,
+      "byteOffset": 1317525,
+      "byteLength": 29945,
+      "granulePos": 22464000
+    },
+    {
+      "timeMs": 468994,
+      "byteOffset": 1347470,
+      "byteLength": 12742,
+      "granulePos": 22687992
+    }
+  ]
+}

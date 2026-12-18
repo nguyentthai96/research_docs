@@ -1,5 +1,6 @@
 import { defineConfig } from 'vitepress'
 import { withMermaid } from 'vitepress-plugin-mermaid'
+import { ttsBlockIdsPlugin } from './plugins/tts-block-ids'
 
 export default withMermaid(
   defineConfig({
@@ -9,6 +10,7 @@ export default withMermaid(
     lastUpdated: true,
     cleanUrls: true,
     ignoreDeadLinks: true,
+    srcExclude: ['docs/**', 'scripts/**', 'shared/**'],
 
     rewrites: {
       'guides/README.md': 'guides/index.md',
@@ -38,13 +40,18 @@ export default withMermaid(
     ],
 
     vite: {
+      worker: {
+        format: 'es',
+      },
       build: {
+        assetsInlineLimit: (filePath: string) => (filePath.includes('processor') ? false : undefined),
         commonjsOptions: {
           include: [/node_modules/]
         }
       },
       optimizeDeps: {
         include: ['mermaid', 'fastdom'],
+        exclude: ['ogg-opus-decoder', '@soundtouchjs/audio-worklet'],
       },
       ssr: {
         noExternal: ['mermaid', 'fastdom', 'kokoro-js', '@realtimex/piper-tts-web']
@@ -56,7 +63,10 @@ export default withMermaid(
     },
 
     markdown: {
-      math: true
+      math: true,
+      config: (md) => {
+        md.use(ttsBlockIdsPlugin);
+      },
     },
 
     themeConfig: {
@@ -115,7 +125,8 @@ export default withMermaid(
           items: [
             { text: '🔊 TTS Research Hub', link: '/guides/tts-research/' },
             { text: '📊 Vietnamese TTS Research', link: '/guides/tts-research/vietnamese-tts-research' },
-            { text: '🏗️ Hybrid TTS Architecture', link: '/guides/tts-research/tts-hybrid-architecture' }
+            { text: '🏗️ Hybrid TTS Architecture', link: '/guides/tts-research/tts-hybrid-architecture' },
+            { text: '🎙️ Bilingual TTS Playbook', link: '/guides/tts-research/vietnamese-bilingual-tts-models-playbook' }
           ]
         }
       ],
@@ -290,7 +301,8 @@ export default withMermaid(
           items: [
             { text: '🔊 TTS Research Hub', link: '/guides/tts-research/' },
             { text: '📊 Vietnamese TTS Research', link: '/guides/tts-research/vietnamese-tts-research' },
-            { text: '🏗️ Hybrid TTS Architecture', link: '/guides/tts-research/tts-hybrid-architecture' }
+            { text: '🏗️ Hybrid TTS Architecture', link: '/guides/tts-research/tts-hybrid-architecture' },
+            { text: '🎙️ Bilingual TTS Playbook', link: '/guides/tts-research/vietnamese-bilingual-tts-models-playbook' }
           ]
         }
       ],

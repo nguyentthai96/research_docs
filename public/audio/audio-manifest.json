@@ -1,0 +1,163 @@
+{
+  "schemaVersion": "2.1",
+  "generatedAt": "2026-12-18T12:45:59+00:00",
+  "baseUrl": "/research_docs/audio",
+  "defaults": {
+    "codec": "opus",
+    "sampleRateHz": 48000,
+    "bitrateKbps": 24,
+    "loudnessLufs": -16.0
+  },
+  "articles": {
+    "guides/tts-research": {
+      "title": "🔊 Vietnamese TTS Research Hub",
+      "contentHash": "sha256:3bcd80525a6fb248",
+      "languageMix": "vi-en",
+      "preprocessedBy": "llm",
+      "totalDurationMs": 149560,
+      "partCount": 1,
+      "parts": [
+        {
+          "partIndex": 0,
+          "title": "🔊 Vietnamese TTS Research Hub",
+          "h2Range": {
+            "startSlug": null,
+            "endSlug": "chi-phi-van-hanh"
+          },
+          "hasIntroDialogue": true,
+          "audioUrl": "guides/tts-research/part-00.opus",
+          "seekIndexUrl": "guides/tts-research/part-00.seek.json",
+          "timestampsUrl": "guides/tts-research/part-00.timestamps.json",
+          "durationMs": 149560,
+          "bytes": 435161,
+          "sha256": "sha256:da03bc190953627ea4130e33"
+        }
+      ]
+    },
+    "guides/rag_kag_evaluation_guide": {
+      "title": "Đánh Giá Hệ Thống RAG/KAG Hiện Đại — Hướng Dẫn Toàn Diện",
+      "contentHash": "sha256:ca22a1e8c65c7760",
+      "languageMix": "vi-en",
+      "preprocessedBy": "llm",
+      "totalDurationMs": 472660,
+      "partCount": 1,
+      "parts": [
+        {
+          "partIndex": 0,
+          "title": "Đánh Giá Hệ Thống RAG/KAG Hiện Đại — Hướng Dẫn Toàn Diện",
+          "h2Range": {
+            "startSlug": null,
+            "endSlug": "12-tham-khao-nguon"
+          },
+          "hasIntroDialogue": true,
+          "audioUrl": "guides/rag_kag_evaluation_guide/part-00.opus",
+          "seekIndexUrl": "guides/rag_kag_evaluation_guide/part-00.seek.json",
+          "timestampsUrl": "guides/rag_kag_evaluation_guide/part-00.timestamps.json",
+          "durationMs": 472660,
+          "bytes": 1360212,
+          "sha256": "sha256:d685b072b57b36bace3b19ab"
+        }
+      ]
+    },
+    "solid-principles": {
+      "title": "🏛️ SOLID Principles — Nghiên Cứu Chuyên Sâu",
+      "contentHash": "sha256:a8cee55c0ba82415",
+      "languageMix": "vi-en",
+      "preprocessedBy": "llm",
+      "totalDurationMs": 108690,
+      "partCount": 1,
+      "parts": [
+        {
+          "partIndex": 0,
+          "title": "🏛️ SOLID Principles — Nghiên Cứu Chuyên Sâu",
+          "h2Range": {
+            "startSlug": null,
+            "endSlug": "boi-canh-lich-su"
+          },
+          "hasIntroDialogue": true,
+          "audioUrl": "solid-principles/part-00.opus",
+          "seekIndexUrl": "solid-principles/part-00.seek.json",
+          "timestampsUrl": "solid-principles/part-00.timestamps.json",
+          "durationMs": 108690,
+          "bytes": 316563,
+          "sha256": "sha256:e498758c91575816978c5ea7"
+        }
+      ]
+    },
+    "guides/tts-research/tts-hybrid-architecture": {
+      "title": "🏗️ Hybrid TTS Architecture — Kết Hợp Tối Ưu 4 Engine",
+      "contentHash": "sha256:08f0d08d517d844f",
+      "languageMix": "vi-en",
+      "preprocessedBy": "llm",
+      "totalDurationMs": 563520,
+      "partCount": 1,
+      "parts": [
+        {
+          "partIndex": 0,
+          "title": "🏗️ Hybrid TTS Architecture — Kết Hợp Tối Ưu 4 Engine",
+          "h2Range": {
+            "startSlug": null,
+            "endSlug": "16-production-hardening-cac-bai-hoc-ky-thuat"
+          },
+          "hasIntroDialogue": true,
+          "audioUrl": "guides/tts-research/tts-hybrid-architecture/part-00.opus",
+          "seekIndexUrl": "guides/tts-research/tts-hybrid-architecture/part-00.seek.json",
+          "timestampsUrl": "guides/tts-research/tts-hybrid-architecture/part-00.timestamps.json",
+          "durationMs": 563520,
+          "bytes": 1612479,
+          "sha256": "sha256:771ee1be9f6f4c8c5d99d1c7"
+        }
+      ]
+    },
+    "guides/tts-research/vietnamese-tts-research": {
+      "title": "🔊 Research: Vietnamese Text-to-Speech cho VitePress Documentation",
+      "contentHash": "sha256:d2af3593168313ba",
+      "languageMix": "vi-en",
+      "preprocessedBy": "llm",
+      "totalDurationMs": 788850,
+      "partCount": 1,
+      "parts": [
+        {
+          "partIndex": 0,
+          "title": "🔊 Research: Vietnamese Text-to-Speech cho VitePress Documentation",
+          "h2Range": {
+            "startSlug": null,
+            "endSlug": "12-bai-hoc-kinh-nghiem-tu-production"
+          },
+          "hasIntroDialogue": true,
+          "audioUrl": "guides/tts-research/vietnamese-tts-research/part-00.opus",
+          "seekIndexUrl": "guides/tts-research/vietnamese-tts-research/part-00.seek.json",
+          "timestampsUrl": "guides/tts-research/vietnamese-tts-research/part-00.timestamps.json",
+          "durationMs": 788850,
+          "bytes": 2301262,
+          "sha256": "sha256:c2c637f50f6b0f1f3841d1d3"
+        }
+      ]
+    },
+    "guides/tts-research/vietnamese-bilingual-tts-models-playbook": {
+      "title": "📘 Kinh Nghiệm Đánh Giá Model TTS Song Ngữ Việt–Anh & Wasm Streaming (2024–2026)",
+      "contentHash": "sha256:52c68852fa952356",
+      "languageMix": "vi-en",
+      "preprocessedBy": "llm",
+      "totalDurationMs": 1190950,
+      "partCount": 1,
+      "parts": [
+        {
+          "partIndex": 0,
+          "title": "📘 Kinh Nghiệm Đánh Giá Model TTS Song Ngữ Việt–Anh & Wasm Streaming (2024–2026)",
+          "h2Range": {
+            "startSlug": null,
+            "endSlug": "8-nguon-tham-khao-da-kiem-chung"
+          },
+          "hasIntroDialogue": true,
+          "audioUrl": "guides/tts-research/vietnamese-bilingual-tts-models-playbook/part-00.opus",
+          "seekIndexUrl": "guides/tts-research/vietnamese-bilingual-tts-models-playbook/part-00.seek.json",
+          "timestampsUrl": "guides/tts-research/vietnamese-bilingual-tts-models-playbook/part-00.timestamps.json",
+          "durationMs": 1190950,
+          "bytes": 3623189,
+          "sha256": "sha256:730041a06fceecf5f582d10a"
+        }
+      ]
+    }
+  }
+}
