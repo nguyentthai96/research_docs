@@ -345,7 +345,8 @@ async function play() {
 }
 
 async function preprocessText(text: string): Promise<string> {
-  let processedText = text;
+  // Strip decorative pictographs/emojis so browser fallback engines do not choke on icons
+  let processedText = text.replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, ' ').replace(/\s+/g, ' ').trim();
   processedText = expandAbbreviations(processedText);
   processedText = handleBilingualText(processedText);
   processedText = normalizeVietnamese(processedText);

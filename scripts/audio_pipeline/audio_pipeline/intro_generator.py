@@ -12,6 +12,7 @@ from .glossary import GlossaryBundle
 from .models import ArticleBlock, SpeakerRole
 from .nlp_fallback import normalize_bilingual_fallback
 from .preprocessor import PreprocessConfig
+from .sanitizer import sanitize_vieneu_tts_text, strip_decorative_symbols
 
 INTRO_SYSTEM_PROMPT = """Bạn viết kịch bản mở đầu podcast kỹ thuật song ngữ Việt–Anh (~20–30 giây khi đọc, tổng 50–70 từ).
 Yêu cầu:
@@ -42,7 +43,7 @@ def generate_intro_dialogue(
     female_voice: str = "Mai Anh",
 ) -> list[IntroTurn]:
     """Generate or load cached 2-voice podcast intro turns (~20-30s) for Part 0."""
-    cache_key = hashlib.sha256(f"intro|{content_hash}|{cfg.model if cfg.use_llm else 'tpl'}".encode("utf-8")).hexdigest()
+    cache_key = hashlib.sha256(f"intro_v2|{content_hash}|{cfg.model if cfg.use_llm else 'tpl'}".encode("utf-8")).hexdigest()
     cpath = cfg.cache_dir / f"intro_{cache_key}.json"
     if cpath.exists():
         try:
@@ -53,7 +54,7 @@ def generate_intro_dialogue(
         except Exception:
             pass
 
-    preview_snippets = " ".join(b.raw_text for b in blocks[:4])[:600]
+    preview_snippets = " ".join(strip_decorative_symbols(b.raw_text) for b in blocks[:4])[:600]
     turns: list[IntroTurn] = []
 
     used_llm = False
@@ -85,12 +86,13 @@ def generate_intro_dialogue(
                         sp: SpeakerRole = "female_narrator" if item.get("speaker") == "female_narrator" else "male_host"
                         txt = str(item.get("tts_text", "")).strip()
                         if txt:
+                            clean_tts = sanitize_vieneu_tts_text(txt, glossary)
                             turns.append(
                                 IntroTurn(
                                     speaker=sp,
                                     voice_name=female_voice if sp == "female_narrator" else male_voice,
-                                    raw_text=re.sub(r"</?en>", "", txt),
-                                    tts_text=txt,
+                                    raw_text=re.sub(r"</?en>", "", clean_tts),
+                                    tts_text=clean_tts,
                                     preprocessed_by="llm",
                                 )
                             )

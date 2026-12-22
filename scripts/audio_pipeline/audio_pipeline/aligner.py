@@ -21,8 +21,9 @@ def strip_markup_words(text: str) -> list[str]:
     cleaned = re.sub(r"</?en>", " ", text, flags=re.IGNORECASE)
     cleaned = re.sub(r"\[!?(?:NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]", " ", cleaned, flags=re.IGNORECASE)
     tokens: list[str] = []
-    for raw in cleaned.split():
-        trimmed = raw.strip(".,;:!?\"'()[]{}—–-")
+    # Split compound hyphenated/slashed phrases (e.g. Vietnamese-Specific) so MMS_FA scores each word cleanly
+    for raw in re.split(r"[\s/—–\-]+", cleaned):
+        trimmed = raw.strip(".,;:!?\"'()[]{}*_~")
         if trimmed and any(ch.isalnum() for ch in trimmed):
             tokens.append(trimmed)
     return tokens

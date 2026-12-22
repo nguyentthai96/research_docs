@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 
 from .glossary import GlossaryBundle
+from .sanitizer import sanitize_vieneu_tts_text, strip_decorative_symbols
 
 VI_DIACRITICS = re.compile(r"[àáảãạăắằẳẵặâấầẩẫậèéẻẽẹêếềểễệìíỉĩịòóỏõọôốồổỗộơớờởỡợùúủũụưứừửữựỳýỷỹỵđ]", re.IGNORECASE)
 
@@ -105,7 +106,7 @@ def _apply_contextual_glossary(text: str, glossary: GlossaryBundle) -> str:
 
 def normalize_bilingual_fallback(text: str, glossary: GlossaryBundle) -> str:
     """Deterministic local normalizer producing VieNeu-friendly <en>...</en> prose."""
-    out = text.strip()
+    out = strip_decorative_symbols(text)
     out = _apply_contextual_glossary(out, glossary)
 
     for pat, repl in MATH_REPLACEMENTS:
@@ -139,5 +140,4 @@ def normalize_bilingual_fallback(text: str, glossary: GlossaryBundle) -> str:
         rebuilt.append(tagged)
 
     final = " ".join(rebuilt)
-    final = re.sub(r"\s+", " ", final).strip()
-    return final
+    return sanitize_vieneu_tts_text(final, glossary)

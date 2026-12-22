@@ -164,6 +164,7 @@ class ArticleManifestEntry:
     total_duration_ms: int
     parts: list[AudioPartMeta] = field(default_factory=list)
     preprocessed_by: str = "nlp_fallback"
+    preprocessing_version: str = "v2.0"
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -171,6 +172,7 @@ class ArticleManifestEntry:
             "contentHash": self.content_hash,
             "languageMix": self.language_mix,
             "preprocessedBy": self.preprocessed_by,
+            "preprocessingVersion": self.preprocessing_version,
             "totalDurationMs": self.total_duration_ms,
             "partCount": len(self.parts),
             "parts": [p.to_dict() for p in self.parts],

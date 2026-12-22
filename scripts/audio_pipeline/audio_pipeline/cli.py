@@ -23,7 +23,7 @@ from .opus_packager import (
     update_audio_manifest,
     write_timestamps_json,
 )
-from .preprocessor import BilingualPreprocessor, PreprocessConfig
+from .preprocessor import PROMPT_VERSION, BilingualPreprocessor, PreprocessConfig
 from .tts_engine import VieNeuSynthesizer
 
 EXCLUDE_DIRS = {"node_modules", ".vitepress", ".agents", "scripts", "public", "api", "server", "shared", "docs"}
@@ -67,6 +67,7 @@ def can_resume_article(
     expected_parts: int,
     audio_dir: Path,
     require_llm: bool = False,
+    expected_pp_version: str = PROMPT_VERSION,
 ) -> bool:
     """Check whether pre-baked part artifacts already exist and match current Markdown contentHash."""
     if not manifest_path.exists():
@@ -77,6 +78,8 @@ def can_resume_article(
         if not ent or ent.get("contentHash") != content_hash or ent.get("partCount") != expected_parts:
             return False
         if require_llm and ent.get("preprocessedBy") != "llm":
+            return False
+        if ent.get("preprocessingVersion") != expected_pp_version:
             return False
         for p in ent.get("parts", []):
             for key in ("audioUrl", "seekIndexUrl", "timestampsUrl"):
@@ -268,6 +271,7 @@ def process_article(
         total_duration_ms=total_article_ms,
         parts=part_metas,
         preprocessed_by=article_pp,
+        preprocessing_version=PROMPT_VERSION,
     )
     update_audio_manifest(manifest_path, resolved_base, bitrate_kbps, entry)
     return entry

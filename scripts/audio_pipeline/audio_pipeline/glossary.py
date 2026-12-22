@@ -14,6 +14,7 @@ class GlossaryBundle:
     """Loaded glossary rules and hash for deterministic cache keys."""
 
     tech_dictionary: dict[str, str]
+    vieneu_overrides: dict[str, str]
     english_words: set[str]
     contextual_rules: list[dict[str, Any]]
     glossary_hash: str
@@ -31,12 +32,14 @@ def load_glossary(path: Path | None = None) -> GlossaryBundle:
     raw = p.read_text(encoding="utf-8")
     data = json.loads(raw)
     tech_dict: dict[str, str] = data.get("tech_dictionary", {})
+    vieneu_ov: dict[str, str] = data.get("vieneu_overrides", {})
     eng_map: dict[str, str] = data.get("english_pronunciation", {})
     eng_words = {k.lower() for k in eng_map.keys() if " " not in k and "-" not in k}
     rules: list[dict[str, Any]] = data.get("contextual_rules", [])
     g_hash = hashlib.sha256(raw.encode("utf-8")).hexdigest()[:12]
     return GlossaryBundle(
         tech_dictionary=tech_dict,
+        vieneu_overrides=vieneu_ov,
         english_words=eng_words,
         contextual_rules=rules,
         glossary_hash=g_hash,

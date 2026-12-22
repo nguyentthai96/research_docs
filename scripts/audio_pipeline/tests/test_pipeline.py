@@ -35,8 +35,7 @@ def test_contextual_nlp_fallback_bilingual_tagging() -> None:
     assert "<en>T P S</en>" in out
     assert "định lý <en>CAP</en>" in out
     assert "<en>O</en> lớn nờ lốc nờ" in out
-    assert "<en>latency</en>" in out
-    assert "<en>P</en> 95" in out
+    assert "<en>latency P</en> 95" in out
 
 
 def test_corpus_h2_split_never_exceeds_30_minutes() -> None:
@@ -155,5 +154,32 @@ def test_batched_preprocessing_and_resume_provenance(tmp_path: Path) -> None:
         ),
         encoding="utf-8",
     )
-    assert can_resume_article(manifest_p, "sample-doc", "abc", 1, audio_dir, require_llm=False) is True
+    assert can_resume_article(manifest_p, "sample-doc", "abc", 1, audio_dir, require_llm=False, expected_pp_version=None) is True  # type: ignore[arg-type]
     assert can_resume_article(manifest_p, "sample-doc", "abc", 1, audio_dir, require_llm=True) is False
+
+
+def test_sanitizer_strips_icons_edge_hacks_digits_and_acronyms() -> None:
+    from audio_pipeline.aligner import strip_markup_words
+    from audio_pipeline.sanitizer import sanitize_vieneu_tts_text
+
+    g = load_glossary()
+    assert "<en>edge T T S</en>" in sanitize_vieneu_tts_text("<en>edge-tts</en>", g)
+    out = sanitize_vieneu_tts_text(
+        "hai chấm năm 🧠 <en>Vietnamese-Specific</en>, <en>edge-tts</en>, tê-tê-ét, wát-xơm, <en>Kokoro-82M</en>, <en>TTSPlayer.vue</en>, <en>DOM</en>, <en>SOTA</en>, <en>G2P</en>",
+        g,
+    )
+    assert "🧠" not in out
+    assert "tê-tê-ét" not in out
+    assert "wát-xơm" not in out
+    assert "<en>Vietnamese Specific</en>" in out
+    assert "<en>edge T T S</en>" in out
+    assert "<en>T T S</en>" in out
+    assert "<en>WebAssembly</en>" in out
+    assert "tám mươi hai" in out and "82" not in out
+    assert "chấm <en>vue</en>" in out
+    assert "<en>D O M</en>" in out
+    assert "<en>S O T A</en>" in out
+    assert "<en>G two P</en>" in out
+
+    # Hyphenated display tokens split cleanly for MMS_FA scoring
+    assert strip_markup_words("2.5 <en>Vietnamese-Specific</en>") == ["2.5", "Vietnamese", "Specific"]

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import socket
 import subprocess
 import urllib.error
 import urllib.request
@@ -21,6 +22,15 @@ from audio_pipeline.preprocessor import BilingualPreprocessor, PreprocessConfig
 REPO_ROOT = Path(__file__).resolve().parents[3]
 
 
+def _proxy_8045_online() -> bool:
+    try:
+        with socket.create_connection(("127.0.0.1", 8045), timeout=1.0):
+            return True
+    except OSError:
+        return False
+
+
+@pytest.mark.skipif(not _proxy_8045_online(), reason="Local OpenAI proxy 127.0.0.1:8045 is not running")
 def test_it01_env_local_loaded_and_live_llm_succeeds(tmp_path: Path) -> None:
     """Verify .env.local wiring and real http://127.0.0.1:8045/v1 single + batched LLM preprocessing."""
     cfg = PreprocessConfig.from_env(REPO_ROOT, use_llm=True)
@@ -58,6 +68,7 @@ def test_it01_env_local_loaded_and_live_llm_succeeds(tmp_path: Path) -> None:
     assert len(list(tmp_path.glob("*.json"))) == 3
 
 
+@pytest.mark.skipif(not _proxy_8045_online(), reason="Local OpenAI proxy 127.0.0.1:8045 is not running")
 def test_it01b_invalid_token_circuit_breaker(tmp_path: Path) -> None:
     """Verify invalid API key trips circuit breaker immediately without poisoning cache."""
     cfg = PreprocessConfig.from_env(REPO_ROOT, use_llm=True)
