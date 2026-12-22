@@ -1,0 +1,3341 @@
+{
+  "schemaVersion": "2.1",
+  "partIndex": 0,
+  "durationMs": 218350,
+  "cues": [
+    {
+      "cueId": "cue-0001",
+      "blockId": null,
+      "type": "intro_dialogue",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 0,
+      "endMs": 5450,
+      "textPreview": "Chào mừng bạn đến với podcast cùng Anh Khôi và Mai Anh, khám phá quy trình phân tích danh sách bạn bè Facebook."
+    },
+    {
+      "cueId": "cue-0002",
+      "blockId": null,
+      "type": "intro_dialogue",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 6000,
+      "endMs": 12210,
+      "textPreview": "Chào Anh Khôi và mọi người. Bài viết gồm mười mục chính, mở đầu bằng tổng quan pipeline, thu thập và chuẩn hóa dữ liệu."
+    },
+    {
+      "cueId": "cue-0003",
+      "blockId": null,
+      "type": "intro_dialogue",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 12760,
+      "endMs": 19300,
+      "textPreview": "Tiếp đó là cụm phân tích chuyên sâu từ phát hiện tài khoản ảo, gom cụm quan hệ đến đánh giá hoạt động và visualization."
+    },
+    {
+      "cueId": "cue-0004",
+      "blockId": null,
+      "type": "intro_dialogue",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 19850,
+      "endMs": 27030,
+      "textPreview": "Cuối cùng là cách chạy toàn bộ quy trình với thư viện Python và kết hợp cùng Antigravity A I Skills. Hãy cùng bắt đầu."
+    },
+    {
+      "cueId": "cue-0005",
+      "blockId": "b-0001-8a1c69",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 27880,
+      "endMs": 30440,
+      "textPreview": "🔍 Quy Trình Phân Tích Danh Sách Bạn Bè Facebook",
+      "words": [
+        {
+          "text": "Quy",
+          "startMs": 27900,
+          "endMs": 28000,
+          "score": 0.94
+        },
+        {
+          "text": "Trình",
+          "startMs": 28081,
+          "endMs": 28262,
+          "score": 0.551
+        },
+        {
+          "text": "Phân",
+          "startMs": 28363,
+          "endMs": 28504,
+          "score": 0.849
+        },
+        {
+          "text": "Tích",
+          "startMs": 28545,
+          "endMs": 28706,
+          "score": 0.908
+        },
+        {
+          "text": "Danh",
+          "startMs": 28746,
+          "endMs": 28908,
+          "score": 0.642
+        },
+        {
+          "text": "Sách",
+          "startMs": 28968,
+          "endMs": 29129,
+          "score": 0.802
+        },
+        {
+          "text": "Bạn",
+          "startMs": 29230,
+          "endMs": 29371,
+          "score": 0.998
+        },
+        {
+          "text": "Bè",
+          "startMs": 29452,
+          "endMs": 29532,
+          "score": 0.996
+        },
+        {
+          "text": "Facebook",
+          "startMs": 29734,
+          "endMs": 30177,
+          "score": 0.247
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0006",
+      "blockId": "b-0002-86506e",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 31090,
+      "endMs": 36370,
+      "textPreview": "Mục tiêu : Trích xuất → Phát hiện tài khoản ảo → Gom cụm mối quan hệ → Đánh giá hoạt động",
+      "words": [
+        {
+          "text": "Mục",
+          "startMs": 31210,
+          "endMs": 31371,
+          "score": 0.635
+        },
+        {
+          "text": "tiêu",
+          "startMs": 31411,
+          "endMs": 31571,
+          "score": 0.874
+        },
+        {
+          "text": "Trích",
+          "startMs": 31652,
+          "endMs": 31812,
+          "score": 0.523
+        },
+        {
+          "text": "xuất",
+          "startMs": 31832,
+          "endMs": 31993,
+          "score": 0.434
+        },
+        {
+          "text": "sang",
+          "startMs": 32073,
+          "endMs": 32254,
+          "score": 0.935
+        },
+        {
+          "text": "Phát",
+          "startMs": 32294,
+          "endMs": 32435,
+          "score": 0.896
+        },
+        {
+          "text": "hiện",
+          "startMs": 32475,
+          "endMs": 32635,
+          "score": 0.946
+        },
+        {
+          "text": "tài",
+          "startMs": 32716,
+          "endMs": 32876,
+          "score": 0.78
+        },
+        {
+          "text": "khoản",
+          "startMs": 32936,
+          "endMs": 33117,
+          "score": 0.994
+        },
+        {
+          "text": "ảo",
+          "startMs": 33218,
+          "endMs": 33358,
+          "score": 0.716
+        },
+        {
+          "text": "sang",
+          "startMs": 33639,
+          "endMs": 33840,
+          "score": 0.927
+        },
+        {
+          "text": "Gom",
+          "startMs": 33900,
+          "endMs": 34081,
+          "score": 0.951
+        },
+        {
+          "text": "cụm",
+          "startMs": 34201,
+          "endMs": 34402,
+          "score": 0.996
+        },
+        {
+          "text": "mối",
+          "startMs": 34442,
+          "endMs": 34543,
+          "score": 0.563
+        },
+        {
+          "text": "quan",
+          "startMs": 34623,
+          "endMs": 34783,
+          "score": 0.995
+        },
+        {
+          "text": "hệ",
+          "startMs": 34824,
+          "endMs": 34904,
+          "score": 0.965
+        },
+        {
+          "text": "sang",
+          "startMs": 35044,
+          "endMs": 35245,
+          "score": 0.882
+        },
+        {
+          "text": "Đánh",
+          "startMs": 35285,
+          "endMs": 35446,
+          "score": 0.996
+        },
+        {
+          "text": "giá",
+          "startMs": 35486,
+          "endMs": 35587,
+          "score": 0.894
+        },
+        {
+          "text": "hoạt",
+          "startMs": 35787,
+          "endMs": 35968,
+          "score": 0.9
+        },
+        {
+          "text": "động",
+          "startMs": 36028,
+          "endMs": 36209,
+          "score": 0.979
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0007",
+      "blockId": "b-0003-f31e64",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 36820,
+      "endMs": 42500,
+      "textPreview": "Tools sử dụng : Python (.venv), networkx, matplotlib, seaborn, scikit-learn, polars",
+      "words": [
+        {
+          "text": "Tools",
+          "startMs": 36860,
+          "endMs": 37100,
+          "score": 0.189
+        },
+        {
+          "text": "sử",
+          "startMs": 37121,
+          "endMs": 37201,
+          "score": 0.982
+        },
+        {
+          "text": "dụng",
+          "startMs": 37321,
+          "endMs": 37542,
+          "score": 0.557
+        },
+        {
+          "text": "Python",
+          "startMs": 37582,
+          "endMs": 37984,
+          "score": 0.377
+        },
+        {
+          "text": "chấm",
+          "startMs": 38104,
+          "endMs": 38365,
+          "score": 0.611
+        },
+        {
+          "text": "venv",
+          "startMs": 38385,
+          "endMs": 38666,
+          "score": 0.488
+        },
+        {
+          "text": "networkx",
+          "startMs": 38827,
+          "endMs": 39389,
+          "score": 0.511
+        },
+        {
+          "text": "matplotlib",
+          "startMs": 39649,
+          "endMs": 40252,
+          "score": 0.508
+        },
+        {
+          "text": "seaborn",
+          "startMs": 40392,
+          "endMs": 40793,
+          "score": 0.521
+        },
+        {
+          "text": "scikit",
+          "startMs": 40934,
+          "endMs": 41235,
+          "score": 0.474
+        },
+        {
+          "text": "learn",
+          "startMs": 41295,
+          "endMs": 41496,
+          "score": 0.478
+        },
+        {
+          "text": "polars",
+          "startMs": 41737,
+          "endMs": 42198,
+          "score": 0.591
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0008",
+      "blockId": "b-0004-e68bee",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 43150,
+      "endMs": 44430,
+      "textPreview": "📋 Tổng Quan Pipeline",
+      "words": [
+        {
+          "text": "Tổng",
+          "startMs": 43190,
+          "endMs": 43353,
+          "score": 0.715
+        },
+        {
+          "text": "Quan",
+          "startMs": 43373,
+          "endMs": 43556,
+          "score": 0.388
+        },
+        {
+          "text": "Pipeline",
+          "startMs": 43617,
+          "endMs": 44064,
+          "score": 0.374
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0009",
+      "blockId": "b-0005-b2fedf",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 45180,
+      "endMs": 46940,
+      "textPreview": "Phase 1: 📥 Thu Thập Dữ Liệu",
+      "words": [
+        {
+          "text": "Phase",
+          "startMs": 45180,
+          "endMs": 45483,
+          "score": 0.267
+        },
+        {
+          "text": "Thu",
+          "startMs": 45867,
+          "endMs": 45968,
+          "score": 0.937
+        },
+        {
+          "text": "Thập",
+          "startMs": 46049,
+          "endMs": 46171,
+          "score": 0.859
+        },
+        {
+          "text": "Dữ",
+          "startMs": 46231,
+          "endMs": 46312,
+          "score": 0.541
+        },
+        {
+          "text": "Liệu",
+          "startMs": 46393,
+          "endMs": 46575,
+          "score": 0.692
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0010",
+      "blockId": "b-0006-6d8b51",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 47690,
+      "endMs": 51210,
+      "textPreview": "1.1 Export từ Facebook (Download Your Information)",
+      "words": [
+        {
+          "text": "Export",
+          "startMs": 48313,
+          "endMs": 48695,
+          "score": 0.695
+        },
+        {
+          "text": "từ",
+          "startMs": 48756,
+          "endMs": 48856,
+          "score": 0.921
+        },
+        {
+          "text": "Facebook",
+          "startMs": 48957,
+          "endMs": 49379,
+          "score": 0.387
+        },
+        {
+          "text": "Download",
+          "startMs": 49620,
+          "endMs": 50003,
+          "score": 0.372
+        },
+        {
+          "text": "Your",
+          "startMs": 50083,
+          "endMs": 50264,
+          "score": 0.327
+        },
+        {
+          "text": "Information",
+          "startMs": 50385,
+          "endMs": 51049,
+          "score": 0.872
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0011",
+      "blockId": "b-0007-8cd21e",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 51860,
+      "endMs": 54420,
+      "textPreview": "Facebook cho phép bạn tải dữ liệu cá nhân:",
+      "words": [
+        {
+          "text": "Facebook",
+          "startMs": 51940,
+          "endMs": 52363,
+          "score": 0.288
+        },
+        {
+          "text": "cho",
+          "startMs": 52464,
+          "endMs": 52585,
+          "score": 0.998
+        },
+        {
+          "text": "phép",
+          "startMs": 52686,
+          "endMs": 52847,
+          "score": 0.971
+        },
+        {
+          "text": "bạn",
+          "startMs": 52908,
+          "endMs": 53069,
+          "score": 0.999
+        },
+        {
+          "text": "tải",
+          "startMs": 53170,
+          "endMs": 53351,
+          "score": 0.873
+        },
+        {
+          "text": "dữ",
+          "startMs": 53412,
+          "endMs": 53512,
+          "score": 0.53
+        },
+        {
+          "text": "liệu",
+          "startMs": 53613,
+          "endMs": 53734,
+          "score": 0.555
+        },
+        {
+          "text": "cá",
+          "startMs": 53855,
+          "endMs": 53936,
+          "score": 0.998
+        },
+        {
+          "text": "nhân",
+          "startMs": 54057,
+          "endMs": 54238,
+          "score": 0.948
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0012",
+      "blockId": "b-0008-d07e4d",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 54870,
+      "endMs": 58790,
+      "textPreview": "Vào Settings → Privacy → Download Your Information",
+      "words": [
+        {
+          "text": "Vào",
+          "startMs": 54970,
+          "endMs": 55151,
+          "score": 0.702
+        },
+        {
+          "text": "Settings",
+          "startMs": 55231,
+          "endMs": 55633,
+          "score": 0.606
+        },
+        {
+          "text": "sang",
+          "startMs": 55714,
+          "endMs": 55915,
+          "score": 0.947
+        },
+        {
+          "text": "Privacy",
+          "startMs": 55995,
+          "endMs": 56458,
+          "score": 0.465
+        },
+        {
+          "text": "sang",
+          "startMs": 56639,
+          "endMs": 56840,
+          "score": 0.972
+        },
+        {
+          "text": "Download",
+          "startMs": 56920,
+          "endMs": 57342,
+          "score": 0.451
+        },
+        {
+          "text": "Your",
+          "startMs": 57402,
+          "endMs": 57603,
+          "score": 0.443
+        },
+        {
+          "text": "Information",
+          "startMs": 57744,
+          "endMs": 58408,
+          "score": 0.874
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0013",
+      "blockId": "b-0009-d8e6df",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 59240,
+      "endMs": 60280,
+      "textPreview": "URL:",
+      "words": [
+        {
+          "text": "U",
+          "startMs": 59362,
+          "endMs": 59382,
+          "score": 0.141
+        },
+        {
+          "text": "R",
+          "startMs": 59688,
+          "endMs": 59709,
+          "score": 0.373
+        },
+        {
+          "text": "L",
+          "startMs": 60035,
+          "endMs": 60055,
+          "score": 0.31
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0014",
+      "blockId": "b-0010-817140",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 60730,
+      "endMs": 64890,
+      "textPreview": "Chọn Format : JSON (quan trọng — không chọn HTML)",
+      "words": [
+        {
+          "text": "Chọn",
+          "startMs": 60830,
+          "endMs": 61051,
+          "score": 0.978
+        },
+        {
+          "text": "Format",
+          "startMs": 61192,
+          "endMs": 61553,
+          "score": 0.694
+        },
+        {
+          "text": "J",
+          "startMs": 61654,
+          "endMs": 61674,
+          "score": 0.114
+        },
+        {
+          "text": "S",
+          "startMs": 62016,
+          "endMs": 62036,
+          "score": 0.953
+        },
+        {
+          "text": "O",
+          "startMs": 62156,
+          "endMs": 62176,
+          "score": 0.898
+        },
+        {
+          "text": "N",
+          "startMs": 62478,
+          "endMs": 62498,
+          "score": 0.942
+        },
+        {
+          "text": "quan",
+          "startMs": 62699,
+          "endMs": 62860,
+          "score": 0.986
+        },
+        {
+          "text": "trọng",
+          "startMs": 62920,
+          "endMs": 63141,
+          "score": 0.532
+        },
+        {
+          "text": "không",
+          "startMs": 63322,
+          "endMs": 63503,
+          "score": 0.949
+        },
+        {
+          "text": "chọn",
+          "startMs": 63543,
+          "endMs": 63724,
+          "score": 0.943
+        },
+        {
+          "text": "H",
+          "startMs": 63724,
+          "endMs": 63744,
+          "score": 0.031
+        },
+        {
+          "text": "T",
+          "startMs": 64005,
+          "endMs": 64025,
+          "score": 0.994
+        },
+        {
+          "text": "M",
+          "startMs": 64367,
+          "endMs": 64387,
+          "score": 0.996
+        },
+        {
+          "text": "L",
+          "startMs": 64668,
+          "endMs": 64689,
+          "score": 0.962
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0015",
+      "blockId": "b-0011-3c7ace",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 65340,
+      "endMs": 67820,
+      "textPreview": "Chọn Media Quality : Low (không cần ảnh)",
+      "words": [
+        {
+          "text": "Chọn",
+          "startMs": 65440,
+          "endMs": 65642,
+          "score": 0.991
+        },
+        {
+          "text": "Media",
+          "startMs": 65702,
+          "endMs": 66005,
+          "score": 0.9
+        },
+        {
+          "text": "Quality",
+          "startMs": 66146,
+          "endMs": 66549,
+          "score": 0.432
+        },
+        {
+          "text": "Low",
+          "startMs": 66731,
+          "endMs": 66892,
+          "score": 0.658
+        },
+        {
+          "text": "không",
+          "startMs": 66993,
+          "endMs": 67194,
+          "score": 0.656
+        },
+        {
+          "text": "cần",
+          "startMs": 67215,
+          "endMs": 67356,
+          "score": 0.333
+        },
+        {
+          "text": "ảnh",
+          "startMs": 67477,
+          "endMs": 67618,
+          "score": 0.688
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0016",
+      "blockId": "b-0012-43c401",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 68270,
+      "endMs": 71230,
+      "textPreview": "Tick mục Friends and Followers → Create File",
+      "words": [
+        {
+          "text": "Tick",
+          "startMs": 68310,
+          "endMs": 68451,
+          "score": 0.522
+        },
+        {
+          "text": "mục",
+          "startMs": 68491,
+          "endMs": 68632,
+          "score": 0.434
+        },
+        {
+          "text": "Friends",
+          "startMs": 68712,
+          "endMs": 69015,
+          "score": 0.59
+        },
+        {
+          "text": "and",
+          "startMs": 69176,
+          "endMs": 69296,
+          "score": 0.665
+        },
+        {
+          "text": "Followers",
+          "startMs": 69377,
+          "endMs": 69860,
+          "score": 0.658
+        },
+        {
+          "text": "sang",
+          "startMs": 69921,
+          "endMs": 70102,
+          "score": 0.69
+        },
+        {
+          "text": "Create",
+          "startMs": 70162,
+          "endMs": 70525,
+          "score": 0.393
+        },
+        {
+          "text": "File",
+          "startMs": 70565,
+          "endMs": 70867,
+          "score": 0.668
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0017",
+      "blockId": "b-0013-1742c5",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 71680,
+      "endMs": 74640,
+      "textPreview": "Đợi Facebook gửi email → Download ZIP",
+      "words": [
+        {
+          "text": "Đợi",
+          "startMs": 71780,
+          "endMs": 71961,
+          "score": 1.0
+        },
+        {
+          "text": "Facebook",
+          "startMs": 72022,
+          "endMs": 72445,
+          "score": 0.158
+        },
+        {
+          "text": "gửi",
+          "startMs": 72525,
+          "endMs": 72706,
+          "score": 0.666
+        },
+        {
+          "text": "email",
+          "startMs": 72827,
+          "endMs": 73129,
+          "score": 0.224
+        },
+        {
+          "text": "sang",
+          "startMs": 73210,
+          "endMs": 73431,
+          "score": 0.788
+        },
+        {
+          "text": "Download",
+          "startMs": 73512,
+          "endMs": 73935,
+          "score": 0.581
+        },
+        {
+          "text": "Z",
+          "startMs": 73995,
+          "endMs": 74015,
+          "score": 0.004
+        },
+        {
+          "text": "I",
+          "startMs": 74096,
+          "endMs": 74116,
+          "score": 0.998
+        },
+        {
+          "text": "P",
+          "startMs": 74257,
+          "endMs": 74277,
+          "score": 0.964
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0018",
+      "blockId": "b-0014-978bf8",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 75290,
+      "endMs": 78890,
+      "textPreview": "1.2 Cấu Trúc File JSON Facebook Export",
+      "words": [
+        {
+          "text": "một",
+          "startMs": 75370,
+          "endMs": 75531,
+          "score": 0.653
+        },
+        {
+          "text": "chấm",
+          "startMs": 75591,
+          "endMs": 75752,
+          "score": 0.362
+        },
+        {
+          "text": "hai",
+          "startMs": 75812,
+          "endMs": 75933,
+          "score": 0.882
+        },
+        {
+          "text": "Cấu",
+          "startMs": 75993,
+          "endMs": 76114,
+          "score": 0.037
+        },
+        {
+          "text": "Trúc",
+          "startMs": 76154,
+          "endMs": 76315,
+          "score": 0.31
+        },
+        {
+          "text": "File",
+          "startMs": 76436,
+          "endMs": 76778,
+          "score": 0.493
+        },
+        {
+          "text": "J",
+          "startMs": 76818,
+          "endMs": 76838,
+          "score": 0.0
+        },
+        {
+          "text": "S",
+          "startMs": 77120,
+          "endMs": 77140,
+          "score": 0.983
+        },
+        {
+          "text": "O",
+          "startMs": 77301,
+          "endMs": 77341,
+          "score": 0.777
+        },
+        {
+          "text": "N",
+          "startMs": 77683,
+          "endMs": 77703,
+          "score": 0.992
+        },
+        {
+          "text": "Facebook",
+          "startMs": 77783,
+          "endMs": 78125,
+          "score": 0.327
+        },
+        {
+          "text": "Export",
+          "startMs": 78206,
+          "endMs": 78588,
+          "score": 0.743
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0019",
+      "blockId": "b-0015-0354dc",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 79640,
+      "endMs": 82040,
+      "textPreview": "1.3 Cấu Trúc friends.json",
+      "words": [
+        {
+          "text": "một",
+          "startMs": 79680,
+          "endMs": 79821,
+          "score": 0.986
+        },
+        {
+          "text": "chấm",
+          "startMs": 79861,
+          "endMs": 80003,
+          "score": 0.727
+        },
+        {
+          "text": "ba",
+          "startMs": 80063,
+          "endMs": 80164,
+          "score": 0.988
+        },
+        {
+          "text": "Cấu",
+          "startMs": 80265,
+          "endMs": 80406,
+          "score": 0.926
+        },
+        {
+          "text": "Trúc",
+          "startMs": 80466,
+          "endMs": 80628,
+          "score": 0.427
+        },
+        {
+          "text": "friends",
+          "startMs": 80688,
+          "endMs": 80991,
+          "score": 0.467
+        },
+        {
+          "text": "chấm",
+          "startMs": 81011,
+          "endMs": 81172,
+          "score": 0.856
+        },
+        {
+          "text": "json",
+          "startMs": 81233,
+          "endMs": 81656,
+          "score": 0.438
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0020",
+      "blockId": "b-0016-d9d2a4",
+      "type": "callout",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 82490,
+      "endMs": 93770,
+      "textPreview": "Cảnh báo. Facebook JSON export chỉ có tên và timestamp kết bạn . Để có thêm dữ liệu (profile URL, mutual friends, activi...",
+      "words": [
+        {
+          "text": "Cảnh",
+          "startMs": 82530,
+          "endMs": 82710,
+          "score": 0.994
+        },
+        {
+          "text": "báo",
+          "startMs": 82750,
+          "endMs": 82930,
+          "score": 0.988
+        },
+        {
+          "text": "Facebook",
+          "startMs": 83010,
+          "endMs": 83431,
+          "score": 0.266
+        },
+        {
+          "text": "J",
+          "startMs": 83531,
+          "endMs": 83551,
+          "score": 0.314
+        },
+        {
+          "text": "S",
+          "startMs": 83872,
+          "endMs": 83892,
+          "score": 0.981
+        },
+        {
+          "text": "O",
+          "startMs": 84012,
+          "endMs": 84032,
+          "score": 0.995
+        },
+        {
+          "text": "N",
+          "startMs": 84293,
+          "endMs": 84313,
+          "score": 0.934
+        },
+        {
+          "text": "export",
+          "startMs": 84413,
+          "endMs": 84774,
+          "score": 0.723
+        },
+        {
+          "text": "chỉ",
+          "startMs": 84834,
+          "endMs": 84934,
+          "score": 0.952
+        },
+        {
+          "text": "có",
+          "startMs": 84994,
+          "endMs": 85054,
+          "score": 0.993
+        },
+        {
+          "text": "tên",
+          "startMs": 85134,
+          "endMs": 85335,
+          "score": 0.988
+        },
+        {
+          "text": "và",
+          "startMs": 85435,
+          "endMs": 85495,
+          "score": 0.998
+        },
+        {
+          "text": "timestamp",
+          "startMs": 85595,
+          "endMs": 86036,
+          "score": 0.623
+        },
+        {
+          "text": "kết",
+          "startMs": 86096,
+          "endMs": 86236,
+          "score": 0.943
+        },
+        {
+          "text": "bạn",
+          "startMs": 86276,
+          "endMs": 86436,
+          "score": 0.943
+        },
+        {
+          "text": "Để",
+          "startMs": 86837,
+          "endMs": 86917,
+          "score": 0.998
+        },
+        {
+          "text": "có",
+          "startMs": 86977,
+          "endMs": 87038,
+          "score": 0.995
+        },
+        {
+          "text": "thêm",
+          "startMs": 87098,
+          "endMs": 87258,
+          "score": 0.997
+        },
+        {
+          "text": "dữ",
+          "startMs": 87338,
+          "endMs": 87418,
+          "score": 0.543
+        },
+        {
+          "text": "liệu",
+          "startMs": 87518,
+          "endMs": 87679,
+          "score": 0.955
+        },
+        {
+          "text": "profile",
+          "startMs": 87819,
+          "endMs": 88320,
+          "score": 0.623
+        },
+        {
+          "text": "U",
+          "startMs": 88360,
+          "endMs": 88380,
+          "score": 0.958
+        },
+        {
+          "text": "R",
+          "startMs": 88660,
+          "endMs": 88680,
+          "score": 0.814
+        },
+        {
+          "text": "L",
+          "startMs": 88881,
+          "endMs": 88901,
+          "score": 0.945
+        },
+        {
+          "text": "mutual",
+          "startMs": 89282,
+          "endMs": 89602,
+          "score": 0.631
+        },
+        {
+          "text": "friends",
+          "startMs": 89662,
+          "endMs": 89943,
+          "score": 0.524
+        },
+        {
+          "text": "activity",
+          "startMs": 90283,
+          "endMs": 90784,
+          "score": 0.968
+        },
+        {
+          "text": "cần",
+          "startMs": 91085,
+          "endMs": 91205,
+          "score": 0.892
+        },
+        {
+          "text": "bổ",
+          "startMs": 91265,
+          "endMs": 91345,
+          "score": 0.654
+        },
+        {
+          "text": "sung",
+          "startMs": 91485,
+          "endMs": 91666,
+          "score": 0.723
+        },
+        {
+          "text": "bằng",
+          "startMs": 91726,
+          "endMs": 91886,
+          "score": 0.956
+        },
+        {
+          "text": "các",
+          "startMs": 91926,
+          "endMs": 92046,
+          "score": 0.995
+        },
+        {
+          "text": "cách",
+          "startMs": 92087,
+          "endMs": 92247,
+          "score": 0.953
+        },
+        {
+          "text": "ở",
+          "startMs": 92407,
+          "endMs": 92427,
+          "score": 0.995
+        },
+        {
+          "text": "mục",
+          "startMs": 92527,
+          "endMs": 92648,
+          "score": 0.753
+        },
+        {
+          "text": "một",
+          "startMs": 92728,
+          "endMs": 92868,
+          "score": 0.948
+        },
+        {
+          "text": "chấm",
+          "startMs": 92948,
+          "endMs": 93108,
+          "score": 0.837
+        },
+        {
+          "text": "bốn",
+          "startMs": 93168,
+          "endMs": 93349,
+          "score": 0.687
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0021",
+      "blockId": "b-0017-7caf40",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 94520,
+      "endMs": 96840,
+      "textPreview": "1.4 Bổ Sung Dữ Liệu (Nâng Cao)",
+      "words": [
+        {
+          "text": "Bổ",
+          "startMs": 95185,
+          "endMs": 95266,
+          "score": 0.6
+        },
+        {
+          "text": "Sung",
+          "startMs": 95367,
+          "endMs": 95548,
+          "score": 0.721
+        },
+        {
+          "text": "Dữ",
+          "startMs": 95589,
+          "endMs": 95690,
+          "score": 0.591
+        },
+        {
+          "text": "Liệu",
+          "startMs": 95770,
+          "endMs": 95952,
+          "score": 0.986
+        },
+        {
+          "text": "Nâng",
+          "startMs": 96174,
+          "endMs": 96355,
+          "score": 0.939
+        },
+        {
+          "text": "Cao",
+          "startMs": 96396,
+          "endMs": 96638,
+          "score": 0.995
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0022",
+      "blockId": "b-0018-80c1fb",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 97490,
+      "endMs": 101650,
+      "textPreview": "Để phân tích sâu hơn, bạn cần bổ sung thêm thông tin cho mỗi tài khoản:",
+      "words": [
+        {
+          "text": "Để",
+          "startMs": 97610,
+          "endMs": 97690,
+          "score": 0.741
+        },
+        {
+          "text": "phân",
+          "startMs": 97791,
+          "endMs": 97912,
+          "score": 0.985
+        },
+        {
+          "text": "tích",
+          "startMs": 97952,
+          "endMs": 98112,
+          "score": 0.769
+        },
+        {
+          "text": "sâu",
+          "startMs": 98153,
+          "endMs": 98334,
+          "score": 0.713
+        },
+        {
+          "text": "hơn",
+          "startMs": 98394,
+          "endMs": 98615,
+          "score": 0.914
+        },
+        {
+          "text": "bạn",
+          "startMs": 98977,
+          "endMs": 99117,
+          "score": 0.993
+        },
+        {
+          "text": "cần",
+          "startMs": 99178,
+          "endMs": 99298,
+          "score": 0.431
+        },
+        {
+          "text": "bổ",
+          "startMs": 99379,
+          "endMs": 99459,
+          "score": 0.995
+        },
+        {
+          "text": "sung",
+          "startMs": 99600,
+          "endMs": 99821,
+          "score": 0.664
+        },
+        {
+          "text": "thêm",
+          "startMs": 99901,
+          "endMs": 100062,
+          "score": 0.997
+        },
+        {
+          "text": "thông",
+          "startMs": 100142,
+          "endMs": 100323,
+          "score": 0.945
+        },
+        {
+          "text": "tin",
+          "startMs": 100383,
+          "endMs": 100584,
+          "score": 0.998
+        },
+        {
+          "text": "cho",
+          "startMs": 100685,
+          "endMs": 100785,
+          "score": 0.993
+        },
+        {
+          "text": "mỗi",
+          "startMs": 100846,
+          "endMs": 100986,
+          "score": 0.999
+        },
+        {
+          "text": "tài",
+          "startMs": 101027,
+          "endMs": 101187,
+          "score": 0.908
+        },
+        {
+          "text": "khoản",
+          "startMs": 101248,
+          "endMs": 101489,
+          "score": 0.96
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0023",
+      "blockId": "b-0019-43fb67",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 102100,
+      "endMs": 106100,
+      "textPreview": "Cách 1: Manual enrichment (An toàn, tuân thủ ToS)",
+      "words": [
+        {
+          "text": "Cách",
+          "startMs": 102140,
+          "endMs": 102341,
+          "score": 0.668
+        },
+        {
+          "text": "Manual",
+          "startMs": 102703,
+          "endMs": 103245,
+          "score": 0.473
+        },
+        {
+          "text": "enrichment",
+          "startMs": 103386,
+          "endMs": 103969,
+          "score": 0.697
+        },
+        {
+          "text": "An",
+          "startMs": 104170,
+          "endMs": 104270,
+          "score": 0.993
+        },
+        {
+          "text": "toàn",
+          "startMs": 104351,
+          "endMs": 104572,
+          "score": 0.71
+        },
+        {
+          "text": "tuân",
+          "startMs": 104753,
+          "endMs": 104893,
+          "score": 0.33
+        },
+        {
+          "text": "thủ",
+          "startMs": 104934,
+          "endMs": 105034,
+          "score": 0.668
+        },
+        {
+          "text": "T",
+          "startMs": 105195,
+          "endMs": 105215,
+          "score": 0.987
+        },
+        {
+          "text": "O",
+          "startMs": 105436,
+          "endMs": 105456,
+          "score": 0.991
+        },
+        {
+          "text": "S",
+          "startMs": 105818,
+          "endMs": 105838,
+          "score": 0.985
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0024",
+      "blockId": "b-0020-b03111",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 106550,
+      "endMs": 109910,
+      "textPreview": "Tạo file CSV bổ sung với các cột dưới đây",
+      "words": [
+        {
+          "text": "Tạo",
+          "startMs": 106590,
+          "endMs": 106771,
+          "score": 0.994
+        },
+        {
+          "text": "file",
+          "startMs": 106871,
+          "endMs": 107193,
+          "score": 0.219
+        },
+        {
+          "text": "C",
+          "startMs": 107193,
+          "endMs": 107213,
+          "score": 0.753
+        },
+        {
+          "text": "S",
+          "startMs": 107555,
+          "endMs": 107576,
+          "score": 0.434
+        },
+        {
+          "text": "V",
+          "startMs": 107676,
+          "endMs": 107696,
+          "score": 0.976
+        },
+        {
+          "text": "bổ",
+          "startMs": 107958,
+          "endMs": 108038,
+          "score": 0.954
+        },
+        {
+          "text": "sung",
+          "startMs": 108179,
+          "endMs": 108380,
+          "score": 0.78
+        },
+        {
+          "text": "với",
+          "startMs": 108501,
+          "endMs": 108622,
+          "score": 0.999
+        },
+        {
+          "text": "các",
+          "startMs": 108642,
+          "endMs": 108803,
+          "score": 0.997
+        },
+        {
+          "text": "cột",
+          "startMs": 108904,
+          "endMs": 109064,
+          "score": 0.994
+        },
+        {
+          "text": "dưới",
+          "startMs": 109125,
+          "endMs": 109326,
+          "score": 0.611
+        },
+        {
+          "text": "đây",
+          "startMs": 109386,
+          "endMs": 109547,
+          "score": 0.999
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0025",
+      "blockId": "b-0021-b28636",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 110360,
+      "endMs": 112200,
+      "textPreview": "Ghi chú thủ công từ quan sát",
+      "words": [
+        {
+          "text": "Ghi",
+          "startMs": 110461,
+          "endMs": 110562,
+          "score": 0.692
+        },
+        {
+          "text": "chú",
+          "startMs": 110703,
+          "endMs": 110804,
+          "score": 0.994
+        },
+        {
+          "text": "thủ",
+          "startMs": 110946,
+          "endMs": 111047,
+          "score": 0.907
+        },
+        {
+          "text": "công",
+          "startMs": 111189,
+          "endMs": 111370,
+          "score": 0.958
+        },
+        {
+          "text": "từ",
+          "startMs": 111431,
+          "endMs": 111512,
+          "score": 0.998
+        },
+        {
+          "text": "quan",
+          "startMs": 111613,
+          "endMs": 111795,
+          "score": 0.946
+        },
+        {
+          "text": "sát",
+          "startMs": 111876,
+          "endMs": 112098,
+          "score": 0.639
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0026",
+      "blockId": "b-0022-7bfd14",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 112650,
+      "endMs": 116090,
+      "textPreview": "Cách 2: Facebook Graph API (Cần App approval)",
+      "words": [
+        {
+          "text": "Cách",
+          "startMs": 112730,
+          "endMs": 112871,
+          "score": 0.696
+        },
+        {
+          "text": "Facebook",
+          "startMs": 113173,
+          "endMs": 113595,
+          "score": 0.369
+        },
+        {
+          "text": "Graph",
+          "startMs": 113655,
+          "endMs": 113877,
+          "score": 0.392
+        },
+        {
+          "text": "A",
+          "startMs": 113977,
+          "endMs": 113997,
+          "score": 0.986
+        },
+        {
+          "text": "P",
+          "startMs": 114118,
+          "endMs": 114138,
+          "score": 0.941
+        },
+        {
+          "text": "I",
+          "startMs": 114178,
+          "endMs": 114199,
+          "score": 0.993
+        },
+        {
+          "text": "Cần",
+          "startMs": 114239,
+          "endMs": 115023,
+          "score": 0.636
+        },
+        {
+          "text": "App",
+          "startMs": 115204,
+          "endMs": 115305,
+          "score": 0.528
+        },
+        {
+          "text": "approval",
+          "startMs": 115385,
+          "endMs": 115828,
+          "score": 0.331
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0027",
+      "blockId": "b-0023-32acb2",
+      "type": "callout",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 116540,
+      "endMs": 122620,
+      "textPreview": "Ghi chú. Graph API hiện chỉ trả về bạn bè cùng dùng app (hạn chế từ 2018).",
+      "words": [
+        {
+          "text": "Ghi",
+          "startMs": 116640,
+          "endMs": 116700,
+          "score": 0.267
+        },
+        {
+          "text": "chú",
+          "startMs": 116820,
+          "endMs": 116921,
+          "score": 0.96
+        },
+        {
+          "text": "Graph",
+          "startMs": 117141,
+          "endMs": 117422,
+          "score": 0.401
+        },
+        {
+          "text": "A",
+          "startMs": 117463,
+          "endMs": 117483,
+          "score": 0.55
+        },
+        {
+          "text": "P",
+          "startMs": 117583,
+          "endMs": 117603,
+          "score": 0.972
+        },
+        {
+          "text": "I",
+          "startMs": 117663,
+          "endMs": 117683,
+          "score": 0.727
+        },
+        {
+          "text": "hiện",
+          "startMs": 118125,
+          "endMs": 118305,
+          "score": 0.749
+        },
+        {
+          "text": "chỉ",
+          "startMs": 118345,
+          "endMs": 118426,
+          "score": 0.99
+        },
+        {
+          "text": "trả",
+          "startMs": 118466,
+          "endMs": 118606,
+          "score": 0.328
+        },
+        {
+          "text": "về",
+          "startMs": 118747,
+          "endMs": 118827,
+          "score": 0.5
+        },
+        {
+          "text": "bạn",
+          "startMs": 118887,
+          "endMs": 119028,
+          "score": 0.868
+        },
+        {
+          "text": "bè",
+          "startMs": 119088,
+          "endMs": 119248,
+          "score": 0.994
+        },
+        {
+          "text": "cùng",
+          "startMs": 119369,
+          "endMs": 119549,
+          "score": 0.712
+        },
+        {
+          "text": "dùng",
+          "startMs": 119630,
+          "endMs": 119830,
+          "score": 0.742
+        },
+        {
+          "text": "app",
+          "startMs": 119951,
+          "endMs": 120111,
+          "score": 0.48
+        },
+        {
+          "text": "hạn",
+          "startMs": 120392,
+          "endMs": 120553,
+          "score": 0.989
+        },
+        {
+          "text": "chế",
+          "startMs": 120613,
+          "endMs": 120733,
+          "score": 0.98
+        },
+        {
+          "text": "từ",
+          "startMs": 120954,
+          "endMs": 121034,
+          "score": 0.997
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0028",
+      "blockId": "b-0024-4cc389",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 123270,
+      "endMs": 127430,
+      "textPreview": "1.5 Cấu Trúc Dữ Liệu Đề Xuất (CSV/JSON)",
+      "words": [
+        {
+          "text": "Cấu",
+          "startMs": 123511,
+          "endMs": 123993,
+          "score": 0.889
+        },
+        {
+          "text": "Trúc",
+          "startMs": 124114,
+          "endMs": 124274,
+          "score": 0.471
+        },
+        {
+          "text": "Dữ",
+          "startMs": 124335,
+          "endMs": 124435,
+          "score": 0.543
+        },
+        {
+          "text": "Liệu",
+          "startMs": 124495,
+          "endMs": 124656,
+          "score": 0.996
+        },
+        {
+          "text": "Đề",
+          "startMs": 124696,
+          "endMs": 124797,
+          "score": 0.928
+        },
+        {
+          "text": "Xuất",
+          "startMs": 124917,
+          "endMs": 125078,
+          "score": 0.667
+        },
+        {
+          "text": "C",
+          "startMs": 125360,
+          "endMs": 125380,
+          "score": 0.111
+        },
+        {
+          "text": "S",
+          "startMs": 125741,
+          "endMs": 125761,
+          "score": 0.962
+        },
+        {
+          "text": "V",
+          "startMs": 125842,
+          "endMs": 125862,
+          "score": 0.99
+        },
+        {
+          "text": "J",
+          "startMs": 126364,
+          "endMs": 126384,
+          "score": 0.252
+        },
+        {
+          "text": "S",
+          "startMs": 126746,
+          "endMs": 126766,
+          "score": 0.969
+        },
+        {
+          "text": "O",
+          "startMs": 126967,
+          "endMs": 126987,
+          "score": 0.943
+        },
+        {
+          "text": "N",
+          "startMs": 127229,
+          "endMs": 127249,
+          "score": 0.926
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0029",
+      "blockId": "b-0025-2ef5c2",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 128080,
+      "endMs": 131840,
+      "textPreview": "Tạo file friendsenriched.csv với schema sau:",
+      "words": [
+        {
+          "text": "Tạo",
+          "startMs": 128160,
+          "endMs": 128341,
+          "score": 0.942
+        },
+        {
+          "text": "file",
+          "startMs": 128421,
+          "endMs": 128703,
+          "score": 0.221
+        },
+        {
+          "text": "friendsenriched",
+          "startMs": 128743,
+          "endMs": 129628,
+          "score": 0.493
+        },
+        {
+          "text": "chấm",
+          "startMs": 129648,
+          "endMs": 129829,
+          "score": 0.723
+        },
+        {
+          "text": "C",
+          "startMs": 130030,
+          "endMs": 130050,
+          "score": 0.129
+        },
+        {
+          "text": "S",
+          "startMs": 130392,
+          "endMs": 130412,
+          "score": 0.04
+        },
+        {
+          "text": "V",
+          "startMs": 130492,
+          "endMs": 130512,
+          "score": 0.614
+        },
+        {
+          "text": "với",
+          "startMs": 130754,
+          "endMs": 130915,
+          "score": 0.988
+        },
+        {
+          "text": "schema",
+          "startMs": 130955,
+          "endMs": 131297,
+          "score": 0.454
+        },
+        {
+          "text": "sau",
+          "startMs": 131397,
+          "endMs": 131598,
+          "score": 0.901
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0030",
+      "blockId": "b-0026-dfc138",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 132290,
+      "endMs": 136210,
+      "textPreview": "Bảng so sánh gồm 12 dòng về Cột, Mô Tả, Nguồn, Dùng Cho.",
+      "words": [
+        {
+          "text": "Bảng",
+          "startMs": 132390,
+          "endMs": 132551,
+          "score": 0.772
+        },
+        {
+          "text": "so",
+          "startMs": 132611,
+          "endMs": 132712,
+          "score": 0.849
+        },
+        {
+          "text": "sánh",
+          "startMs": 132812,
+          "endMs": 133013,
+          "score": 0.824
+        },
+        {
+          "text": "gồm",
+          "startMs": 133114,
+          "endMs": 133355,
+          "score": 0.322
+        },
+        {
+          "text": "dòng",
+          "startMs": 133797,
+          "endMs": 134018,
+          "score": 0.734
+        },
+        {
+          "text": "về",
+          "startMs": 134059,
+          "endMs": 134139,
+          "score": 0.901
+        },
+        {
+          "text": "Cột",
+          "startMs": 134239,
+          "endMs": 134420,
+          "score": 0.942
+        },
+        {
+          "text": "Mô",
+          "startMs": 134561,
+          "endMs": 134642,
+          "score": 0.98
+        },
+        {
+          "text": "Tả",
+          "startMs": 134742,
+          "endMs": 134843,
+          "score": 0.997
+        },
+        {
+          "text": "Nguồn",
+          "startMs": 135184,
+          "endMs": 135426,
+          "score": 0.89
+        },
+        {
+          "text": "Dùng",
+          "startMs": 135606,
+          "endMs": 135807,
+          "score": 0.86
+        },
+        {
+          "text": "Cho",
+          "startMs": 135888,
+          "endMs": 136008,
+          "score": 0.971
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0031",
+      "blockId": "b-0027-570775",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 136860,
+      "endMs": 138940,
+      "textPreview": "Phase 2: 🧹 Làm Sạch & Chuẩn Hóa",
+      "words": [
+        {
+          "text": "Phase",
+          "startMs": 136900,
+          "endMs": 137324,
+          "score": 0.615
+        },
+        {
+          "text": "Làm",
+          "startMs": 137506,
+          "endMs": 137647,
+          "score": 0.999
+        },
+        {
+          "text": "Sạch",
+          "startMs": 137708,
+          "endMs": 137889,
+          "score": 0.894
+        },
+        {
+          "text": "Chuẩn",
+          "startMs": 138091,
+          "endMs": 138253,
+          "score": 0.957
+        },
+        {
+          "text": "Hóa",
+          "startMs": 138334,
+          "endMs": 138455,
+          "score": 0.647
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0032",
+      "blockId": "b-0028-5e2964",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 139690,
+      "endMs": 142250,
+      "textPreview": "2.1 Load và Parse Facebook Export",
+      "words": [
+        {
+          "text": "Load",
+          "startMs": 140234,
+          "endMs": 140415,
+          "score": 0.351
+        },
+        {
+          "text": "và",
+          "startMs": 140758,
+          "endMs": 140859,
+          "score": 0.998
+        },
+        {
+          "text": "Parse",
+          "startMs": 141020,
+          "endMs": 141242,
+          "score": 0.512
+        },
+        {
+          "text": "Facebook",
+          "startMs": 141302,
+          "endMs": 141645,
+          "score": 0.163
+        },
+        {
+          "text": "Export",
+          "startMs": 141766,
+          "endMs": 142108,
+          "score": 0.531
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0033",
+      "blockId": "b-0029-24a1c0",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 143000,
+      "endMs": 145560,
+      "textPreview": "2.2 Phân Tích Tên (Name Pattern Detection)",
+      "words": [
+        {
+          "text": "Phân",
+          "startMs": 143443,
+          "endMs": 143564,
+          "score": 0.99
+        },
+        {
+          "text": "Tích",
+          "startMs": 143604,
+          "endMs": 143745,
+          "score": 0.846
+        },
+        {
+          "text": "Tên",
+          "startMs": 143806,
+          "endMs": 143987,
+          "score": 0.478
+        },
+        {
+          "text": "Name",
+          "startMs": 144189,
+          "endMs": 144390,
+          "score": 0.498
+        },
+        {
+          "text": "Pattern",
+          "startMs": 144431,
+          "endMs": 144773,
+          "score": 0.57
+        },
+        {
+          "text": "Detection",
+          "startMs": 144854,
+          "endMs": 145378,
+          "score": 0.515
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0034",
+      "blockId": "b-0030-9e66e6",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 146310,
+      "endMs": 149590,
+      "textPreview": "Phase 3: 🤖 Phát Hiện Tài Khoản Ảo (Fake Account Detection)",
+      "words": [
+        {
+          "text": "Phase",
+          "startMs": 146330,
+          "endMs": 146571,
+          "score": 0.285
+        },
+        {
+          "text": "Phát",
+          "startMs": 146611,
+          "endMs": 147215,
+          "score": 0.405
+        },
+        {
+          "text": "Hiện",
+          "startMs": 147215,
+          "endMs": 147376,
+          "score": 0.573
+        },
+        {
+          "text": "Tài",
+          "startMs": 147436,
+          "endMs": 147557,
+          "score": 0.877
+        },
+        {
+          "text": "Khoản",
+          "startMs": 147617,
+          "endMs": 147778,
+          "score": 0.571
+        },
+        {
+          "text": "Ảo",
+          "startMs": 147899,
+          "endMs": 148000,
+          "score": 0.497
+        },
+        {
+          "text": "Fake",
+          "startMs": 148221,
+          "endMs": 148543,
+          "score": 0.384
+        },
+        {
+          "text": "Account",
+          "startMs": 148583,
+          "endMs": 148925,
+          "score": 0.346
+        },
+        {
+          "text": "Detection",
+          "startMs": 148966,
+          "endMs": 149429,
+          "score": 0.712
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0035",
+      "blockId": "b-0031-d5d734",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 150340,
+      "endMs": 152420,
+      "textPreview": "3.1 Feature Engineering",
+      "words": [
+        {
+          "text": "Feature",
+          "startMs": 150380,
+          "endMs": 151349,
+          "score": 0.179
+        },
+        {
+          "text": "Engineering",
+          "startMs": 151511,
+          "endMs": 152137,
+          "score": 0.85
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0036",
+      "blockId": "b-0032-2b6d17",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 153170,
+      "endMs": 155330,
+      "textPreview": "3.2 Bảng Tiêu Chí Phát Hiện Fake",
+      "words": [
+        {
+          "text": "Bảng",
+          "startMs": 153997,
+          "endMs": 154159,
+          "score": 0.837
+        },
+        {
+          "text": "Tiêu",
+          "startMs": 154219,
+          "endMs": 154361,
+          "score": 0.953
+        },
+        {
+          "text": "Chí",
+          "startMs": 154421,
+          "endMs": 154522,
+          "score": 0.997
+        },
+        {
+          "text": "Phát",
+          "startMs": 154623,
+          "endMs": 154744,
+          "score": 0.997
+        },
+        {
+          "text": "Hiện",
+          "startMs": 154784,
+          "endMs": 154946,
+          "score": 0.999
+        },
+        {
+          "text": "Fake",
+          "startMs": 155067,
+          "endMs": 155249,
+          "score": 0.001
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0037",
+      "blockId": "b-0033-d2d66a",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 155980,
+      "endMs": 160380,
+      "textPreview": "Bảng so sánh gồm 5 dòng về Signal, Trọng Số, Mô Tả, Dấu Hiệu Fake.",
+      "words": [
+        {
+          "text": "Bảng",
+          "startMs": 156080,
+          "endMs": 156261,
+          "score": 0.777
+        },
+        {
+          "text": "so",
+          "startMs": 156321,
+          "endMs": 156442,
+          "score": 0.837
+        },
+        {
+          "text": "sánh",
+          "startMs": 156542,
+          "endMs": 156743,
+          "score": 0.831
+        },
+        {
+          "text": "gồm",
+          "startMs": 156864,
+          "endMs": 157245,
+          "score": 0.609
+        },
+        {
+          "text": "dòng",
+          "startMs": 157326,
+          "endMs": 157547,
+          "score": 0.77
+        },
+        {
+          "text": "về",
+          "startMs": 157607,
+          "endMs": 157687,
+          "score": 0.989
+        },
+        {
+          "text": "Signal",
+          "startMs": 157808,
+          "endMs": 158230,
+          "score": 0.34
+        },
+        {
+          "text": "Trọng",
+          "startMs": 158350,
+          "endMs": 158531,
+          "score": 0.775
+        },
+        {
+          "text": "Số",
+          "startMs": 158611,
+          "endMs": 158732,
+          "score": 0.226
+        },
+        {
+          "text": "Mô",
+          "startMs": 159074,
+          "endMs": 159154,
+          "score": 0.919
+        },
+        {
+          "text": "Tả",
+          "startMs": 159254,
+          "endMs": 159355,
+          "score": 0.994
+        },
+        {
+          "text": "Dấu",
+          "startMs": 159676,
+          "endMs": 159797,
+          "score": 0.121
+        },
+        {
+          "text": "Hiệu",
+          "startMs": 159857,
+          "endMs": 159998,
+          "score": 0.89
+        },
+        {
+          "text": "Fake",
+          "startMs": 160078,
+          "endMs": 160319,
+          "score": 0.004
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0038",
+      "blockId": "b-0034-8d0532",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 161030,
+      "endMs": 163990,
+      "textPreview": "3.3 Machine Learning Approach (Nâng Cao)",
+      "words": [
+        {
+          "text": "Machine",
+          "startMs": 161070,
+          "endMs": 162097,
+          "score": 0.702
+        },
+        {
+          "text": "Learning",
+          "startMs": 162197,
+          "endMs": 162520,
+          "score": 0.468
+        },
+        {
+          "text": "Approach",
+          "startMs": 162640,
+          "endMs": 163063,
+          "score": 0.582
+        },
+        {
+          "text": "Nâng",
+          "startMs": 163204,
+          "endMs": 163365,
+          "score": 0.821
+        },
+        {
+          "text": "Cao",
+          "startMs": 163406,
+          "endMs": 163607,
+          "score": 0.935
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0039",
+      "blockId": "b-0035-c702af",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 164740,
+      "endMs": 168740,
+      "textPreview": "Phase 4: 🕸️ Gom Cụm Mối Quan Hệ (Relationship Clustering)",
+      "words": [
+        {
+          "text": "Phase",
+          "startMs": 164860,
+          "endMs": 165142,
+          "score": 0.303
+        },
+        {
+          "text": "Gom",
+          "startMs": 165624,
+          "endMs": 165785,
+          "score": 0.898
+        },
+        {
+          "text": "Cụm",
+          "startMs": 165885,
+          "endMs": 166026,
+          "score": 0.619
+        },
+        {
+          "text": "Mối",
+          "startMs": 166066,
+          "endMs": 166207,
+          "score": 0.901
+        },
+        {
+          "text": "Quan",
+          "startMs": 166247,
+          "endMs": 166388,
+          "score": 0.975
+        },
+        {
+          "text": "Hệ",
+          "startMs": 166428,
+          "endMs": 166508,
+          "score": 0.992
+        },
+        {
+          "text": "Relationship",
+          "startMs": 166930,
+          "endMs": 167634,
+          "score": 0.555
+        },
+        {
+          "text": "Clustering",
+          "startMs": 167755,
+          "endMs": 168398,
+          "score": 0.81
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0040",
+      "blockId": "b-0036-2e8d7b",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 169490,
+      "endMs": 171490,
+      "textPreview": "4.1 Xây Dựng Social Graph",
+      "words": [
+        {
+          "text": "Xây",
+          "startMs": 170116,
+          "endMs": 170237,
+          "score": 0.952
+        },
+        {
+          "text": "Dựng",
+          "startMs": 170277,
+          "endMs": 170459,
+          "score": 0.925
+        },
+        {
+          "text": "Social",
+          "startMs": 170540,
+          "endMs": 170904,
+          "score": 0.287
+        },
+        {
+          "text": "Graph",
+          "startMs": 170944,
+          "endMs": 171227,
+          "score": 0.462
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0041",
+      "blockId": "b-0037-47e56a",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 172240,
+      "endMs": 174480,
+      "textPreview": "4.2 Gom Cụm Theo Thời Gian Kết Bạn",
+      "words": [
+        {
+          "text": "Gom",
+          "startMs": 172885,
+          "endMs": 173047,
+          "score": 0.661
+        },
+        {
+          "text": "Cụm",
+          "startMs": 173127,
+          "endMs": 173289,
+          "score": 0.649
+        },
+        {
+          "text": "Theo",
+          "startMs": 173390,
+          "endMs": 173551,
+          "score": 0.945
+        },
+        {
+          "text": "Thời",
+          "startMs": 173592,
+          "endMs": 173713,
+          "score": 0.826
+        },
+        {
+          "text": "Gian",
+          "startMs": 173753,
+          "endMs": 173914,
+          "score": 0.853
+        },
+        {
+          "text": "Kết",
+          "startMs": 173995,
+          "endMs": 174116,
+          "score": 0.663
+        },
+        {
+          "text": "Bạn",
+          "startMs": 174177,
+          "endMs": 174338,
+          "score": 0.968
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0042",
+      "blockId": "b-0038-e8ddd4",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 175230,
+      "endMs": 177470,
+      "textPreview": "4.3 Gom Cụm Theo Đặc Điểm Tương Đồng",
+      "words": [
+        {
+          "text": "Gom",
+          "startMs": 175855,
+          "endMs": 176017,
+          "score": 0.744
+        },
+        {
+          "text": "Cụm",
+          "startMs": 176138,
+          "endMs": 176279,
+          "score": 0.668
+        },
+        {
+          "text": "Theo",
+          "startMs": 176360,
+          "endMs": 176501,
+          "score": 0.915
+        },
+        {
+          "text": "Đặc",
+          "startMs": 176521,
+          "endMs": 176642,
+          "score": 0.674
+        },
+        {
+          "text": "Điểm",
+          "startMs": 176703,
+          "endMs": 176844,
+          "score": 0.994
+        },
+        {
+          "text": "Tương",
+          "startMs": 176925,
+          "endMs": 177106,
+          "score": 0.962
+        },
+        {
+          "text": "Đồng",
+          "startMs": 177126,
+          "endMs": 177288,
+          "score": 0.998
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0043",
+      "blockId": "b-0039-99451a",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 178220,
+      "endMs": 179900,
+      "textPreview": "Phase 5: 📊 Đánh Giá Hoạt Động",
+      "words": [
+        {
+          "text": "Phase",
+          "startMs": 178260,
+          "endMs": 178705,
+          "score": 0.481
+        },
+        {
+          "text": "Đánh",
+          "startMs": 179009,
+          "endMs": 179171,
+          "score": 0.967
+        },
+        {
+          "text": "Giá",
+          "startMs": 179211,
+          "endMs": 179313,
+          "score": 0.959
+        },
+        {
+          "text": "Hoạt",
+          "startMs": 179414,
+          "endMs": 179576,
+          "score": 0.829
+        },
+        {
+          "text": "Động",
+          "startMs": 179636,
+          "endMs": 179819,
+          "score": 0.935
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0044",
+      "blockId": "b-0040-3d5180",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 180650,
+      "endMs": 182730,
+      "textPreview": "5.1 Activity Scoring",
+      "words": [
+        {
+          "text": "Activity",
+          "startMs": 180791,
+          "endMs": 181861,
+          "score": 0.875
+        },
+        {
+          "text": "Scoring",
+          "startMs": 182023,
+          "endMs": 182487,
+          "score": 0.846
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0045",
+      "blockId": "b-0041-5dfad1",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 183480,
+      "endMs": 185080,
+      "textPreview": "5.2 Tổng Hợp Báo Cáo",
+      "words": [
+        {
+          "text": "năm",
+          "startMs": 183500,
+          "endMs": 183581,
+          "score": 0.408
+        },
+        {
+          "text": "chấm",
+          "startMs": 183621,
+          "endMs": 183763,
+          "score": 0.809
+        },
+        {
+          "text": "hai",
+          "startMs": 183824,
+          "endMs": 183966,
+          "score": 0.859
+        },
+        {
+          "text": "Tổng",
+          "startMs": 184047,
+          "endMs": 184209,
+          "score": 0.734
+        },
+        {
+          "text": "Hợp",
+          "startMs": 184229,
+          "endMs": 184371,
+          "score": 0.875
+        },
+        {
+          "text": "Báo",
+          "startMs": 184431,
+          "endMs": 184573,
+          "score": 0.992
+        },
+        {
+          "text": "Cáo",
+          "startMs": 184654,
+          "endMs": 184877,
+          "score": 0.993
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0046",
+      "blockId": "b-0042-ab486d",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 185830,
+      "endMs": 187670,
+      "textPreview": "Phase 6: 📑 Visualization",
+      "words": [
+        {
+          "text": "Phase",
+          "startMs": 185870,
+          "endMs": 186092,
+          "score": 0.27
+        },
+        {
+          "text": "sáu",
+          "startMs": 186153,
+          "endMs": 186355,
+          "score": 0.748
+        },
+        {
+          "text": "Visualization",
+          "startMs": 186598,
+          "endMs": 187447,
+          "score": 0.554
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0047",
+      "blockId": "b-0043-5b56d7",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 188420,
+      "endMs": 191220,
+      "textPreview": "6.1 Network Graph Visualization",
+      "words": [
+        {
+          "text": "sáu",
+          "startMs": 188440,
+          "endMs": 188601,
+          "score": 0.926
+        },
+        {
+          "text": "chấm",
+          "startMs": 188661,
+          "endMs": 188822,
+          "score": 0.863
+        },
+        {
+          "text": "một",
+          "startMs": 188903,
+          "endMs": 189064,
+          "score": 0.779
+        },
+        {
+          "text": "Network",
+          "startMs": 189165,
+          "endMs": 189548,
+          "score": 0.442
+        },
+        {
+          "text": "Graph",
+          "startMs": 189608,
+          "endMs": 189890,
+          "score": 0.571
+        },
+        {
+          "text": "Visualization",
+          "startMs": 189950,
+          "endMs": 190857,
+          "score": 0.741
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0048",
+      "blockId": "b-0044-ad9ec7",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 191970,
+      "endMs": 193810,
+      "textPreview": "6.2 Dashboard Charts",
+      "words": [
+        {
+          "text": "sáu",
+          "startMs": 192030,
+          "endMs": 192192,
+          "score": 0.952
+        },
+        {
+          "text": "chấm",
+          "startMs": 192253,
+          "endMs": 192414,
+          "score": 0.625
+        },
+        {
+          "text": "hai",
+          "startMs": 192495,
+          "endMs": 192657,
+          "score": 0.935
+        },
+        {
+          "text": "Dashboard",
+          "startMs": 192718,
+          "endMs": 193243,
+          "score": 0.543
+        },
+        {
+          "text": "Charts",
+          "startMs": 193304,
+          "endMs": 193607,
+          "score": 0.468
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0049",
+      "blockId": "b-0045-5aeabf",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 194560,
+      "endMs": 195920,
+      "textPreview": "🎯 Chạy Toàn Bộ Pipeline",
+      "words": [
+        {
+          "text": "Chạy",
+          "startMs": 194560,
+          "endMs": 194661,
+          "score": 0.288
+        },
+        {
+          "text": "Toàn",
+          "startMs": 194702,
+          "endMs": 194844,
+          "score": 0.525
+        },
+        {
+          "text": "Bộ",
+          "startMs": 194905,
+          "endMs": 194965,
+          "score": 0.856
+        },
+        {
+          "text": "Pipeline",
+          "startMs": 195108,
+          "endMs": 195574,
+          "score": 0.382
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0050",
+      "blockId": "b-0046-8b072f",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 196670,
+      "endMs": 198990,
+      "textPreview": "📦 Dependencies (Đã Cài Trong .venv)",
+      "words": [
+        {
+          "text": "Dependencies",
+          "startMs": 196730,
+          "endMs": 197476,
+          "score": 0.561
+        },
+        {
+          "text": "Đã",
+          "startMs": 197759,
+          "endMs": 197840,
+          "score": 0.999
+        },
+        {
+          "text": "Cài",
+          "startMs": 197920,
+          "endMs": 198082,
+          "score": 0.975
+        },
+        {
+          "text": "Trong",
+          "startMs": 198142,
+          "endMs": 198304,
+          "score": 0.979
+        },
+        {
+          "text": "chấm",
+          "startMs": 198344,
+          "endMs": 198485,
+          "score": 0.886
+        },
+        {
+          "text": "venv",
+          "startMs": 198606,
+          "endMs": 198848,
+          "score": 0.748
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0051",
+      "blockId": "b-0047-5d7307",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 199640,
+      "endMs": 203240,
+      "textPreview": "Bảng so sánh gồm 6 dòng về Package, Version, Vai Trò.",
+      "words": [
+        {
+          "text": "Bảng",
+          "startMs": 199760,
+          "endMs": 199941,
+          "score": 0.761
+        },
+        {
+          "text": "so",
+          "startMs": 199981,
+          "endMs": 200062,
+          "score": 0.684
+        },
+        {
+          "text": "sánh",
+          "startMs": 200162,
+          "endMs": 200364,
+          "score": 0.812
+        },
+        {
+          "text": "gồm",
+          "startMs": 200444,
+          "endMs": 200625,
+          "score": 0.395
+        },
+        {
+          "text": "dòng",
+          "startMs": 200947,
+          "endMs": 201168,
+          "score": 0.71
+        },
+        {
+          "text": "về",
+          "startMs": 201248,
+          "endMs": 201349,
+          "score": 0.521
+        },
+        {
+          "text": "Package",
+          "startMs": 201510,
+          "endMs": 201993,
+          "score": 0.488
+        },
+        {
+          "text": "Version",
+          "startMs": 202153,
+          "endMs": 202475,
+          "score": 0.423
+        },
+        {
+          "text": "Vai",
+          "startMs": 202636,
+          "endMs": 202797,
+          "score": 0.954
+        },
+        {
+          "text": "Trò",
+          "startMs": 202857,
+          "endMs": 202978,
+          "score": 0.337
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0052",
+      "blockId": "b-0048-314d55",
+      "type": "callout",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 203690,
+      "endMs": 210890,
+      "textPreview": "Ghi chú. Các packages polars , seaborn , scikit-learn là skill references (knowledge-based). Nếu chưa cài Python package...",
+      "words": [
+        {
+          "text": "Ghi",
+          "startMs": 203770,
+          "endMs": 203850,
+          "score": 0.331
+        },
+        {
+          "text": "chú",
+          "startMs": 203950,
+          "endMs": 204071,
+          "score": 0.951
+        },
+        {
+          "text": "Các",
+          "startMs": 204351,
+          "endMs": 204492,
+          "score": 0.91
+        },
+        {
+          "text": "packages",
+          "startMs": 204532,
+          "endMs": 205013,
+          "score": 0.508
+        },
+        {
+          "text": "polars",
+          "startMs": 205113,
+          "endMs": 205535,
+          "score": 0.486
+        },
+        {
+          "text": "seaborn",
+          "startMs": 205595,
+          "endMs": 205916,
+          "score": 0.546
+        },
+        {
+          "text": "scikit",
+          "startMs": 205936,
+          "endMs": 206337,
+          "score": 0.519
+        },
+        {
+          "text": "learn",
+          "startMs": 206377,
+          "endMs": 206557,
+          "score": 0.55
+        },
+        {
+          "text": "là",
+          "startMs": 206618,
+          "endMs": 206698,
+          "score": 0.997
+        },
+        {
+          "text": "skill",
+          "startMs": 206838,
+          "endMs": 207099,
+          "score": 0.629
+        },
+        {
+          "text": "references",
+          "startMs": 207179,
+          "endMs": 207841,
+          "score": 0.749
+        },
+        {
+          "text": "knowledge",
+          "startMs": 208062,
+          "endMs": 208483,
+          "score": 0.46
+        },
+        {
+          "text": "based",
+          "startMs": 208543,
+          "endMs": 208844,
+          "score": 0.64
+        },
+        {
+          "text": "Nếu",
+          "startMs": 209145,
+          "endMs": 209325,
+          "score": 0.967
+        },
+        {
+          "text": "chưa",
+          "startMs": 209405,
+          "endMs": 209566,
+          "score": 0.995
+        },
+        {
+          "text": "cài",
+          "startMs": 209606,
+          "endMs": 209746,
+          "score": 0.65
+        },
+        {
+          "text": "Python",
+          "startMs": 209806,
+          "endMs": 210127,
+          "score": 0.67
+        },
+        {
+          "text": "package",
+          "startMs": 210208,
+          "endMs": 210448,
+          "score": 0.542
+        },
+        {
+          "text": "chạy",
+          "startMs": 210549,
+          "endMs": 210729,
+          "score": 0.95
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0053",
+      "blockId": "b-0049-c70d54",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 211540,
+      "endMs": 214340,
+      "textPreview": "🔄 Kết Hợp Với Antigravity AI Skills",
+      "words": [
+        {
+          "text": "Kết",
+          "startMs": 211540,
+          "endMs": 211660,
+          "score": 0.883
+        },
+        {
+          "text": "Hợp",
+          "startMs": 211701,
+          "endMs": 211882,
+          "score": 0.922
+        },
+        {
+          "text": "Với",
+          "startMs": 211922,
+          "endMs": 212063,
+          "score": 0.853
+        },
+        {
+          "text": "Antigravity",
+          "startMs": 212184,
+          "endMs": 213352,
+          "score": 0.89
+        },
+        {
+          "text": "A",
+          "startMs": 213473,
+          "endMs": 213493,
+          "score": 0.975
+        },
+        {
+          "text": "I",
+          "startMs": 213554,
+          "endMs": 213574,
+          "score": 0.82
+        },
+        {
+          "text": "Skills",
+          "startMs": 213614,
+          "endMs": 213957,
+          "score": 0.478
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0054",
+      "blockId": "b-0050-03ff2a",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 214990,
+      "endMs": 218350,
+      "textPreview": "Bảng so sánh gồm 7 dòng về Bước, Skill Sử Dụng, Cách Dùng.",
+      "words": [
+        {
+          "text": "Bảng",
+          "startMs": 215090,
+          "endMs": 215271,
+          "score": 0.948
+        },
+        {
+          "text": "so",
+          "startMs": 215332,
+          "endMs": 215432,
+          "score": 0.906
+        },
+        {
+          "text": "sánh",
+          "startMs": 215533,
+          "endMs": 215734,
+          "score": 0.843
+        },
+        {
+          "text": "gồm",
+          "startMs": 215814,
+          "endMs": 215975,
+          "score": 0.621
+        },
+        {
+          "text": "dòng",
+          "startMs": 216237,
+          "endMs": 216418,
+          "score": 0.724
+        },
+        {
+          "text": "về",
+          "startMs": 216438,
+          "endMs": 216519,
+          "score": 0.936
+        },
+        {
+          "text": "Bước",
+          "startMs": 216619,
+          "endMs": 216820,
+          "score": 0.979
+        },
+        {
+          "text": "Skill",
+          "startMs": 216901,
+          "endMs": 217122,
+          "score": 0.569
+        },
+        {
+          "text": "Sử",
+          "startMs": 217183,
+          "endMs": 217283,
+          "score": 0.946
+        },
+        {
+          "text": "Dụng",
+          "startMs": 217404,
+          "endMs": 217605,
+          "score": 0.742
+        },
+        {
+          "text": "Cách",
+          "startMs": 217726,
+          "endMs": 217907,
+          "score": 0.884
+        },
+        {
+          "text": "Dùng",
+          "startMs": 217947,
+          "endMs": 218168,
+          "score": 0.744
+        }
+      ]
+    }
+  ]
+}

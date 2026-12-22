@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.1",
-  "generatedAt": "2026-12-22T06:38:49+00:00",
+  "generatedAt": "2026-12-22T08:21:10+00:00",
   "baseUrl": "/research_docs/audio",
   "defaults": {
     "codec": "opus",
@@ -40,9 +40,10 @@
       "contentHash": "sha256:ca22a1e8c65c7760",
       "languageMix": "vi-en",
       "preprocessedBy": "llm",
-      "preprocessingVersion": "v2.1",
-      "totalDurationMs": 483970,
+      "preprocessingVersion": "v2.2",
+      "totalDurationMs": 648235,
       "partCount": 1,
+      "vocabTermCount": 15,
       "parts": [
         {
           "partIndex": 0,
@@ -52,12 +53,13 @@
             "endSlug": "12-tham-khao-nguon"
           },
           "hasIntroDialogue": true,
+          "hasVocabGlossary": true,
           "audioUrl": "guides/rag_kag_evaluation_guide/part-00.opus",
           "seekIndexUrl": "guides/rag_kag_evaluation_guide/part-00.seek.json",
           "timestampsUrl": "guides/rag_kag_evaluation_guide/part-00.timestamps.json",
-          "durationMs": 483970,
-          "bytes": 1392991,
-          "sha256": "sha256:5e7a1095bc61c7777cc84abb"
+          "durationMs": 648235,
+          "bytes": 1877826,
+          "sha256": "sha256:909c222338f534707d51f08a"
         }
       ]
     },
@@ -448,6 +450,58 @@
           "durationMs": 484182,
           "bytes": 1387236,
           "sha256": "sha256:b73573e4007ba8db8ea6a397"
+        }
+      ]
+    },
+    "guides/ai-research/social_graph_neo4j_gds_deep_dive": {
+      "title": "🕸️ Social Graph Analysis — Neo4j GDS Deep Dive",
+      "contentHash": "sha256:8d520e195c39daf4",
+      "languageMix": "vi-en",
+      "preprocessedBy": "llm",
+      "preprocessingVersion": "v2.1",
+      "totalDurationMs": 392366,
+      "partCount": 1,
+      "parts": [
+        {
+          "partIndex": 0,
+          "title": "🕸️ Social Graph Analysis — Neo4j GDS Deep Dive",
+          "h2Range": {
+            "startSlug": null,
+            "endSlug": "tai-nguyen"
+          },
+          "hasIntroDialogue": true,
+          "audioUrl": "guides/ai-research/social_graph_neo4j_gds_deep_dive/part-00.opus",
+          "seekIndexUrl": "guides/ai-research/social_graph_neo4j_gds_deep_dive/part-00.seek.json",
+          "timestampsUrl": "guides/ai-research/social_graph_neo4j_gds_deep_dive/part-00.timestamps.json",
+          "durationMs": 392366,
+          "bytes": 1118829,
+          "sha256": "sha256:c294aab874c9f95cff7c928d"
+        }
+      ]
+    },
+    "guides/facebook_friends_analysis_workflow": {
+      "title": "🔍 Quy Trình Phân Tích Danh Sách Bạn Bè Facebook",
+      "contentHash": "sha256:00a13cf374c22782",
+      "languageMix": "vi-en",
+      "preprocessedBy": "llm",
+      "preprocessingVersion": "v2.1",
+      "totalDurationMs": 218350,
+      "partCount": 1,
+      "parts": [
+        {
+          "partIndex": 0,
+          "title": "🔍 Quy Trình Phân Tích Danh Sách Bạn Bè Facebook",
+          "h2Range": {
+            "startSlug": null,
+            "endSlug": "ket-hop-voi-antigravity-ai-skills"
+          },
+          "hasIntroDialogue": true,
+          "audioUrl": "guides/facebook_friends_analysis_workflow/part-00.opus",
+          "seekIndexUrl": "guides/facebook_friends_analysis_workflow/part-00.seek.json",
+          "timestampsUrl": "guides/facebook_friends_analysis_workflow/part-00.timestamps.json",
+          "durationMs": 218350,
+          "bytes": 623850,
+          "sha256": "sha256:928da0954a9ff8898e2074f5"
         }
       ]
     }
