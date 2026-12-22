@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.1",
-  "generatedAt": "2026-12-22T02:18:27+00:00",
+  "generatedAt": "2026-12-22T06:00:44+00:00",
   "baseUrl": "/research_docs/audio",
   "defaults": {
     "codec": "opus",
@@ -14,8 +14,8 @@
       "contentHash": "sha256:3bcd80525a6fb248",
       "languageMix": "vi-en",
       "preprocessedBy": "llm",
-      "preprocessingVersion": "v2.0",
-      "totalDurationMs": 151960,
+      "preprocessingVersion": "v2.1",
+      "totalDurationMs": 160880,
       "partCount": 1,
       "parts": [
         {
@@ -29,9 +29,9 @@
           "audioUrl": "guides/tts-research/part-00.opus",
           "seekIndexUrl": "guides/tts-research/part-00.seek.json",
           "timestampsUrl": "guides/tts-research/part-00.timestamps.json",
-          "durationMs": 151960,
-          "bytes": 444813,
-          "sha256": "sha256:87e7b88ed06ed3a16555625b"
+          "durationMs": 160880,
+          "bytes": 474450,
+          "sha256": "sha256:d8ba41b29d85cec93ec02663"
         }
       ]
     },
@@ -40,8 +40,8 @@
       "contentHash": "sha256:ca22a1e8c65c7760",
       "languageMix": "vi-en",
       "preprocessedBy": "llm",
-      "preprocessingVersion": "v2.0",
-      "totalDurationMs": 473420,
+      "preprocessingVersion": "v2.1",
+      "totalDurationMs": 483970,
       "partCount": 1,
       "parts": [
         {
@@ -55,9 +55,9 @@
           "audioUrl": "guides/rag_kag_evaluation_guide/part-00.opus",
           "seekIndexUrl": "guides/rag_kag_evaluation_guide/part-00.seek.json",
           "timestampsUrl": "guides/rag_kag_evaluation_guide/part-00.timestamps.json",
-          "durationMs": 473420,
-          "bytes": 1354715,
-          "sha256": "sha256:18f1f2887457cfc082291104"
+          "durationMs": 483970,
+          "bytes": 1392991,
+          "sha256": "sha256:5e7a1095bc61c7777cc84abb"
         }
       ]
     },
@@ -66,8 +66,8 @@
       "contentHash": "sha256:a8cee55c0ba82415",
       "languageMix": "vi-en",
       "preprocessedBy": "llm",
-      "preprocessingVersion": "v2.0",
-      "totalDurationMs": 108450,
+      "preprocessingVersion": "v2.1",
+      "totalDurationMs": 117290,
       "partCount": 1,
       "parts": [
         {
@@ -81,9 +81,9 @@
           "audioUrl": "solid-principles/part-00.opus",
           "seekIndexUrl": "solid-principles/part-00.seek.json",
           "timestampsUrl": "solid-principles/part-00.timestamps.json",
-          "durationMs": 108450,
-          "bytes": 314179,
-          "sha256": "sha256:b2d98622fc8335d1fd45afc1"
+          "durationMs": 117290,
+          "bytes": 345389,
+          "sha256": "sha256:396d55a3df69f55a63f2e918"
         }
       ]
     },
@@ -92,8 +92,8 @@
       "contentHash": "sha256:08f0d08d517d844f",
       "languageMix": "vi-en",
       "preprocessedBy": "llm",
-      "preprocessingVersion": "v2.0",
-      "totalDurationMs": 566870,
+      "preprocessingVersion": "v2.1",
+      "totalDurationMs": 565326,
       "partCount": 1,
       "parts": [
         {
@@ -107,9 +107,9 @@
           "audioUrl": "guides/tts-research/tts-hybrid-architecture/part-00.opus",
           "seekIndexUrl": "guides/tts-research/tts-hybrid-architecture/part-00.seek.json",
           "timestampsUrl": "guides/tts-research/tts-hybrid-architecture/part-00.timestamps.json",
-          "durationMs": 566870,
-          "bytes": 1629577,
-          "sha256": "sha256:09a3a5640a0268eac8125481"
+          "durationMs": 565326,
+          "bytes": 1635567,
+          "sha256": "sha256:72473cb917d169a4b8a62c7d"
         }
       ]
     },
@@ -118,8 +118,8 @@
       "contentHash": "sha256:d2af3593168313ba",
       "languageMix": "vi-en",
       "preprocessedBy": "llm",
-      "preprocessingVersion": "v2.0",
-      "totalDurationMs": 808380,
+      "preprocessingVersion": "v2.1",
+      "totalDurationMs": 799663,
       "partCount": 1,
       "parts": [
         {
@@ -133,9 +133,9 @@
           "audioUrl": "guides/tts-research/vietnamese-tts-research/part-00.opus",
           "seekIndexUrl": "guides/tts-research/vietnamese-tts-research/part-00.seek.json",
           "timestampsUrl": "guides/tts-research/vietnamese-tts-research/part-00.timestamps.json",
-          "durationMs": 808380,
-          "bytes": 2359728,
-          "sha256": "sha256:8c97ce9ef26e153824f45715"
+          "durationMs": 799663,
+          "bytes": 2345785,
+          "sha256": "sha256:c973ed52db31ec2fbdeaab54"
         }
       ]
     },
@@ -144,8 +144,8 @@
       "contentHash": "sha256:52c68852fa952356",
       "languageMix": "vi-en",
       "preprocessedBy": "llm",
-      "preprocessingVersion": "v2.0",
-      "totalDurationMs": 1205930,
+      "preprocessingVersion": "v2.1",
+      "totalDurationMs": 1195795,
       "partCount": 1,
       "parts": [
         {
@@ -159,9 +159,9 @@
           "audioUrl": "guides/tts-research/vietnamese-bilingual-tts-models-playbook/part-00.opus",
           "seekIndexUrl": "guides/tts-research/vietnamese-bilingual-tts-models-playbook/part-00.seek.json",
           "timestampsUrl": "guides/tts-research/vietnamese-bilingual-tts-models-playbook/part-00.timestamps.json",
-          "durationMs": 1205930,
-          "bytes": 3660976,
-          "sha256": "sha256:1a9b7f88853b17b1d94a4f70"
+          "durationMs": 1195795,
+          "bytes": 3642493,
+          "sha256": "sha256:806e4a3cda279fa0778fa87e"
         }
       ]
     }
