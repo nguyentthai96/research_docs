@@ -1,18 +1,18 @@
 # Integration Test Report — vietnamese-bilingual-tts-streaming
 
-_Updated on 2026-12-18_
+_Updated on 2026-12-22 (`v2.0` Bilingual Sanitizer & Re-synthesis)_
 _Target Project: `../research_docs/` (VitePress `^1.6.4`, Python 3.12 `uv`)_
-_LLM Upstream Verified: `http://127.0.0.1:8045/v1` (`OPENAI_MODEL=gemini-4-hydrogen-xhigh`, `OPENAI_BATCH_MODEL=gemini-4-hydrogen-low`)_
+_LLM Upstream (Used for Cached Semantic `<en>` Tagging): `http://127.0.0.1:8045/v1` (`OPENAI_MODEL=gemini-4-hydrogen-xhigh`, `OPENAI_BATCH_MODEL=gemini-4-hydrogen-low`)_
 _HTTP Streaming Server Verified: `http://127.0.0.1:4173/research_docs/` (`vitepress preview`)_
 
 ## Summary
 
 | Metric | Value |
 |--------|-------|
-| Total Tests | 19 (13 Pytest + 5 Live HTTP Range Curl + Playwright E2E across 6 Pre-baked Pages) |
-| Passed | 19 / 19 (100% PASS) |
-| Live LLM Preprocessed Articles (`preprocessedBy: "llm"`) | 6 / 6 (`54.57` phút audio tổng · `9.20 MB` Opus @ 48 kHz) |
-| Browser Console (Post Production Build Fix) | `0` Errors, `0` Warnings |
+| Pytest Suite (Latest Run) | `12 passed, 2 skipped` (`5.05s`; `test_it01`/`test_it01b` skipped vì proxy `127.0.0.1:8045` đang offline) |
+| Live LLM Preprocessed Articles (`preprocessedBy: "llm"`, `preprocessingVersion: "v2.0"`) | 6 / 6 (`55.25` phút audio tổng · `9.31 MiB` / `9,763,988` bytes Opus @ 48 kHz) |
+| VitePress Production Build (`docs:build`) | PASS (`64.48s`) |
+| Browser Console (Playwright `v2.0` Verification) | `0` Errors, `0` Warnings |
 
 ---
 
@@ -20,12 +20,23 @@ _HTTP Streaming Server Verified: `http://127.0.0.1:4173/research_docs/` (`vitepr
 
 ### IT-01 — OpenAI-Compatible Live Endpoint (`http://127.0.0.1:8045/v1`) & Circuit Breaker
 
-- **Live Dual-Tier Verification (`test_it01_env_local_loaded_and_live_llm_succeeds`)**: ✅ PASS
-  - `PreprocessConfig.from_env()` nạp `OPENAI_BASE_URL=http://127.0.0.1:8045/v1`, `OPENAI_MODEL=gemini-4-hydrogen-xhigh`, `OPENAI_FALLBACK_MODEL=gemini-4-hydrogen-low` từ `.env.local` (bị chặn bởi `.gitignore`).
-  - Single-block `gemini-4-hydrogen-xhigh` (`process_block`) và batch `gemini-4-hydrogen-low` (`process_blocks_batch`) đều trả `200 OK` với `method == "llm"`, chèn thẻ `<en>...</en>` đúng ngữ cảnh và cache an toàn.
-  - _Kinh nghiệm vận hành proxy `xhigh`_: Vì model `-xhigh` dùng nhiều `reasoning_tokens` nên cần bỏ giới hạn `max_tokens` (tránh `finish=length` rỗng), tắt SDK auto-retry (`max_retries=0` trên `OpenAI(...)`) và tách `OPENAI_BATCH_MODEL=gemini-4-hydrogen-low` (`~3.5s/batch`) để không timeout ở các batch lặp lại, trong khi giữ `gemini-4-hydrogen-xhigh` cho `intro_dialogue`.
-- **Circuit Breaker Verification (`test_it01b_invalid_token_circuit_breaker`)**: ✅ PASS
-  - Gửi key sai tới `http://127.0.0.1:8045/v1` kích hoạt `_circuit_open = True` ngay lập tức, degrade về `nlp_fallback` và không ghi cache nhiễm bẩn.
+- **Live Dual-Tier Verification (`test_it01_env_local_loaded_and_live_llm_succeeds`, `test_it01b_invalid_token_circuit_breaker`)**:
+  - Đã PASS thực tế ở phiên tích hợp trước khi máy khởi động lại; ở lần chạy pytest mới nhất sau nâng cấp `v2.0`, 2 test live được đánh dấu `SKIPPED` tự động do cổng `127.0.0.1:8045` đang offline.
+  - _Kinh nghiệm vận hành proxy `xhigh`_: Vì model `-xhigh` dùng nhiều `reasoning_tokens` nên bỏ giới hạn `max_tokens` (tránh `finish=length` rỗng), tắt SDK auto-retry (`max_retries=0` trên `OpenAI(...)`) và tách `OPENAI_BATCH_MODEL=gemini-4-hydrogen-low` (`~3.5s/batch`) cho batch body trong khi giữ `gemini-4-hydrogen-xhigh` cho `intro_dialogue`.
+  - Bổ sung bắt `APIConnectionError` vào circuit breaker trong `scripts/audio_pipeline/audio_pipeline/preprocessor.py`.
+
+---
+
+### IT-01B — Deterministic `v2.0` Bilingual Sanitizer & Glossary Separation (`test_sanitizer_strips_icons_edge_hacks_digits_and_acronyms`)
+
+- **Audit phát âm trên `guides/tts-research/vietnamese-tts-research` (166 blocks)**:
+  1. Emoji `🧠` trong `"2.5 🧠 Vietnamese-Specific"` được `sea_g2p.Normalizer` tự loại bỏ (benchmark GPU không crash), nhưng cụm gạch nối `"Vietnamese-Specific"` làm giảm điểm alignment MMS-FA (`0.435` → tăng lên `0.542`/`0.640` sau khi tách) và từ `"SOTA"` đọc dính âm `"sô-đa"`.
+  2. Nguyên nhân gốc lớn nhất: `shared/tts-glossary.json` (`tech_dictionary` dành cho Edge-TTS tiếng Việt như `"TTS": "tê-tê-ét"`, `"WASM": "wát-xơm"`, `"API": "ây-pê-ai"`, `"G2P": "gê-hai-pê"`, `"SSML": "ét-ét-em-eo"`, `"NLP": "en-eo-pê"`, `"UX": "u-ét"`) bị bơm vào `glossary_hints` của LLM khiến 53 blocks trong 4 bài TTS đọc lệch sang phiên âm bồi tiếng Việt hoặc âm ngoại lai lỗi qua `sea-g2p`.
+  3. Từ viết tắt không cách âm trong `<en>` (`DOM`, `UI`, `UX`, `ONNX`, `SOTA`, `LACI`, `ACL`, `ASR`, `EMNLP`, `CAM`, `IT`, `WSOLA`), chữ số trong `<en>` (`82M`, `G2P`, `0.6B`, `Float32`, `wav2vec2`, `K8s`, `F5`, `H2`, `R2`), và tên file chứa dấu chấm (`TTSPlayer.vue`, `FPT.AI`) gây phát âm sai.
+- **Biện pháp đã kiểm chứng**:
+  - Tách map `vieneu_overrides` riêng trong `shared/tts-glossary.json` (`schemaVersion: "1.1"`), giữ nguyên `tech_dictionary` và `english_pronunciation` cho Edge-TTS fallback trên trình duyệt.
+  - Bổ sung `scripts/audio_pipeline/audio_pipeline/sanitizer.py` (`PROMPT_VERSION = "v2.0"`) loại bỏ icon trang trí, khử Edge-TTS hacks, tách chữ viết tắt thành ký tự rời, đọc chữ số trong `<en>` sang tiếng Việt tự nhiên, chuyển `.vue/.ts/.js/.mjs/.py/.ai` thành `chấm ...`, tách gạch nối/CamelCase, và đồng bộ `strip_markup_words` trong `aligner.py` + `TTSPlayer.vue`.
+  - Sau migrate toàn bộ `558` blocks + `6` intros `v2.0`: `hacks=0`, `icons=0`, `dots_hyph=0`, `unspaced_acr=0`. ✅ PASS (`pytest`: `test_sanitizer_strips_icons_edge_hacks_digits_and_acronyms`).
 
 ---
 
@@ -42,20 +53,20 @@ _HTTP Streaming Server Verified: `http://127.0.0.1:4173/research_docs/` (`vitepr
 
 ---
 
-### IT-04 — Real GPU Synthesis (`GTX 1650`) & Manifest `v2.1` Integrity
+### IT-04 — Real GPU Synthesis (`GTX 1650`) & Manifest `v2.1` Integrity (`v2.0` Audio)
 
-- **Execution (`--article ... --resume --bitrate 24 --device cuda`)** cho toàn bộ nhóm TTS + bài tham chiếu:
+- **Execution (`--article ... --resume --bitrate 24 --device cuda`)** cho toàn bộ 6 bài sau nâng cấp sanitizer `v2.0`:
 
-| Slug | `preprocessedBy` | Duration | Opus Size | Cues |
-|---|---:|---:|---:|---:|
-| `guides/tts-research` | `llm` | `149.6s` | `425.0 KB` | `32` |
-| `guides/tts-research/tts-hybrid-architecture` | `llm` | `563.5s` | `1574.7 KB` | `137` |
-| `guides/tts-research/vietnamese-tts-research` | `llm` | `788.9s` | `2247.3 KB` | `170` |
-| `guides/tts-research/vietnamese-bilingual-tts-models-playbook` | `llm` | `1191.0s` | `3538.3 KB` | `119` |
-| `guides/rag_kag_evaluation_guide` | `llm` | `472.7s` | `1328.3 KB` | `110` |
-| `solid-principles` | `llm` | `108.7s` | `309.1 KB` | `22` |
+| Slug | `preprocessedBy` | `preprocessingVersion` | Duration | Opus Size | Cues |
+|---|---:|---:|---:|---:|---:|
+| `guides/tts-research` | `llm` | `v2.0` | `152.0s` | `434.4 KB` | `32` |
+| `guides/tts-research/tts-hybrid-architecture` | `llm` | `v2.0` | `566.9s` | `1591.4 KB` | `137` |
+| `guides/tts-research/vietnamese-tts-research` | `llm` | `v2.0` | `808.4s` | `2304.4 KB` | `170` |
+| `guides/tts-research/vietnamese-bilingual-tts-models-playbook` | `llm` | `v2.0` | `1205.9s` | `3575.2 KB` | `119` |
+| `guides/rag_kag_evaluation_guide` | `llm` | `v2.0` | `473.4s` | `1323.0 KB` | `110` |
+| `solid-principles` | `llm` | `v2.0` | `108.5s` | `306.8 KB` | `22` |
 
-- **`test_it04_prebaked_manifest_and_ffprobe_integrity`**: ✅ PASS (`13/13` pytest pass trong `102.16s`).
+- **`test_it04_prebaked_manifest_and_ffprobe_integrity`**: ✅ PASS (trong tổ hợp `12 passed, 2 skipped` · `5.05s`).
   - `schemaVersion == "2.1"`, SHA-256 & byte size khớp 100%, `ffprobe` xác nhận `opus` @ `48000 Hz`, mọi `partIndex == 0` có `intro_dialogue` >= 2 turns với `blockId === null`.
 
 ---
@@ -72,15 +83,15 @@ _HTTP Streaming Server Verified: `http://127.0.0.1:4173/research_docs/` (`vitepr
 
 ---
 
-### IT-07 — Playwright Chromium Real Playback & Bug Fixes Verified
+### IT-07 — Playwright Chromium Real Playback (`v2.0` Verification)
 
-- **Bugs Caught & Resolved Before Deploy**:
-  1. **Vite Worklet Inlining (`Unable to load a worklet's module`)**: File `.vitepress/tts/streaming/ring-buffer-processor.js` (`3,205` bytes `< 4 KB`) bị Vite inline thành `data:text/javascript;base64,...` trong `vitepress build`. Đã cấu hình `vite.build.assetsInlineLimit` không inline `*processor*` để xuất ra file `.js` độc lập trong `assets/`.
+- **Fixes Resolved Prior & Preserved**:
+  1. **Vite Worklet Inlining (`Unable to load a worklet's module`)**: Cấu hình `vite.build.assetsInlineLimit` không inline `*processor*` để xuất ra file `.js` độc lập trong `assets/`.
   2. **Vue SSR Hydration Mismatch**: Bọc `<SidebarToggle />`, `<SidebarAutoCollapse />` và `<TTSPlayer />` trong `<ClientOnly>` tại `.vitepress/theme/Layout.vue`.
-- **Re-verified Across All 4 TTS Pages (`docs:build` 100.41s → `docs:preview`)**: ✅ PASS
-  - `guides/tts-research/` (`28` DOM blocks), `tts-hybrid-architecture` (`133` blocks), `vietnamese-tts-research` (`165` blocks), `vietnamese-bilingual-tts-models-playbook` (`115` blocks).
-  - Tất cả chạy `PrebakedStreamController` (`[206] Partial Content`), load `ring-buffer-processor.*.js` + `soundtouch-processor.*.js` + `opus-worker-*.js` (`200 OK`), hiển thị `🎧 VieNeu HD Opus` + `🎙️ Intro Podcast`, `0 Errors, 0 Warnings`.
-  - Kiểm thử seek tới `[data-tts-block="b-0016-6e1127"]`, đổi tốc độ `1.5x`, và kiểm tra responsive mobile `390x844` (player rộng `327px` gọn trong khung hình).
+- **Re-verified on Rebuilt `v2.0` Site (`docs:build` `64.48s` → `docs:preview`)**: ✅ PASS
+  - Kiểm thử trực tiếp `guides/tts-research/vietnamese-tts-research`: player khởi động Intro Podcast 2 giọng (`Anh Khôi & Mai Anh`), stream `[206] Partial Content` cho `part-00.opus` (`808.4s` / `13:28`), `0 Errors, 0 Warnings` trên console.
+  - Seek trực tiếp vào block `[data-tts-block="b-0011-75d991"]` (`2.5 🧠 Vietnamese-Specific: Công Nghệ & Thư Viện Tối Ưu Giọng Việt`), player chuyển chính xác sang `🎧 Nữ · Nội dung (1:08 / 13:28)` · `🎧 VieNeu HD Opus`.
+  - Kiểm tra responsive trên desktop (`1920px`, không overflow ngang) và mobile (`375x812`, player gọn `312px` trong viewport, `0 Errors, 0 Warnings`).
 
 ---
 

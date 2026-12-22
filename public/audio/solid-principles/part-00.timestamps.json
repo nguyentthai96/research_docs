@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "partIndex": 0,
-  "durationMs": 108690,
+  "durationMs": 108450,
   "cues": [
     {
       "cueId": "cue-0001",
@@ -10,7 +10,7 @@
       "speaker": "male_host",
       "voiceName": "Anh Khôi",
       "startMs": 0,
-      "endMs": 2720,
+      "endMs": 2960,
       "textPreview": "Chào mừng các bạn đến với podcast hôm nay cùng Anh Khôi."
     },
     {
@@ -19,8 +19,8 @@
       "type": "intro_dialogue",
       "speaker": "female_narrator",
       "voiceName": "Mai Anh",
-      "startMs": 3370,
-      "endMs": 9530,
+      "startMs": 3610,
+      "endMs": 9610,
       "textPreview": "Và Mai Anh. Chúng ta sắp khám phá nghiên cứu chuyên sâu về năm nguyên tắc SOLID trong thiết kế hướng đối tượng."
     },
     {
@@ -29,7 +29,7 @@
       "type": "intro_dialogue",
       "speaker": "male_host",
       "voiceName": "Anh Khôi",
-      "startMs": 10180,
+      "startMs": 10260,
       "endMs": 15460,
       "textPreview": "Từ nền tảng của Uncle Bob, bạn sẽ nắm vững cách tổ chức code linh hoạt, dễ bảo trì và mở rộng."
     },
@@ -50,44 +50,44 @@
       "speaker": "male_host",
       "voiceName": "Anh Khôi",
       "startMs": 18610,
-      "endMs": 21090,
+      "endMs": 21170,
       "textPreview": "🏛️ SOLID Principles — Nghiên Cứu Chuyên Sâu",
       "words": [
         {
           "text": "SOLID",
           "startMs": 18610,
-          "endMs": 18932,
-          "score": 0.424
+          "endMs": 18912,
+          "score": 0.457
         },
         {
           "text": "Principles",
           "startMs": 18972,
-          "endMs": 19718,
-          "score": 0.607
+          "endMs": 19597,
+          "score": 0.543
         },
         {
           "text": "Nghiên",
-          "startMs": 19960,
-          "endMs": 20122,
-          "score": 0.746
+          "startMs": 19819,
+          "endMs": 20000,
+          "score": 0.755
         },
         {
           "text": "Cứu",
-          "startMs": 20202,
-          "endMs": 20343,
-          "score": 0.353
+          "startMs": 20081,
+          "endMs": 20242,
+          "score": 0.333
         },
         {
           "text": "Chuyên",
-          "startMs": 20444,
-          "endMs": 20626,
-          "score": 0.827
+          "startMs": 20323,
+          "endMs": 20504,
+          "score": 0.935
         },
         {
           "text": "Sâu",
-          "startMs": 20686,
-          "endMs": 20868,
-          "score": 0.566
+          "startMs": 20585,
+          "endMs": 20766,
+          "score": 0.497
         }
       ]
     },
@@ -97,297 +97,297 @@
       "type": "body",
       "speaker": "female_narrator",
       "voiceName": "Mai Anh",
-      "startMs": 21740,
-      "endMs": 35230,
+      "startMs": 21820,
+      "endMs": 35710,
       "textPreview": "Tài liệu nghiên cứu toàn diện về 5 nguyên tắc thiết kế phần mềm hướng đối tượng do Robert C. Martin (\"Uncle Bob\") đề xuấ...",
       "words": [
         {
           "text": "Tài",
-          "startMs": 21840,
-          "endMs": 21960,
-          "score": 0.996
-        },
-        {
-          "text": "liệu",
-          "startMs": 22000,
-          "endMs": 22140,
-          "score": 0.915
-        },
-        {
-          "text": "nghiên",
-          "startMs": 22160,
-          "endMs": 22320,
-          "score": 0.929
-        },
-        {
-          "text": "cứu",
-          "startMs": 22380,
-          "endMs": 22520,
-          "score": 0.993
-        },
-        {
-          "text": "toàn",
-          "startMs": 22600,
-          "endMs": 22780,
-          "score": 0.97
-        },
-        {
-          "text": "diện",
-          "startMs": 22880,
-          "endMs": 23060,
-          "score": 0.84
-        },
-        {
-          "text": "về",
-          "startMs": 23141,
-          "endMs": 23221,
-          "score": 0.968
-        },
-        {
-          "text": "năm",
-          "startMs": 23341,
-          "endMs": 23501,
-          "score": 0.947
-        },
-        {
-          "text": "nguyên",
-          "startMs": 23541,
-          "endMs": 23741,
-          "score": 0.922
-        },
-        {
-          "text": "tắc",
-          "startMs": 23801,
-          "endMs": 23961,
-          "score": 0.727
-        },
-        {
-          "text": "thiết",
-          "startMs": 24041,
-          "endMs": 24181,
-          "score": 0.968
-        },
-        {
-          "text": "kế",
-          "startMs": 24241,
-          "endMs": 24321,
-          "score": 0.698
-        },
-        {
-          "text": "phần",
-          "startMs": 24421,
-          "endMs": 24582,
-          "score": 0.957
-        },
-        {
-          "text": "mềm",
-          "startMs": 24642,
-          "endMs": 24822,
-          "score": 0.963
-        },
-        {
-          "text": "hướng",
-          "startMs": 24942,
-          "endMs": 25162,
+          "startMs": 21860,
+          "endMs": 22000,
           "score": 0.976
         },
         {
+          "text": "liệu",
+          "startMs": 22040,
+          "endMs": 22200,
+          "score": 0.937
+        },
+        {
+          "text": "nghiên",
+          "startMs": 22260,
+          "endMs": 22440,
+          "score": 0.956
+        },
+        {
+          "text": "cứu",
+          "startMs": 22500,
+          "endMs": 22680,
+          "score": 0.337
+        },
+        {
+          "text": "toàn",
+          "startMs": 22820,
+          "endMs": 23000,
+          "score": 0.984
+        },
+        {
+          "text": "diện",
+          "startMs": 23080,
+          "endMs": 23301,
+          "score": 0.796
+        },
+        {
+          "text": "về",
+          "startMs": 23381,
+          "endMs": 23461,
+          "score": 0.997
+        },
+        {
+          "text": "năm",
+          "startMs": 23541,
+          "endMs": 23681,
+          "score": 0.999
+        },
+        {
+          "text": "nguyên",
+          "startMs": 23721,
+          "endMs": 23921,
+          "score": 0.734
+        },
+        {
+          "text": "tắc",
+          "startMs": 23981,
+          "endMs": 24121,
+          "score": 0.915
+        },
+        {
+          "text": "thiết",
+          "startMs": 24161,
+          "endMs": 24301,
+          "score": 0.99
+        },
+        {
+          "text": "kế",
+          "startMs": 24341,
+          "endMs": 24421,
+          "score": 0.806
+        },
+        {
+          "text": "phần",
+          "startMs": 24602,
+          "endMs": 24742,
+          "score": 0.984
+        },
+        {
+          "text": "mềm",
+          "startMs": 24802,
+          "endMs": 24962,
+          "score": 0.675
+        },
+        {
+          "text": "hướng",
+          "startMs": 25042,
+          "endMs": 25242,
+          "score": 0.988
+        },
+        {
           "text": "đối",
-          "startMs": 25222,
-          "endMs": 25362,
-          "score": 0.871
+          "startMs": 25322,
+          "endMs": 25482,
+          "score": 0.997
         },
         {
           "text": "tượng",
-          "startMs": 25422,
-          "endMs": 25642,
-          "score": 0.998
+          "startMs": 25562,
+          "endMs": 25802,
+          "score": 0.96
         },
         {
           "text": "do",
-          "startMs": 25702,
-          "endMs": 25782,
-          "score": 0.443
+          "startMs": 26223,
+          "endMs": 26343,
+          "score": 0.509
         },
         {
           "text": "Robert",
-          "startMs": 25923,
-          "endMs": 26223,
-          "score": 0.643
+          "startMs": 26483,
+          "endMs": 26803,
+          "score": 0.96
         },
         {
           "text": "C",
-          "startMs": 26283,
-          "endMs": 26303,
+          "startMs": 26903,
+          "endMs": 26923,
           "score": 0.01
         },
         {
           "text": "Martin",
-          "startMs": 26503,
-          "endMs": 26923,
-          "score": 0.815
+          "startMs": 27123,
+          "endMs": 27504,
+          "score": 0.827
         },
         {
           "text": "Uncle",
-          "startMs": 27164,
-          "endMs": 27404,
-          "score": 0.336
+          "startMs": 27904,
+          "endMs": 28104,
+          "score": 0.384
         },
         {
           "text": "Bob",
-          "startMs": 27504,
-          "endMs": 27684,
-          "score": 0.664
+          "startMs": 28204,
+          "endMs": 28404,
+          "score": 0.662
         },
         {
           "text": "đề",
-          "startMs": 28144,
-          "endMs": 28224,
+          "startMs": 28664,
+          "endMs": 28744,
           "score": 0.999
         },
         {
           "text": "xuất",
-          "startMs": 28364,
-          "endMs": 28545,
-          "score": 0.826
+          "startMs": 28905,
+          "endMs": 29085,
+          "score": 0.864
         },
         {
           "text": "và",
-          "startMs": 28625,
-          "endMs": 28705,
+          "startMs": 29325,
+          "endMs": 29425,
           "score": 0.999
         },
         {
           "text": "phát",
-          "startMs": 28805,
-          "endMs": 28945,
-          "score": 0.945
+          "startMs": 29545,
+          "endMs": 29685,
+          "score": 0.957
         },
         {
           "text": "triển",
-          "startMs": 28985,
-          "endMs": 29205,
-          "score": 0.647
+          "startMs": 29725,
+          "endMs": 29925,
+          "score": 0.607
         },
         {
           "text": "qua",
-          "startMs": 29305,
-          "endMs": 29405,
+          "startMs": 30045,
+          "endMs": 30145,
           "score": 0.999
         },
         {
           "text": "các",
-          "startMs": 29525,
-          "endMs": 29645,
-          "score": 0.993
+          "startMs": 30266,
+          "endMs": 30386,
+          "score": 0.784
         },
         {
           "text": "bài",
-          "startMs": 29685,
-          "endMs": 29825,
-          "score": 0.882
+          "startMs": 30426,
+          "endMs": 30566,
+          "score": 0.813
         },
         {
           "text": "viết",
-          "startMs": 29886,
-          "endMs": 30066,
-          "score": 0.98
+          "startMs": 30626,
+          "endMs": 30806,
+          "score": 0.983
         },
         {
           "text": "từ",
-          "startMs": 30126,
-          "endMs": 30226,
-          "score": 0.999
+          "startMs": 30866,
+          "endMs": 30946,
+          "score": 0.996
         },
         {
           "text": "đầu",
-          "startMs": 30326,
-          "endMs": 30486,
-          "score": 0.998
+          "startMs": 31026,
+          "endMs": 31186,
+          "score": 0.996
         },
         {
           "text": "những",
-          "startMs": 30626,
-          "endMs": 30806,
-          "score": 0.991
+          "startMs": 31246,
+          "endMs": 31426,
+          "score": 0.959
         },
         {
           "text": "năm",
-          "startMs": 30866,
-          "endMs": 30986,
+          "startMs": 31446,
+          "endMs": 31567,
           "score": 0.998
         },
         {
           "text": "hai",
-          "startMs": 31086,
-          "endMs": 31247,
-          "score": 0.879
+          "startMs": 31647,
+          "endMs": 31787,
+          "score": 0.906
         },
         {
           "text": "nghìn",
-          "startMs": 31267,
-          "endMs": 31467,
-          "score": 0.867
+          "startMs": 31827,
+          "endMs": 32047,
+          "score": 0.93
         },
         {
           "text": "Thuật",
-          "startMs": 32007,
-          "endMs": 32147,
-          "score": 0.624
+          "startMs": 32567,
+          "endMs": 32707,
+          "score": 0.752
         },
         {
           "text": "ngữ",
-          "startMs": 32187,
-          "endMs": 32307,
-          "score": 0.903
+          "startMs": 32747,
+          "endMs": 32847,
+          "score": 0.807
         },
         {
           "text": "viết",
-          "startMs": 32467,
-          "endMs": 32628,
-          "score": 0.882
+          "startMs": 33028,
+          "endMs": 33188,
+          "score": 0.958
         },
         {
           "text": "tắt",
-          "startMs": 32668,
-          "endMs": 32808,
-          "score": 0.749
+          "startMs": 33248,
+          "endMs": 33388,
+          "score": 0.748
         },
         {
           "text": "SOLID",
-          "startMs": 32868,
-          "endMs": 33288,
-          "score": 0.435
+          "startMs": 33448,
+          "endMs": 33808,
+          "score": 0.666
         },
         {
           "text": "được",
-          "startMs": 33488,
-          "endMs": 33628,
-          "score": 0.931
+          "startMs": 33908,
+          "endMs": 34048,
+          "score": 0.998
         },
         {
           "text": "đặt",
-          "startMs": 33648,
-          "endMs": 33788,
-          "score": 0.976
+          "startMs": 34088,
+          "endMs": 34228,
+          "score": 0.992
         },
         {
           "text": "bởi",
-          "startMs": 33868,
-          "endMs": 34049,
-          "score": 0.942
+          "startMs": 34329,
+          "endMs": 34489,
+          "score": 0.386
         },
         {
           "text": "Michael",
-          "startMs": 34149,
-          "endMs": 34469,
-          "score": 0.364
+          "startMs": 34589,
+          "endMs": 34949,
+          "score": 0.387
         },
         {
           "text": "Feathers",
-          "startMs": 34529,
-          "endMs": 35049,
-          "score": 0.411
+          "startMs": 35029,
+          "endMs": 35489,
+          "score": 0.215
         }
       ]
     },
@@ -397,21 +397,21 @@
       "type": "heading",
       "speaker": "male_host",
       "voiceName": "Anh Khôi",
-      "startMs": 35880,
-      "endMs": 36600,
+      "startMs": 36360,
+      "endMs": 37080,
       "textPreview": "📋 Mục Lục",
       "words": [
         {
           "text": "Mục",
-          "startMs": 35921,
-          "endMs": 36065,
-          "score": 0.416
+          "startMs": 36401,
+          "endMs": 36545,
+          "score": 0.64
         },
         {
           "text": "Lục",
-          "startMs": 36147,
-          "endMs": 36270,
-          "score": 0.386
+          "startMs": 36606,
+          "endMs": 36750,
+          "score": 0.574
         }
       ]
     },
@@ -421,93 +421,93 @@
       "type": "body",
       "speaker": "female_narrator",
       "voiceName": "Mai Anh",
-      "startMs": 37250,
-      "endMs": 40930,
+      "startMs": 37730,
+      "endMs": 41570,
       "textPreview": "Bảng so sánh gồm 6 dòng về #, Tài liệu, Nội dung.",
       "words": [
         {
           "text": "Bảng",
-          "startMs": 37370,
-          "endMs": 37551,
-          "score": 0.871
+          "startMs": 37850,
+          "endMs": 38031,
+          "score": 0.764
         },
         {
           "text": "so",
-          "startMs": 37611,
-          "endMs": 37712,
-          "score": 0.762
+          "startMs": 38071,
+          "endMs": 38172,
+          "score": 0.713
         },
         {
           "text": "sánh",
-          "startMs": 37813,
-          "endMs": 38034,
-          "score": 0.78
+          "startMs": 38272,
+          "endMs": 38473,
+          "score": 0.801
         },
         {
           "text": "gồm",
-          "startMs": 38134,
-          "endMs": 38315,
-          "score": 0.741
+          "startMs": 38614,
+          "endMs": 38795,
+          "score": 0.314
         },
         {
           "text": "sáu",
-          "startMs": 38396,
-          "endMs": 38577,
-          "score": 0.725
+          "startMs": 38916,
+          "endMs": 39097,
+          "score": 0.889
         },
         {
           "text": "dòng",
-          "startMs": 38637,
-          "endMs": 38858,
-          "score": 0.735
+          "startMs": 39197,
+          "endMs": 39398,
+          "score": 0.795
         },
         {
           "text": "về",
-          "startMs": 38919,
-          "endMs": 38999,
-          "score": 0.997
+          "startMs": 39438,
+          "endMs": 39539,
+          "score": 0.996
         },
         {
           "text": "số",
-          "startMs": 39100,
-          "endMs": 39200,
-          "score": 0.581
+          "startMs": 39660,
+          "endMs": 39760,
+          "score": 0.619
         },
         {
           "text": "thứ",
-          "startMs": 39301,
-          "endMs": 39381,
-          "score": 0.96
-        },
-        {
-          "text": "tự",
-          "startMs": 39502,
-          "endMs": 39582,
+          "startMs": 39861,
+          "endMs": 39961,
           "score": 0.998
         },
         {
+          "text": "tự",
+          "startMs": 40062,
+          "endMs": 40162,
+          "score": 0.832
+        },
+        {
           "text": "Tài",
-          "startMs": 39803,
-          "endMs": 39964,
-          "score": 0.963
+          "startMs": 40343,
+          "endMs": 40484,
+          "score": 0.796
         },
         {
           "text": "liệu",
-          "startMs": 40025,
-          "endMs": 40206,
-          "score": 0.886
+          "startMs": 40544,
+          "endMs": 40725,
+          "score": 0.954
         },
         {
           "text": "Nội",
-          "startMs": 40326,
-          "endMs": 40507,
-          "score": 0.865
+          "startMs": 40886,
+          "endMs": 41067,
+          "score": 0.821
         },
         {
           "text": "dung",
-          "startMs": 40568,
-          "endMs": 40789,
-          "score": 0.735
+          "startMs": 41147,
+          "endMs": 41389,
+          "score": 0.697
         }
       ]
     },
@@ -517,33 +517,33 @@
       "type": "heading",
       "speaker": "male_host",
       "voiceName": "Anh Khôi",
-      "startMs": 41580,
-      "endMs": 42780,
+      "startMs": 42220,
+      "endMs": 43420,
       "textPreview": "🗺️ Bản Đồ Tổng Quan",
       "words": [
         {
           "text": "Bản",
-          "startMs": 41681,
-          "endMs": 41824,
-          "score": 0.994
+          "startMs": 42260,
+          "endMs": 42382,
+          "score": 0.623
         },
         {
           "text": "Đồ",
-          "startMs": 41885,
-          "endMs": 41986,
-          "score": 0.931
+          "startMs": 42403,
+          "endMs": 42484,
+          "score": 0.866
         },
         {
           "text": "Tổng",
-          "startMs": 42149,
-          "endMs": 42352,
-          "score": 0.819
+          "startMs": 42626,
+          "endMs": 42809,
+          "score": 0.751
         },
         {
           "text": "Quan",
-          "startMs": 42393,
-          "endMs": 42576,
-          "score": 0.925
+          "startMs": 42870,
+          "endMs": 43074,
+          "score": 0.991
         }
       ]
     },
@@ -553,45 +553,45 @@
       "type": "heading",
       "speaker": "male_host",
       "voiceName": "Anh Khôi",
-      "startMs": 43530,
-      "endMs": 44970,
+      "startMs": 44170,
+      "endMs": 45770,
       "textPreview": "🎯 Tổng Quan Nhanh Từng Nguyên Tắc",
       "words": [
         {
           "text": "Tổng",
-          "startMs": 43550,
-          "endMs": 43671,
-          "score": 0.539
+          "startMs": 44210,
+          "endMs": 44372,
+          "score": 0.85
         },
         {
           "text": "Quan",
-          "startMs": 43712,
-          "endMs": 43874,
-          "score": 0.951
+          "startMs": 44413,
+          "endMs": 44575,
+          "score": 0.931
         },
         {
           "text": "Nhanh",
-          "startMs": 43895,
-          "endMs": 44097,
-          "score": 0.892
+          "startMs": 44595,
+          "endMs": 44797,
+          "score": 0.965
         },
         {
           "text": "Từng",
-          "startMs": 44179,
-          "endMs": 44381,
-          "score": 0.919
+          "startMs": 44939,
+          "endMs": 45142,
+          "score": 0.974
         },
         {
           "text": "Nguyên",
-          "startMs": 44381,
-          "endMs": 44584,
-          "score": 0.815
+          "startMs": 45162,
+          "endMs": 45324,
+          "score": 0.706
         },
         {
           "text": "Tắc",
-          "startMs": 44645,
-          "endMs": 44807,
-          "score": 0.771
+          "startMs": 45385,
+          "endMs": 45547,
+          "score": 0.757
         }
       ]
     },
@@ -601,123 +601,123 @@
       "type": "body",
       "speaker": "female_narrator",
       "voiceName": "Mai Anh",
-      "startMs": 45620,
-      "endMs": 50580,
+      "startMs": 46420,
+      "endMs": 51460,
       "textPreview": "Bảng so sánh gồm 5 dòng về Nguyên tắc, Tên đầy đủ, Ý nghĩa cốt lõi, Tác giả gốc.",
       "words": [
         {
           "text": "Bảng",
-          "startMs": 45720,
-          "endMs": 45921,
-          "score": 0.87
+          "startMs": 46480,
+          "endMs": 46660,
+          "score": 0.916
         },
         {
           "text": "so",
-          "startMs": 45981,
-          "endMs": 46081,
-          "score": 0.858
+          "startMs": 46701,
+          "endMs": 46781,
+          "score": 0.855
         },
         {
           "text": "sánh",
-          "startMs": 46182,
-          "endMs": 46383,
-          "score": 0.832
+          "startMs": 46881,
+          "endMs": 47082,
+          "score": 0.823
         },
         {
           "text": "gồm",
-          "startMs": 46483,
-          "endMs": 46644,
-          "score": 0.018
+          "startMs": 47183,
+          "endMs": 47383,
+          "score": 0.877
         },
         {
           "text": "năm",
-          "startMs": 46744,
-          "endMs": 46865,
-          "score": 0.997
+          "startMs": 47484,
+          "endMs": 47624,
+          "score": 0.998
         },
         {
           "text": "dòng",
-          "startMs": 46965,
-          "endMs": 47166,
-          "score": 0.729
+          "startMs": 47725,
+          "endMs": 47925,
+          "score": 0.721
         },
         {
           "text": "về",
-          "startMs": 47226,
-          "endMs": 47346,
-          "score": 0.777
+          "startMs": 47966,
+          "endMs": 48046,
+          "score": 0.994
         },
         {
           "text": "Nguyên",
-          "startMs": 47367,
-          "endMs": 47587,
-          "score": 0.817
+          "startMs": 48126,
+          "endMs": 48347,
+          "score": 0.91
         },
         {
           "text": "tắc",
-          "startMs": 47628,
-          "endMs": 47788,
-          "score": 0.814
+          "startMs": 48407,
+          "endMs": 48568,
+          "score": 0.861
         },
         {
           "text": "Tên",
-          "startMs": 47949,
-          "endMs": 48089,
-          "score": 0.996
+          "startMs": 48689,
+          "endMs": 48829,
+          "score": 0.998
         },
         {
           "text": "đầy",
-          "startMs": 48130,
-          "endMs": 48250,
-          "score": 0.94
+          "startMs": 48909,
+          "endMs": 49050,
+          "score": 0.951
         },
         {
           "text": "đủ",
-          "startMs": 48310,
-          "endMs": 48411,
-          "score": 0.995
+          "startMs": 49110,
+          "endMs": 49211,
+          "score": 0.93
         },
         {
           "text": "Ý",
-          "startMs": 48752,
-          "endMs": 48772,
-          "score": 0.968
+          "startMs": 49512,
+          "endMs": 49532,
+          "score": 0.887
         },
         {
           "text": "nghĩa",
-          "startMs": 48832,
-          "endMs": 49033,
-          "score": 0.858
+          "startMs": 49612,
+          "endMs": 49833,
+          "score": 0.559
         },
         {
           "text": "cốt",
-          "startMs": 49094,
-          "endMs": 49234,
-          "score": 0.867
+          "startMs": 49933,
+          "endMs": 50094,
+          "score": 0.945
         },
         {
           "text": "lõi",
-          "startMs": 49294,
-          "endMs": 49515,
-          "score": 0.969
+          "startMs": 50154,
+          "endMs": 50375,
+          "score": 0.998
         },
         {
           "text": "Tác",
-          "startMs": 49816,
-          "endMs": 49997,
-          "score": 0.902
+          "startMs": 50737,
+          "endMs": 50877,
+          "score": 0.923
         },
         {
           "text": "giả",
-          "startMs": 50057,
-          "endMs": 50178,
-          "score": 0.865
+          "startMs": 50917,
+          "endMs": 51018,
+          "score": 0.898
         },
         {
           "text": "gốc",
-          "startMs": 50318,
-          "endMs": 50499,
-          "score": 0.314
+          "startMs": 51158,
+          "endMs": 51339,
+          "score": 0.75
         }
       ]
     },
@@ -727,51 +727,51 @@
       "type": "heading",
       "speaker": "male_host",
       "voiceName": "Anh Khôi",
-      "startMs": 51230,
-      "endMs": 52990,
+      "startMs": 52110,
+      "endMs": 53630,
       "textPreview": "🔗 Mối Quan Hệ Giữa Các Nguyên Tắc",
       "words": [
         {
           "text": "Mối",
-          "startMs": 51270,
-          "endMs": 51412,
-          "score": 0.996
+          "startMs": 52150,
+          "endMs": 52292,
+          "score": 0.98
         },
         {
           "text": "Quan",
-          "startMs": 51452,
-          "endMs": 51594,
-          "score": 0.997
-        },
-        {
-          "text": "Hệ",
-          "startMs": 51634,
-          "endMs": 51715,
+          "startMs": 52332,
+          "endMs": 52474,
           "score": 0.981
         },
         {
+          "text": "Hệ",
+          "startMs": 52535,
+          "endMs": 52616,
+          "score": 0.999
+        },
+        {
           "text": "Giữa",
-          "startMs": 51978,
-          "endMs": 52140,
-          "score": 0.906
+          "startMs": 52819,
+          "endMs": 52940,
+          "score": 0.856
         },
         {
           "text": "Các",
-          "startMs": 52180,
-          "endMs": 52302,
-          "score": 0.989
+          "startMs": 53001,
+          "endMs": 53123,
+          "score": 0.894
         },
         {
           "text": "Nguyên",
-          "startMs": 52322,
-          "endMs": 52504,
-          "score": 0.996
+          "startMs": 53143,
+          "endMs": 53326,
+          "score": 0.95
         },
         {
           "text": "Tắc",
-          "startMs": 52544,
-          "endMs": 52706,
-          "score": 0.845
+          "startMs": 53366,
+          "endMs": 53528,
+          "score": 0.868
         }
       ]
     },
@@ -781,357 +781,357 @@
       "type": "body",
       "speaker": "female_narrator",
       "voiceName": "Mai Anh",
-      "startMs": 53640,
-      "endMs": 68960,
+      "startMs": 54280,
+      "endMs": 69200,
       "textPreview": "Đọc mối quan hệ : SRP tạo nền tảng → ISP cụ thể hóa ranh giới → DIP cho phép loose coupling → OCP hiện thực hóa khả năng...",
       "words": [
         {
           "text": "Đọc",
-          "startMs": 53720,
-          "endMs": 53840,
-          "score": 0.532
+          "startMs": 54380,
+          "endMs": 54500,
+          "score": 0.677
         },
         {
           "text": "mối",
-          "startMs": 53900,
-          "endMs": 54040,
-          "score": 0.816
+          "startMs": 54540,
+          "endMs": 54680,
+          "score": 0.866
         },
         {
           "text": "quan",
-          "startMs": 54080,
-          "endMs": 54220,
-          "score": 0.989
+          "startMs": 54740,
+          "endMs": 54900,
+          "score": 0.843
         },
         {
           "text": "hệ",
-          "startMs": 54300,
-          "endMs": 54380,
-          "score": 0.95
+          "startMs": 54960,
+          "endMs": 55041,
+          "score": 0.954
         },
         {
           "text": "S",
-          "startMs": 54701,
-          "endMs": 54721,
-          "score": 0.097
-        },
-        {
-          "text": "R",
-          "startMs": 54881,
-          "endMs": 54901,
-          "score": 0.014
-        },
-        {
-          "text": "P",
-          "startMs": 54941,
-          "endMs": 54961,
-          "score": 0.919
-        },
-        {
-          "text": "tạo",
-          "startMs": 55161,
-          "endMs": 55342,
-          "score": 0.966
-        },
-        {
-          "text": "nền",
-          "startMs": 55402,
-          "endMs": 55562,
-          "score": 0.934
-        },
-        {
-          "text": "tảng",
-          "startMs": 55622,
-          "endMs": 55862,
-          "score": 0.967
-        },
-        {
-          "text": "dẫn",
-          "startMs": 56083,
-          "endMs": 56243,
-          "score": 0.657
-        },
-        {
-          "text": "đến",
-          "startMs": 56303,
-          "endMs": 56443,
-          "score": 0.941
-        },
-        {
-          "text": "I",
-          "startMs": 56724,
-          "endMs": 56744,
-          "score": 0.94
-        },
-        {
-          "text": "S",
-          "startMs": 56924,
-          "endMs": 56944,
-          "score": 0.137
-        },
-        {
-          "text": "P",
-          "startMs": 56984,
-          "endMs": 57004,
+          "startMs": 55321,
+          "endMs": 55341,
           "score": 0.975
         },
         {
-          "text": "cụ",
-          "startMs": 57244,
-          "endMs": 57324,
-          "score": 0.912
-        },
-        {
-          "text": "thể",
-          "startMs": 57464,
-          "endMs": 57565,
-          "score": 0.972
-        },
-        {
-          "text": "hóa",
-          "startMs": 57685,
-          "endMs": 57785,
-          "score": 0.976
-        },
-        {
-          "text": "ranh",
-          "startMs": 57925,
-          "endMs": 58105,
-          "score": 0.704
-        },
-        {
-          "text": "giới",
-          "startMs": 58165,
-          "endMs": 58386,
-          "score": 0.365
-        },
-        {
-          "text": "dẫn",
-          "startMs": 58846,
-          "endMs": 59007,
-          "score": 0.664
-        },
-        {
-          "text": "đến",
-          "startMs": 59047,
-          "endMs": 59227,
-          "score": 0.963
-        },
-        {
-          "text": "D",
-          "startMs": 59347,
-          "endMs": 59367,
-          "score": 0.999
-        },
-        {
-          "text": "I",
-          "startMs": 59407,
-          "endMs": 59427,
-          "score": 0.993
+          "text": "R",
+          "startMs": 55541,
+          "endMs": 55561,
+          "score": 0.334
         },
         {
           "text": "P",
-          "startMs": 59727,
-          "endMs": 59747,
-          "score": 0.994
+          "startMs": 55621,
+          "endMs": 55641,
+          "score": 0.985
         },
         {
-          "text": "cho",
-          "startMs": 59928,
-          "endMs": 60028,
-          "score": 0.921
+          "text": "tạo",
+          "startMs": 55822,
+          "endMs": 56002,
+          "score": 0.95
         },
         {
-          "text": "phép",
-          "startMs": 60108,
-          "endMs": 60268,
-          "score": 0.956
+          "text": "nền",
+          "startMs": 56062,
+          "endMs": 56222,
+          "score": 0.977
         },
         {
-          "text": "loose",
-          "startMs": 60328,
-          "endMs": 60609,
-          "score": 0.394
-        },
-        {
-          "text": "coupling",
-          "startMs": 60629,
-          "endMs": 61009,
-          "score": 0.6
+          "text": "tảng",
+          "startMs": 56282,
+          "endMs": 56502,
+          "score": 0.969
         },
         {
           "text": "dẫn",
-          "startMs": 61510,
-          "endMs": 61670,
-          "score": 0.679
+          "startMs": 56963,
+          "endMs": 57103,
+          "score": 0.806
         },
         {
           "text": "đến",
-          "startMs": 61710,
-          "endMs": 61870,
-          "score": 0.913
+          "startMs": 57163,
+          "endMs": 57324,
+          "score": 0.998
+        },
+        {
+          "text": "I",
+          "startMs": 57464,
+          "endMs": 57484,
+          "score": 0.291
+        },
+        {
+          "text": "S",
+          "startMs": 57724,
+          "endMs": 57744,
+          "score": 0.963
+        },
+        {
+          "text": "P",
+          "startMs": 57804,
+          "endMs": 57824,
+          "score": 0.935
+        },
+        {
+          "text": "cụ",
+          "startMs": 58065,
+          "endMs": 58145,
+          "score": 0.711
+        },
+        {
+          "text": "thể",
+          "startMs": 58245,
+          "endMs": 58345,
+          "score": 0.998
+        },
+        {
+          "text": "hóa",
+          "startMs": 58465,
+          "endMs": 58565,
+          "score": 0.989
+        },
+        {
+          "text": "ranh",
+          "startMs": 58725,
+          "endMs": 58886,
+          "score": 0.733
+        },
+        {
+          "text": "giới",
+          "startMs": 58946,
+          "endMs": 59166,
+          "score": 0.694
+        },
+        {
+          "text": "dẫn",
+          "startMs": 59647,
+          "endMs": 59787,
+          "score": 0.785
+        },
+        {
+          "text": "đến",
+          "startMs": 59827,
+          "endMs": 59987,
+          "score": 0.998
+        },
+        {
+          "text": "D",
+          "startMs": 60087,
+          "endMs": 60107,
+          "score": 0.995
+        },
+        {
+          "text": "I",
+          "startMs": 60147,
+          "endMs": 60167,
+          "score": 0.902
+        },
+        {
+          "text": "P",
+          "startMs": 60448,
+          "endMs": 60468,
+          "score": 0.997
+        },
+        {
+          "text": "cho",
+          "startMs": 60688,
+          "endMs": 60788,
+          "score": 0.845
+        },
+        {
+          "text": "phép",
+          "startMs": 60868,
+          "endMs": 61029,
+          "score": 0.884
+        },
+        {
+          "text": "loose",
+          "startMs": 61109,
+          "endMs": 61329,
+          "score": 0.395
+        },
+        {
+          "text": "coupling",
+          "startMs": 61349,
+          "endMs": 61729,
+          "score": 0.618
+        },
+        {
+          "text": "dẫn",
+          "startMs": 62190,
+          "endMs": 62330,
+          "score": 0.745
+        },
+        {
+          "text": "đến",
+          "startMs": 62390,
+          "endMs": 62551,
+          "score": 0.998
         },
         {
           "text": "O",
-          "startMs": 62050,
-          "endMs": 62071,
+          "startMs": 62711,
+          "endMs": 62731,
           "score": 0.996
         },
         {
           "text": "C",
-          "startMs": 62191,
-          "endMs": 62211,
-          "score": 0.696
+          "startMs": 62851,
+          "endMs": 62871,
+          "score": 0.531
         },
         {
           "text": "P",
-          "startMs": 62391,
-          "endMs": 62411,
-          "score": 0.983
+          "startMs": 63031,
+          "endMs": 63051,
+          "score": 0.994
         },
         {
           "text": "hiện",
-          "startMs": 62651,
-          "endMs": 62811,
-          "score": 0.71
+          "startMs": 63232,
+          "endMs": 63372,
+          "score": 0.979
         },
         {
           "text": "thực",
-          "startMs": 62872,
-          "endMs": 63012,
-          "score": 0.68
+          "startMs": 63412,
+          "endMs": 63532,
+          "score": 0.793
         },
         {
           "text": "hóa",
-          "startMs": 63052,
-          "endMs": 63152,
-          "score": 0.963
+          "startMs": 63572,
+          "endMs": 63652,
+          "score": 0.981
         },
         {
           "text": "khả",
-          "startMs": 63372,
-          "endMs": 63472,
-          "score": 0.958
+          "startMs": 63772,
+          "endMs": 63852,
+          "score": 0.994
         },
         {
           "text": "năng",
-          "startMs": 63592,
-          "endMs": 63753,
-          "score": 0.955
-        },
-        {
-          "text": "mở",
-          "startMs": 63793,
-          "endMs": 63893,
-          "score": 0.862
-        },
-        {
-          "text": "rộng",
-          "startMs": 64013,
-          "endMs": 64233,
-          "score": 0.548
-        },
-        {
-          "text": "L",
-          "startMs": 64814,
-          "endMs": 64834,
-          "score": 0.185
-        },
-        {
-          "text": "S",
-          "startMs": 65014,
-          "endMs": 65034,
-          "score": 0.955
-        },
-        {
-          "text": "P",
-          "startMs": 65114,
-          "endMs": 65135,
+          "startMs": 63972,
+          "endMs": 64133,
           "score": 0.956
         },
         {
-          "text": "đảm",
-          "startMs": 65375,
-          "endMs": 65495,
-          "score": 0.922
-        },
-        {
-          "text": "bảo",
-          "startMs": 65555,
-          "endMs": 65715,
-          "score": 0.918
-        },
-        {
-          "text": "mọi",
-          "startMs": 65795,
-          "endMs": 65956,
-          "score": 0.906
-        },
-        {
           "text": "mở",
-          "startMs": 66016,
-          "endMs": 66076,
-          "score": 0.787
+          "startMs": 64173,
+          "endMs": 64253,
+          "score": 0.836
         },
         {
           "text": "rộng",
-          "startMs": 66196,
-          "endMs": 66416,
-          "score": 0.593
+          "startMs": 64373,
+          "endMs": 64573,
+          "score": 0.681
         },
         {
-          "text": "O",
-          "startMs": 66757,
-          "endMs": 66777,
-          "score": 0.983
-        },
-        {
-          "text": "C",
-          "startMs": 66917,
-          "endMs": 66937,
-          "score": 0.724
-        },
-        {
-          "text": "P",
-          "startMs": 67137,
-          "endMs": 67157,
-          "score": 0.985
-        },
-        {
-          "text": "an",
-          "startMs": 67578,
-          "endMs": 67698,
-          "score": 0.997
-        },
-        {
-          "text": "toàn",
-          "startMs": 67778,
-          "endMs": 67978,
-          "score": 0.953
-        },
-        {
-          "text": "về",
-          "startMs": 68078,
-          "endMs": 68138,
+          "text": "L",
+          "startMs": 65174,
+          "endMs": 65194,
           "score": 0.995
         },
         {
+          "text": "S",
+          "startMs": 65374,
+          "endMs": 65394,
+          "score": 0.96
+        },
+        {
+          "text": "P",
+          "startMs": 65454,
+          "endMs": 65475,
+          "score": 0.923
+        },
+        {
+          "text": "đảm",
+          "startMs": 65615,
+          "endMs": 65755,
+          "score": 0.901
+        },
+        {
+          "text": "bảo",
+          "startMs": 65815,
+          "endMs": 65995,
+          "score": 0.965
+        },
+        {
+          "text": "mọi",
+          "startMs": 66075,
+          "endMs": 66216,
+          "score": 0.889
+        },
+        {
+          "text": "mở",
+          "startMs": 66256,
+          "endMs": 66336,
+          "score": 0.854
+        },
+        {
+          "text": "rộng",
+          "startMs": 66436,
+          "endMs": 66636,
+          "score": 0.652
+        },
+        {
+          "text": "O",
+          "startMs": 66956,
+          "endMs": 66977,
+          "score": 0.991
+        },
+        {
+          "text": "C",
+          "startMs": 67137,
+          "endMs": 67157,
+          "score": 0.607
+        },
+        {
+          "text": "P",
+          "startMs": 67317,
+          "endMs": 67337,
+          "score": 0.991
+        },
+        {
+          "text": "an",
+          "startMs": 67858,
+          "endMs": 67958,
+          "score": 0.999
+        },
+        {
+          "text": "toàn",
+          "startMs": 68018,
+          "endMs": 68198,
+          "score": 0.986
+        },
+        {
+          "text": "về",
+          "startMs": 68258,
+          "endMs": 68338,
+          "score": 0.992
+        },
+        {
           "text": "mặt",
-          "startMs": 68219,
-          "endMs": 68339,
-          "score": 0.984
+          "startMs": 68418,
+          "endMs": 68539,
+          "score": 0.967
         },
         {
           "text": "hành",
-          "startMs": 68379,
-          "endMs": 68539,
-          "score": 0.984
+          "startMs": 68579,
+          "endMs": 68759,
+          "score": 0.965
         },
         {
           "text": "vi",
-          "startMs": 68599,
-          "endMs": 68699,
-          "score": 0.991
+          "startMs": 68819,
+          "endMs": 68939,
+          "score": 0.504
         }
       ]
     },
@@ -1141,39 +1141,39 @@
       "type": "heading",
       "speaker": "male_host",
       "voiceName": "Anh Khôi",
-      "startMs": 69610,
-      "endMs": 70730,
+      "startMs": 69850,
+      "endMs": 71050,
       "textPreview": "📐 Quy Ước Trong Tài Liệu",
       "words": [
         {
           "text": "Quy",
-          "startMs": 69610,
-          "endMs": 69691,
-          "score": 0.484
+          "startMs": 69870,
+          "endMs": 69992,
+          "score": 0.913
         },
         {
           "text": "Ước",
-          "startMs": 69793,
-          "endMs": 69935,
+          "startMs": 70094,
+          "endMs": 70216,
           "score": 0.997
         },
         {
           "text": "Trong",
-          "startMs": 69996,
-          "endMs": 70180,
-          "score": 0.803
+          "startMs": 70277,
+          "endMs": 70439,
+          "score": 0.805
         },
         {
           "text": "Tài",
-          "startMs": 70220,
-          "endMs": 70363,
-          "score": 0.962
+          "startMs": 70480,
+          "endMs": 70643,
+          "score": 0.683
         },
         {
           "text": "Liệu",
-          "startMs": 70404,
-          "endMs": 70587,
-          "score": 0.577
+          "startMs": 70704,
+          "endMs": 70887,
+          "score": 0.972
         }
       ]
     },
@@ -1183,87 +1183,87 @@
       "type": "body",
       "speaker": "female_narrator",
       "voiceName": "Mai Anh",
-      "startMs": 71380,
-      "endMs": 76260,
+      "startMs": 71700,
+      "endMs": 76500,
       "textPreview": "Code mẫu : Kotlin/Java (phổ biến trong hệ sinh thái backend enterprise)",
       "words": [
         {
           "text": "Code",
-          "startMs": 71460,
-          "endMs": 71701,
-          "score": 0.156
+          "startMs": 71760,
+          "endMs": 71961,
+          "score": 0.474
         },
         {
           "text": "mẫu",
-          "startMs": 71761,
-          "endMs": 71922,
-          "score": 0.597
+          "startMs": 72001,
+          "endMs": 72182,
+          "score": 0.505
         },
         {
           "text": "Kotlin",
-          "startMs": 72042,
-          "endMs": 72424,
-          "score": 0.892
+          "startMs": 72423,
+          "endMs": 72824,
+          "score": 0.747
         },
         {
           "text": "hoặc",
-          "startMs": 72524,
-          "endMs": 72685,
-          "score": 0.662
+          "startMs": 72925,
+          "endMs": 73105,
+          "score": 0.945
         },
         {
           "text": "Java",
-          "startMs": 72765,
-          "endMs": 73066,
-          "score": 0.742
+          "startMs": 73146,
+          "endMs": 73447,
+          "score": 0.765
         },
         {
           "text": "phổ",
-          "startMs": 73568,
-          "endMs": 73649,
-          "score": 0.187
+          "startMs": 74069,
+          "endMs": 74150,
+          "score": 0.829
         },
         {
           "text": "biến",
-          "startMs": 73749,
-          "endMs": 73930,
-          "score": 0.954
+          "startMs": 74270,
+          "endMs": 74431,
+          "score": 0.994
         },
         {
           "text": "trong",
-          "startMs": 74050,
-          "endMs": 74231,
-          "score": 0.56
+          "startMs": 74531,
+          "endMs": 74692,
+          "score": 0.861
         },
         {
           "text": "hệ",
-          "startMs": 74251,
-          "endMs": 74312,
-          "score": 0.999
+          "startMs": 74712,
+          "endMs": 74792,
+          "score": 0.831
         },
         {
           "text": "sinh",
-          "startMs": 74432,
-          "endMs": 74613,
-          "score": 0.562
+          "startMs": 74913,
+          "endMs": 75094,
+          "score": 0.573
         },
         {
           "text": "thái",
-          "startMs": 74653,
-          "endMs": 74814,
-          "score": 0.78
+          "startMs": 75134,
+          "endMs": 75294,
+          "score": 0.925
         },
         {
           "text": "backend",
-          "startMs": 74914,
-          "endMs": 75296,
-          "score": 0.666
+          "startMs": 75355,
+          "endMs": 75696,
+          "score": 0.543
         },
         {
           "text": "enterprise",
-          "startMs": 75416,
-          "endMs": 76139,
-          "score": 0.775
+          "startMs": 75756,
+          "endMs": 76399,
+          "score": 0.721
         }
       ]
     },
@@ -1273,39 +1273,39 @@
       "type": "body",
       "speaker": "female_narrator",
       "voiceName": "Mai Anh",
-      "startMs": 76710,
-      "endMs": 78710,
+      "startMs": 76950,
+      "endMs": 79030,
       "textPreview": "Lược đồ : Mermaid class diagram",
       "words": [
         {
           "text": "Lược",
-          "startMs": 76851,
-          "endMs": 77013,
-          "score": 0.355
+          "startMs": 77050,
+          "endMs": 77212,
+          "score": 0.609
         },
         {
           "text": "đồ",
-          "startMs": 77053,
-          "endMs": 77154,
-          "score": 0.563
+          "startMs": 77273,
+          "endMs": 77374,
+          "score": 0.997
         },
         {
           "text": "Mermaid",
-          "startMs": 77316,
-          "endMs": 77598,
-          "score": 0.613
+          "startMs": 77697,
+          "endMs": 78020,
+          "score": 0.422
         },
         {
           "text": "class",
-          "startMs": 77639,
-          "endMs": 77922,
-          "score": 0.542
+          "startMs": 78080,
+          "endMs": 78323,
+          "score": 0.724
         },
         {
           "text": "diagram",
-          "startMs": 78002,
-          "endMs": 78507,
-          "score": 0.653
+          "startMs": 78383,
+          "endMs": 78787,
+          "score": 0.501
         }
       ]
     },
@@ -1315,99 +1315,99 @@
       "type": "body",
       "speaker": "female_narrator",
       "voiceName": "Mai Anh",
-      "startMs": 79160,
-      "endMs": 83080,
+      "startMs": 79480,
+      "endMs": 83400,
       "textPreview": "Mức độ khó hiểu : ⭐ Trực giác → ⭐⭐⭐ Cần suy nghĩ sâu",
       "words": [
         {
           "text": "Mức",
-          "startMs": 79220,
-          "endMs": 79340,
-          "score": 0.657
+          "startMs": 79540,
+          "endMs": 79681,
+          "score": 0.588
         },
         {
           "text": "độ",
-          "startMs": 79361,
-          "endMs": 79441,
-          "score": 0.749
+          "startMs": 79721,
+          "endMs": 79821,
+          "score": 0.891
         },
         {
           "text": "khó",
-          "startMs": 79562,
-          "endMs": 79662,
-          "score": 0.962
+          "startMs": 79902,
+          "endMs": 79982,
+          "score": 0.997
         },
         {
           "text": "hiểu",
-          "startMs": 79763,
-          "endMs": 79964,
-          "score": 0.998
+          "startMs": 80062,
+          "endMs": 80264,
+          "score": 0.973
         },
         {
           "text": "một",
-          "startMs": 80145,
-          "endMs": 80325,
-          "score": 0.995
+          "startMs": 80384,
+          "endMs": 80525,
+          "score": 0.984
         },
         {
           "text": "sao",
-          "startMs": 80386,
-          "endMs": 80607,
-          "score": 0.753
+          "startMs": 80585,
+          "endMs": 80806,
+          "score": 0.807
         },
         {
           "text": "trực",
-          "startMs": 80687,
-          "endMs": 80848,
-          "score": 0.567
+          "startMs": 80907,
+          "endMs": 81068,
+          "score": 0.874
         },
         {
           "text": "giác",
-          "startMs": 80888,
-          "endMs": 81109,
-          "score": 0.769
+          "startMs": 81108,
+          "endMs": 81349,
+          "score": 0.856
         },
         {
           "text": "đến",
-          "startMs": 81190,
-          "endMs": 81351,
-          "score": 0.995
+          "startMs": 81450,
+          "endMs": 81610,
+          "score": 0.858
         },
         {
           "text": "ba",
-          "startMs": 81431,
-          "endMs": 81512,
-          "score": 0.988
+          "startMs": 81731,
+          "endMs": 81811,
+          "score": 0.991
         },
         {
           "text": "sao",
-          "startMs": 81652,
-          "endMs": 81873,
-          "score": 0.79
+          "startMs": 81972,
+          "endMs": 82213,
+          "score": 0.821
         },
         {
           "text": "cần",
-          "startMs": 82014,
-          "endMs": 82155,
-          "score": 0.531
+          "startMs": 82394,
+          "endMs": 82535,
+          "score": 0.998
         },
         {
           "text": "suy",
-          "startMs": 82255,
-          "endMs": 82396,
-          "score": 0.567
+          "startMs": 82616,
+          "endMs": 82736,
+          "score": 0.542
         },
         {
           "text": "nghĩ",
-          "startMs": 82416,
-          "endMs": 82557,
-          "score": 0.843
+          "startMs": 82776,
+          "endMs": 82897,
+          "score": 0.796
         },
         {
           "text": "sâu",
-          "startMs": 82677,
-          "endMs": 82858,
-          "score": 0.65
+          "startMs": 82997,
+          "endMs": 83178,
+          "score": 0.625
         }
       ]
     },
@@ -1417,117 +1417,117 @@
       "type": "body",
       "speaker": "female_narrator",
       "voiceName": "Mai Anh",
-      "startMs": 83530,
+      "startMs": 83850,
       "endMs": 88810,
       "textPreview": "Tần suất vi phạm : 🔴 Rất hay bị vi phạm → 🟢 Hiếm khi vi phạm",
       "words": [
         {
           "text": "Tần",
-          "startMs": 83590,
-          "endMs": 83710,
-          "score": 0.617
+          "startMs": 83930,
+          "endMs": 84070,
+          "score": 0.992
         },
         {
           "text": "suất",
-          "startMs": 83811,
-          "endMs": 83971,
-          "score": 0.664
+          "startMs": 84151,
+          "endMs": 84311,
+          "score": 0.644
         },
         {
           "text": "vi",
-          "startMs": 84051,
-          "endMs": 84132,
-          "score": 0.999
+          "startMs": 84372,
+          "endMs": 84452,
+          "score": 0.982
         },
         {
           "text": "phạm",
-          "startMs": 84232,
-          "endMs": 84433,
-          "score": 0.737
+          "startMs": 84552,
+          "endMs": 84753,
+          "score": 0.672
         },
         {
           "text": "chấm",
-          "startMs": 84594,
-          "endMs": 84754,
-          "score": 0.904
+          "startMs": 84934,
+          "endMs": 85074,
+          "score": 0.918
         },
         {
           "text": "đỏ",
-          "startMs": 84834,
-          "endMs": 84935,
-          "score": 0.999
-        },
-        {
-          "text": "rất",
-          "startMs": 85236,
-          "endMs": 85397,
-          "score": 0.65
-        },
-        {
-          "text": "hay",
-          "startMs": 85457,
-          "endMs": 85597,
-          "score": 0.922
-        },
-        {
-          "text": "bị",
-          "startMs": 85658,
-          "endMs": 85738,
-          "score": 0.995
-        },
-        {
-          "text": "vi",
-          "startMs": 85838,
-          "endMs": 85939,
-          "score": 0.999
-        },
-        {
-          "text": "phạm",
-          "startMs": 86019,
-          "endMs": 86240,
-          "score": 0.746
-        },
-        {
-          "text": "đến",
-          "startMs": 86681,
-          "endMs": 86842,
+          "startMs": 85175,
+          "endMs": 85275,
           "score": 0.996
         },
         {
+          "text": "rất",
+          "startMs": 85536,
+          "endMs": 85697,
+          "score": 0.473
+        },
+        {
+          "text": "hay",
+          "startMs": 85777,
+          "endMs": 85958,
+          "score": 0.991
+        },
+        {
+          "text": "bị",
+          "startMs": 86038,
+          "endMs": 86119,
+          "score": 0.994
+        },
+        {
+          "text": "vi",
+          "startMs": 86239,
+          "endMs": 86319,
+          "score": 0.364
+        },
+        {
+          "text": "phạm",
+          "startMs": 86420,
+          "endMs": 86621,
+          "score": 0.557
+        },
+        {
+          "text": "đến",
+          "startMs": 86842,
+          "endMs": 87002,
+          "score": 0.818
+        },
+        {
           "text": "chấm",
-          "startMs": 86942,
-          "endMs": 87103,
-          "score": 0.927
+          "startMs": 87103,
+          "endMs": 87263,
+          "score": 0.887
         },
         {
           "text": "xanh",
-          "startMs": 87203,
-          "endMs": 87404,
-          "score": 0.898
+          "startMs": 87344,
+          "endMs": 87564,
+          "score": 0.905
         },
         {
           "text": "hiếm",
-          "startMs": 87745,
+          "startMs": 87725,
           "endMs": 87906,
-          "score": 0.999
+          "score": 0.971
         },
         {
           "text": "khi",
           "startMs": 87986,
-          "endMs": 88107,
-          "score": 0.931
+          "endMs": 88087,
+          "score": 0.989
         },
         {
           "text": "vi",
-          "startMs": 88288,
-          "endMs": 88388,
-          "score": 0.999
+          "startMs": 88287,
+          "endMs": 88368,
+          "score": 0.998
         },
         {
           "text": "phạm",
           "startMs": 88488,
           "endMs": 88689,
-          "score": 0.726
+          "score": 0.462
         }
       ]
     },
@@ -1538,32 +1538,32 @@
       "speaker": "male_host",
       "voiceName": "Anh Khôi",
       "startMs": 89460,
-      "endMs": 91140,
+      "endMs": 90900,
       "textPreview": "📊 Ma Trận Quick Reference",
       "words": [
         {
           "text": "Ma",
-          "startMs": 89540,
-          "endMs": 89621,
-          "score": 0.993
+          "startMs": 89561,
+          "endMs": 89622,
+          "score": 0.999
         },
         {
           "text": "Trận",
-          "startMs": 89743,
-          "endMs": 89905,
-          "score": 0.496
+          "startMs": 89723,
+          "endMs": 89865,
+          "score": 0.501
         },
         {
           "text": "Quick",
-          "startMs": 90026,
-          "endMs": 90208,
-          "score": 0.529
+          "startMs": 89946,
+          "endMs": 90149,
+          "score": 0.435
         },
         {
           "text": "Reference",
-          "startMs": 90310,
-          "endMs": 90897,
-          "score": 0.773
+          "startMs": 90230,
+          "endMs": 90758,
+          "score": 0.511
         }
       ]
     },
@@ -1573,129 +1573,129 @@
       "type": "body",
       "speaker": "female_narrator",
       "voiceName": "Mai Anh",
-      "startMs": 91790,
-      "endMs": 96990,
+      "startMs": 91550,
+      "endMs": 96910,
       "textPreview": "Bảng so sánh gồm 5 dòng về Nguyên tắc, Code Smell khi vi phạm, Khó hiểu, Hay bị vi phạm.",
       "words": [
         {
           "text": "Bảng",
-          "startMs": 91870,
-          "endMs": 92071,
-          "score": 0.847
+          "startMs": 91670,
+          "endMs": 91831,
+          "score": 0.97
         },
         {
           "text": "so",
-          "startMs": 92151,
-          "endMs": 92251,
-          "score": 0.837
+          "startMs": 91871,
+          "endMs": 91971,
+          "score": 0.84
         },
         {
           "text": "sánh",
-          "startMs": 92372,
-          "endMs": 92573,
-          "score": 0.832
+          "startMs": 92051,
+          "endMs": 92232,
+          "score": 0.834
         },
         {
           "text": "gồm",
-          "startMs": 92713,
-          "endMs": 92874,
-          "score": 0.359
+          "startMs": 92352,
+          "endMs": 92533,
+          "score": 0.742
         },
         {
           "text": "năm",
-          "startMs": 92934,
-          "endMs": 93095,
-          "score": 0.997
+          "startMs": 92613,
+          "endMs": 92754,
+          "score": 0.995
         },
         {
           "text": "dòng",
-          "startMs": 93155,
-          "endMs": 93356,
-          "score": 0.881
+          "startMs": 92814,
+          "endMs": 93015,
+          "score": 0.738
         },
         {
           "text": "về",
-          "startMs": 93396,
-          "endMs": 93516,
-          "score": 0.911
+          "startMs": 93035,
+          "endMs": 93155,
+          "score": 0.909
         },
         {
           "text": "Nguyên",
-          "startMs": 93596,
-          "endMs": 93797,
-          "score": 0.921
+          "startMs": 93196,
+          "endMs": 93437,
+          "score": 0.783
         },
         {
           "text": "tắc",
-          "startMs": 93857,
-          "endMs": 93998,
-          "score": 0.756
+          "startMs": 93497,
+          "endMs": 93657,
+          "score": 0.799
         },
         {
           "text": "Code",
-          "startMs": 94118,
-          "endMs": 94319,
-          "score": 0.374
+          "startMs": 93778,
+          "endMs": 93898,
+          "score": 0.199
         },
         {
           "text": "Smell",
-          "startMs": 94339,
-          "endMs": 94661,
-          "score": 0.589
+          "startMs": 93918,
+          "endMs": 94300,
+          "score": 0.603
         },
         {
           "text": "khi",
-          "startMs": 94721,
-          "endMs": 94821,
-          "score": 0.976
+          "startMs": 94360,
+          "endMs": 94460,
+          "score": 0.985
         },
         {
           "text": "vi",
-          "startMs": 94901,
-          "endMs": 94982,
-          "score": 0.999
+          "startMs": 94541,
+          "endMs": 94621,
+          "score": 0.985
         },
         {
           "text": "phạm",
-          "startMs": 95102,
-          "endMs": 95303,
-          "score": 0.785
+          "startMs": 94721,
+          "endMs": 94922,
+          "score": 0.756
         },
         {
           "text": "Khó",
-          "startMs": 95383,
-          "endMs": 95524,
-          "score": 0.921
+          "startMs": 95143,
+          "endMs": 95263,
+          "score": 0.998
         },
         {
           "text": "hiểu",
-          "startMs": 95624,
-          "endMs": 95825,
-          "score": 0.951
+          "startMs": 95364,
+          "endMs": 95605,
+          "score": 0.922
         },
         {
           "text": "Hay",
-          "startMs": 96146,
-          "endMs": 96267,
-          "score": 0.992
+          "startMs": 96006,
+          "endMs": 96147,
+          "score": 0.971
         },
         {
           "text": "bị",
-          "startMs": 96327,
-          "endMs": 96387,
+          "startMs": 96207,
+          "endMs": 96287,
           "score": 0.999
         },
         {
           "text": "vi",
-          "startMs": 96488,
-          "endMs": 96588,
-          "score": 0.999
+          "startMs": 96408,
+          "endMs": 96488,
+          "score": 0.887
         },
         {
           "text": "phạm",
-          "startMs": 96668,
-          "endMs": 96849,
-          "score": 0.806
+          "startMs": 96608,
+          "endMs": 96789,
+          "score": 0.763
         }
       ]
     },
@@ -1705,33 +1705,33 @@
       "type": "heading",
       "speaker": "male_host",
       "voiceName": "Anh Khôi",
-      "startMs": 97640,
-      "endMs": 98760,
+      "startMs": 97560,
+      "endMs": 98600,
       "textPreview": "🌍 Bối Cảnh Lịch Sử",
       "words": [
         {
           "text": "Bối",
-          "startMs": 97680,
-          "endMs": 97823,
-          "score": 0.99
+          "startMs": 97600,
+          "endMs": 97743,
+          "score": 0.719
         },
         {
           "text": "Cảnh",
-          "startMs": 97843,
-          "endMs": 98026,
-          "score": 0.992
+          "startMs": 97784,
+          "endMs": 97967,
+          "score": 0.985
         },
         {
           "text": "Lịch",
-          "startMs": 98088,
-          "endMs": 98250,
-          "score": 0.815
+          "startMs": 98029,
+          "endMs": 98171,
+          "score": 0.983
         },
         {
           "text": "Sử",
-          "startMs": 98291,
-          "endMs": 98413,
-          "score": 0.597
+          "startMs": 98212,
+          "endMs": 98334,
+          "score": 0.57
         }
       ]
     },
@@ -1741,231 +1741,237 @@
       "type": "body",
       "speaker": "female_narrator",
       "voiceName": "Mai Anh",
-      "startMs": 99410,
-      "endMs": 108690,
+      "startMs": 99250,
+      "endMs": 108450,
       "textPreview": "Ghi chú : SOLID không phải \"phát minh\" của một người duy nhất. Nó là sự tổng hợp từ nhiều nhà khoa học và kỹ sư qua hơn ...",
       "words": [
         {
           "text": "Ghi",
-          "startMs": 99470,
-          "endMs": 99570,
-          "score": 0.411
+          "startMs": 99410,
+          "endMs": 99490,
+          "score": 0.94
         },
         {
           "text": "chú",
-          "startMs": 99690,
-          "endMs": 99810,
-          "score": 0.996
+          "startMs": 99650,
+          "endMs": 99751,
+          "score": 0.986
         },
         {
-          "text": "sô-lít",
-          "startMs": 100352,
-          "endMs": 100732,
-          "score": 0.792
+          "text": "sô",
+          "startMs": 99931,
+          "endMs": 100031,
+          "score": 0.697
+        },
+        {
+          "text": "lít",
+          "startMs": 100131,
+          "endMs": 100312,
+          "score": 0.937
         },
         {
           "text": "không",
-          "startMs": 100813,
-          "endMs": 100973,
-          "score": 0.996
+          "startMs": 100412,
+          "endMs": 100592,
+          "score": 0.966
         },
         {
           "text": "phải",
-          "startMs": 100993,
-          "endMs": 101133,
-          "score": 0.95
+          "startMs": 100612,
+          "endMs": 100773,
+          "score": 0.994
         },
         {
           "text": "phát",
-          "startMs": 101213,
-          "endMs": 101354,
-          "score": 0.901
-        },
-        {
-          "text": "minh",
-          "startMs": 101414,
-          "endMs": 101594,
-          "score": 0.698
-        },
-        {
-          "text": "của",
-          "startMs": 101634,
-          "endMs": 101755,
-          "score": 0.992
-        },
-        {
-          "text": "một",
-          "startMs": 101775,
-          "endMs": 101915,
-          "score": 0.797
-        },
-        {
-          "text": "người",
-          "startMs": 101935,
-          "endMs": 102115,
+          "startMs": 100833,
+          "endMs": 100993,
           "score": 0.981
         },
         {
+          "text": "minh",
+          "startMs": 101094,
+          "endMs": 101274,
+          "score": 0.974
+        },
+        {
+          "text": "của",
+          "startMs": 101354,
+          "endMs": 101454,
+          "score": 0.999
+        },
+        {
+          "text": "một",
+          "startMs": 101494,
+          "endMs": 101615,
+          "score": 0.996
+        },
+        {
+          "text": "người",
+          "startMs": 101635,
+          "endMs": 101795,
+          "score": 0.987
+        },
+        {
           "text": "duy",
-          "startMs": 102196,
-          "endMs": 102336,
-          "score": 0.606
+          "startMs": 101875,
+          "endMs": 102016,
+          "score": 0.639
         },
         {
           "text": "nhất",
-          "startMs": 102416,
-          "endMs": 102596,
-          "score": 0.989
+          "startMs": 102076,
+          "endMs": 102256,
+          "score": 0.968
         },
         {
           "text": "Nó",
-          "startMs": 103258,
-          "endMs": 103358,
-          "score": 0.958
+          "startMs": 102897,
+          "endMs": 102998,
+          "score": 1.0
         },
         {
           "text": "là",
-          "startMs": 103498,
-          "endMs": 103578,
+          "startMs": 103138,
+          "endMs": 103198,
           "score": 1.0
         },
         {
           "text": "sự",
-          "startMs": 103679,
-          "endMs": 103759,
-          "score": 0.835
+          "startMs": 103298,
+          "endMs": 103378,
+          "score": 0.744
         },
         {
           "text": "tổng",
-          "startMs": 103899,
-          "endMs": 104060,
-          "score": 0.977
+          "startMs": 103459,
+          "endMs": 103639,
+          "score": 0.96
         },
         {
           "text": "hợp",
-          "startMs": 104100,
-          "endMs": 104260,
-          "score": 0.996
+          "startMs": 103679,
+          "endMs": 103860,
+          "score": 0.986
         },
         {
           "text": "từ",
-          "startMs": 104300,
-          "endMs": 104380,
-          "score": 0.995
-        },
-        {
-          "text": "nhiều",
-          "startMs": 104460,
-          "endMs": 104661,
-          "score": 0.92
-        },
-        {
-          "text": "nhà",
-          "startMs": 104701,
-          "endMs": 104821,
-          "score": 0.926
-        },
-        {
-          "text": "khoa",
-          "startMs": 104921,
-          "endMs": 105022,
-          "score": 0.95
-        },
-        {
-          "text": "học",
-          "startMs": 105102,
-          "endMs": 105282,
-          "score": 0.985
-        },
-        {
-          "text": "và",
-          "startMs": 105342,
-          "endMs": 105443,
+          "startMs": 103980,
+          "endMs": 104060,
           "score": 0.999
         },
         {
+          "text": "nhiều",
+          "startMs": 104160,
+          "endMs": 104361,
+          "score": 0.902
+        },
+        {
+          "text": "nhà",
+          "startMs": 104401,
+          "endMs": 104501,
+          "score": 0.946
+        },
+        {
+          "text": "khoa",
+          "startMs": 104601,
+          "endMs": 104701,
+          "score": 0.988
+        },
+        {
+          "text": "học",
+          "startMs": 104782,
+          "endMs": 104942,
+          "score": 0.998
+        },
+        {
+          "text": "và",
+          "startMs": 104982,
+          "endMs": 105062,
+          "score": 0.994
+        },
+        {
           "text": "kỹ",
-          "startMs": 105603,
-          "endMs": 105703,
-          "score": 0.401
+          "startMs": 105162,
+          "endMs": 105243,
+          "score": 0.236
         },
         {
           "text": "sư",
-          "startMs": 105823,
-          "endMs": 105924,
-          "score": 0.749
+          "startMs": 105363,
+          "endMs": 105483,
+          "score": 0.589
         },
         {
           "text": "qua",
-          "startMs": 106084,
-          "endMs": 106164,
-          "score": 0.991
+          "startMs": 105663,
+          "endMs": 105764,
+          "score": 0.998
         },
         {
           "text": "hơn",
-          "startMs": 106264,
-          "endMs": 106405,
-          "score": 0.924
+          "startMs": 105864,
+          "endMs": 106024,
+          "score": 0.955
         },
         {
           "text": "ba",
-          "startMs": 106485,
-          "endMs": 106565,
-          "score": 0.64
+          "startMs": 106104,
+          "endMs": 106185,
+          "score": 0.511
         },
         {
           "text": "mươi",
-          "startMs": 106685,
-          "endMs": 106805,
-          "score": 0.268
+          "startMs": 106305,
+          "endMs": 106425,
+          "score": 0.311
         },
         {
           "text": "năm",
-          "startMs": 106866,
-          "endMs": 107006,
-          "score": 0.877
+          "startMs": 106465,
+          "endMs": 106626,
+          "score": 0.753
         },
         {
           "text": "phát",
-          "startMs": 107066,
-          "endMs": 107206,
-          "score": 0.908
+          "startMs": 106726,
+          "endMs": 106886,
+          "score": 0.909
         },
         {
           "text": "triển",
-          "startMs": 107226,
-          "endMs": 107427,
-          "score": 0.586
+          "startMs": 106926,
+          "endMs": 107107,
+          "score": 0.559
         },
         {
           "text": "phần",
-          "startMs": 107487,
-          "endMs": 107627,
-          "score": 0.943
+          "startMs": 107147,
+          "endMs": 107287,
+          "score": 0.838
         },
         {
           "text": "mềm",
-          "startMs": 107687,
-          "endMs": 107848,
-          "score": 0.954
+          "startMs": 107347,
+          "endMs": 107527,
+          "score": 0.957
         },
         {
           "text": "hướng",
-          "startMs": 107908,
-          "endMs": 108108,
-          "score": 0.981
+          "startMs": 107608,
+          "endMs": 107808,
+          "score": 0.991
         },
         {
           "text": "đối",
-          "startMs": 108168,
-          "endMs": 108329,
-          "score": 0.922
+          "startMs": 107848,
+          "endMs": 108009,
+          "score": 0.992
         },
         {
           "text": "tượng",
-          "startMs": 108369,
-          "endMs": 108589,
-          "score": 0.614
+          "startMs": 108069,
+          "endMs": 108309,
+          "score": 0.975
         }
       ]
     }

@@ -4,609 +4,615 @@
   "sampleRateHz": 48000,
   "preSkipSamples": 312,
   "initByteEnd": 137,
-  "totalBytes": 3623189,
-  "totalDurationMs": 1190950,
+  "totalBytes": 3660976,
+  "totalDurationMs": 1205930,
   "chunkSeconds": 12.0,
   "points": [
     {
       "timeMs": 0,
       "byteOffset": 137,
-      "byteLength": 36518,
+      "byteLength": 36427,
       "granulePos": 576000
     },
     {
       "timeMs": 12994,
-      "byteOffset": 36655,
-      "byteLength": 33639,
+      "byteOffset": 36564,
+      "byteLength": 32989,
       "granulePos": 1152000
     },
     {
       "timeMs": 24994,
-      "byteOffset": 70294,
-      "byteLength": 36259,
+      "byteOffset": 69553,
+      "byteLength": 39390,
       "granulePos": 1728000
     },
     {
       "timeMs": 36994,
-      "byteOffset": 106553,
-      "byteLength": 36501,
+      "byteOffset": 108943,
+      "byteLength": 36341,
       "granulePos": 2304000
     },
     {
       "timeMs": 48994,
-      "byteOffset": 143054,
-      "byteLength": 33308,
+      "byteOffset": 145284,
+      "byteLength": 33512,
       "granulePos": 2880000
     },
     {
       "timeMs": 60994,
-      "byteOffset": 176362,
-      "byteLength": 36336,
+      "byteOffset": 178796,
+      "byteLength": 36025,
       "granulePos": 3456000
     },
     {
       "timeMs": 72994,
-      "byteOffset": 212698,
-      "byteLength": 35115,
+      "byteOffset": 214821,
+      "byteLength": 35030,
       "granulePos": 4032000
     },
     {
       "timeMs": 84994,
-      "byteOffset": 247813,
-      "byteLength": 35449,
+      "byteOffset": 249851,
+      "byteLength": 35467,
       "granulePos": 4608000
     },
     {
       "timeMs": 96994,
-      "byteOffset": 283262,
-      "byteLength": 36377,
+      "byteOffset": 285318,
+      "byteLength": 37167,
       "granulePos": 5184000
     },
     {
       "timeMs": 108994,
-      "byteOffset": 319639,
-      "byteLength": 36666,
+      "byteOffset": 322485,
+      "byteLength": 36752,
       "granulePos": 5760000
     },
     {
       "timeMs": 120994,
-      "byteOffset": 356305,
-      "byteLength": 37643,
+      "byteOffset": 359237,
+      "byteLength": 37105,
       "granulePos": 6336000
     },
     {
       "timeMs": 132994,
-      "byteOffset": 393948,
-      "byteLength": 35832,
+      "byteOffset": 396342,
+      "byteLength": 37009,
       "granulePos": 6912000
     },
     {
       "timeMs": 144994,
-      "byteOffset": 429780,
-      "byteLength": 36775,
+      "byteOffset": 433351,
+      "byteLength": 35350,
       "granulePos": 7488000
     },
     {
       "timeMs": 156994,
-      "byteOffset": 466555,
-      "byteLength": 37050,
+      "byteOffset": 468701,
+      "byteLength": 37127,
       "granulePos": 8064000
     },
     {
       "timeMs": 168994,
-      "byteOffset": 503605,
-      "byteLength": 39726,
+      "byteOffset": 505828,
+      "byteLength": 37139,
       "granulePos": 8640000
     },
     {
       "timeMs": 180994,
-      "byteOffset": 543331,
-      "byteLength": 36278,
+      "byteOffset": 542967,
+      "byteLength": 36897,
       "granulePos": 9216000
     },
     {
       "timeMs": 192994,
-      "byteOffset": 579609,
-      "byteLength": 35473,
+      "byteOffset": 579864,
+      "byteLength": 35963,
       "granulePos": 9792000
     },
     {
       "timeMs": 204994,
-      "byteOffset": 615082,
-      "byteLength": 37877,
+      "byteOffset": 615827,
+      "byteLength": 36815,
       "granulePos": 10368000
     },
     {
       "timeMs": 216994,
-      "byteOffset": 652959,
-      "byteLength": 35861,
+      "byteOffset": 652642,
+      "byteLength": 35898,
       "granulePos": 10944000
     },
     {
       "timeMs": 228994,
-      "byteOffset": 688820,
-      "byteLength": 36581,
+      "byteOffset": 688540,
+      "byteLength": 36764,
       "granulePos": 11520000
     },
     {
       "timeMs": 240994,
-      "byteOffset": 725401,
-      "byteLength": 37298,
+      "byteOffset": 725304,
+      "byteLength": 37761,
       "granulePos": 12096000
     },
     {
       "timeMs": 252994,
-      "byteOffset": 762699,
-      "byteLength": 36548,
+      "byteOffset": 763065,
+      "byteLength": 36799,
       "granulePos": 12672000
     },
     {
       "timeMs": 264994,
-      "byteOffset": 799247,
-      "byteLength": 35985,
+      "byteOffset": 799864,
+      "byteLength": 35308,
       "granulePos": 13248000
     },
     {
       "timeMs": 276994,
-      "byteOffset": 835232,
-      "byteLength": 36843,
+      "byteOffset": 835172,
+      "byteLength": 36392,
       "granulePos": 13824000
     },
     {
       "timeMs": 288994,
-      "byteOffset": 872075,
-      "byteLength": 37116,
+      "byteOffset": 871564,
+      "byteLength": 36393,
       "granulePos": 14400000
     },
     {
       "timeMs": 300994,
-      "byteOffset": 909191,
-      "byteLength": 39164,
+      "byteOffset": 907957,
+      "byteLength": 36558,
       "granulePos": 14976000
     },
     {
       "timeMs": 312994,
-      "byteOffset": 948355,
-      "byteLength": 36810,
+      "byteOffset": 944515,
+      "byteLength": 37364,
       "granulePos": 15552000
     },
     {
       "timeMs": 324994,
-      "byteOffset": 985165,
-      "byteLength": 37529,
+      "byteOffset": 981879,
+      "byteLength": 37344,
       "granulePos": 16128000
     },
     {
       "timeMs": 336994,
-      "byteOffset": 1022694,
-      "byteLength": 36695,
+      "byteOffset": 1019223,
+      "byteLength": 37093,
       "granulePos": 16704000
     },
     {
       "timeMs": 348994,
-      "byteOffset": 1059389,
-      "byteLength": 36945,
+      "byteOffset": 1056316,
+      "byteLength": 35964,
       "granulePos": 17280000
     },
     {
       "timeMs": 360994,
-      "byteOffset": 1096334,
-      "byteLength": 37138,
+      "byteOffset": 1092280,
+      "byteLength": 37206,
       "granulePos": 17856000
     },
     {
       "timeMs": 372994,
-      "byteOffset": 1133472,
-      "byteLength": 35160,
+      "byteOffset": 1129486,
+      "byteLength": 35369,
       "granulePos": 18432000
     },
     {
       "timeMs": 384994,
-      "byteOffset": 1168632,
-      "byteLength": 35840,
+      "byteOffset": 1164855,
+      "byteLength": 37736,
       "granulePos": 19008000
     },
     {
       "timeMs": 396994,
-      "byteOffset": 1204472,
-      "byteLength": 37579,
+      "byteOffset": 1202591,
+      "byteLength": 36077,
       "granulePos": 19584000
     },
     {
       "timeMs": 408994,
-      "byteOffset": 1242051,
-      "byteLength": 36798,
+      "byteOffset": 1238668,
+      "byteLength": 36654,
       "granulePos": 20160000
     },
     {
       "timeMs": 420994,
-      "byteOffset": 1278849,
-      "byteLength": 36219,
+      "byteOffset": 1275322,
+      "byteLength": 36847,
       "granulePos": 20736000
     },
     {
       "timeMs": 432994,
-      "byteOffset": 1315068,
-      "byteLength": 37525,
+      "byteOffset": 1312169,
+      "byteLength": 37207,
       "granulePos": 21312000
     },
     {
       "timeMs": 444994,
-      "byteOffset": 1352593,
-      "byteLength": 36231,
+      "byteOffset": 1349376,
+      "byteLength": 37083,
       "granulePos": 21888000
     },
     {
       "timeMs": 456994,
-      "byteOffset": 1388824,
-      "byteLength": 37445,
+      "byteOffset": 1386459,
+      "byteLength": 38219,
       "granulePos": 22464000
     },
     {
       "timeMs": 468994,
-      "byteOffset": 1426269,
-      "byteLength": 35270,
+      "byteOffset": 1424678,
+      "byteLength": 36666,
       "granulePos": 23040000
     },
     {
       "timeMs": 480994,
-      "byteOffset": 1461539,
-      "byteLength": 35251,
+      "byteOffset": 1461344,
+      "byteLength": 35843,
       "granulePos": 23616000
     },
     {
       "timeMs": 492994,
-      "byteOffset": 1496790,
-      "byteLength": 37994,
+      "byteOffset": 1497187,
+      "byteLength": 35731,
       "granulePos": 24192000
     },
     {
       "timeMs": 504994,
-      "byteOffset": 1534784,
-      "byteLength": 35705,
+      "byteOffset": 1532918,
+      "byteLength": 36983,
       "granulePos": 24768000
     },
     {
       "timeMs": 516994,
-      "byteOffset": 1570489,
-      "byteLength": 37426,
+      "byteOffset": 1569901,
+      "byteLength": 36109,
       "granulePos": 25344000
     },
     {
       "timeMs": 528994,
-      "byteOffset": 1607915,
-      "byteLength": 36220,
+      "byteOffset": 1606010,
+      "byteLength": 37581,
       "granulePos": 25920000
     },
     {
       "timeMs": 540994,
-      "byteOffset": 1644135,
-      "byteLength": 35678,
+      "byteOffset": 1643591,
+      "byteLength": 36338,
       "granulePos": 26496000
     },
     {
       "timeMs": 552994,
-      "byteOffset": 1679813,
-      "byteLength": 38435,
+      "byteOffset": 1679929,
+      "byteLength": 36687,
       "granulePos": 27072000
     },
     {
       "timeMs": 564994,
-      "byteOffset": 1718248,
-      "byteLength": 37796,
+      "byteOffset": 1716616,
+      "byteLength": 37056,
       "granulePos": 27648000
     },
     {
       "timeMs": 576994,
-      "byteOffset": 1756044,
-      "byteLength": 35611,
+      "byteOffset": 1753672,
+      "byteLength": 37384,
       "granulePos": 28224000
     },
     {
       "timeMs": 588994,
-      "byteOffset": 1791655,
-      "byteLength": 37154,
+      "byteOffset": 1791056,
+      "byteLength": 35784,
       "granulePos": 28800000
     },
     {
       "timeMs": 600994,
-      "byteOffset": 1828809,
-      "byteLength": 35393,
+      "byteOffset": 1826840,
+      "byteLength": 37361,
       "granulePos": 29376000
     },
     {
       "timeMs": 612994,
-      "byteOffset": 1864202,
-      "byteLength": 38501,
+      "byteOffset": 1864201,
+      "byteLength": 34920,
       "granulePos": 29952000
     },
     {
       "timeMs": 624994,
-      "byteOffset": 1902703,
-      "byteLength": 37972,
+      "byteOffset": 1899121,
+      "byteLength": 36350,
       "granulePos": 30528000
     },
     {
       "timeMs": 636994,
-      "byteOffset": 1940675,
-      "byteLength": 36813,
+      "byteOffset": 1935471,
+      "byteLength": 37485,
       "granulePos": 31104000
     },
     {
       "timeMs": 648994,
-      "byteOffset": 1977488,
-      "byteLength": 37065,
+      "byteOffset": 1972956,
+      "byteLength": 37051,
       "granulePos": 31680000
     },
     {
       "timeMs": 660994,
-      "byteOffset": 2014553,
-      "byteLength": 36815,
+      "byteOffset": 2010007,
+      "byteLength": 36470,
       "granulePos": 32256000
     },
     {
       "timeMs": 672994,
-      "byteOffset": 2051368,
-      "byteLength": 36998,
+      "byteOffset": 2046477,
+      "byteLength": 36979,
       "granulePos": 32832000
     },
     {
       "timeMs": 684994,
-      "byteOffset": 2088366,
-      "byteLength": 35872,
+      "byteOffset": 2083456,
+      "byteLength": 37705,
       "granulePos": 33408000
     },
     {
       "timeMs": 696994,
-      "byteOffset": 2124238,
-      "byteLength": 37149,
+      "byteOffset": 2121161,
+      "byteLength": 37921,
       "granulePos": 33984000
     },
     {
       "timeMs": 708994,
-      "byteOffset": 2161387,
-      "byteLength": 35615,
+      "byteOffset": 2159082,
+      "byteLength": 36646,
       "granulePos": 34560000
     },
     {
       "timeMs": 720994,
-      "byteOffset": 2197002,
-      "byteLength": 36462,
+      "byteOffset": 2195728,
+      "byteLength": 35415,
       "granulePos": 35136000
     },
     {
       "timeMs": 732994,
-      "byteOffset": 2233464,
-      "byteLength": 35533,
+      "byteOffset": 2231143,
+      "byteLength": 36706,
       "granulePos": 35712000
     },
     {
       "timeMs": 744994,
-      "byteOffset": 2268997,
-      "byteLength": 35774,
+      "byteOffset": 2267849,
+      "byteLength": 36935,
       "granulePos": 36288000
     },
     {
       "timeMs": 756994,
-      "byteOffset": 2304771,
-      "byteLength": 36047,
+      "byteOffset": 2304784,
+      "byteLength": 35817,
       "granulePos": 36864000
     },
     {
       "timeMs": 768994,
-      "byteOffset": 2340818,
-      "byteLength": 36523,
+      "byteOffset": 2340601,
+      "byteLength": 36154,
       "granulePos": 37440000
     },
     {
       "timeMs": 780994,
-      "byteOffset": 2377341,
-      "byteLength": 37704,
+      "byteOffset": 2376755,
+      "byteLength": 36880,
       "granulePos": 38016000
     },
     {
       "timeMs": 792994,
-      "byteOffset": 2415045,
-      "byteLength": 36812,
+      "byteOffset": 2413635,
+      "byteLength": 36225,
       "granulePos": 38592000
     },
     {
       "timeMs": 804994,
-      "byteOffset": 2451857,
-      "byteLength": 35732,
+      "byteOffset": 2449860,
+      "byteLength": 37123,
       "granulePos": 39168000
     },
     {
       "timeMs": 816994,
-      "byteOffset": 2487589,
-      "byteLength": 36608,
+      "byteOffset": 2486983,
+      "byteLength": 37222,
       "granulePos": 39744000
     },
     {
       "timeMs": 828994,
-      "byteOffset": 2524197,
-      "byteLength": 37704,
+      "byteOffset": 2524205,
+      "byteLength": 35331,
       "granulePos": 40320000
     },
     {
       "timeMs": 840994,
-      "byteOffset": 2561901,
-      "byteLength": 37672,
+      "byteOffset": 2559536,
+      "byteLength": 36842,
       "granulePos": 40896000
     },
     {
       "timeMs": 852994,
-      "byteOffset": 2599573,
-      "byteLength": 35802,
+      "byteOffset": 2596378,
+      "byteLength": 37504,
       "granulePos": 41472000
     },
     {
       "timeMs": 864994,
-      "byteOffset": 2635375,
-      "byteLength": 35553,
+      "byteOffset": 2633882,
+      "byteLength": 36026,
       "granulePos": 42048000
     },
     {
       "timeMs": 876994,
-      "byteOffset": 2670928,
-      "byteLength": 35252,
+      "byteOffset": 2669908,
+      "byteLength": 36552,
       "granulePos": 42624000
     },
     {
       "timeMs": 888994,
-      "byteOffset": 2706180,
-      "byteLength": 36316,
+      "byteOffset": 2706460,
+      "byteLength": 35033,
       "granulePos": 43200000
     },
     {
       "timeMs": 900994,
-      "byteOffset": 2742496,
-      "byteLength": 36375,
+      "byteOffset": 2741493,
+      "byteLength": 35493,
       "granulePos": 43776000
     },
     {
       "timeMs": 912994,
-      "byteOffset": 2778871,
-      "byteLength": 36240,
+      "byteOffset": 2776986,
+      "byteLength": 36637,
       "granulePos": 44352000
     },
     {
       "timeMs": 924994,
-      "byteOffset": 2815111,
-      "byteLength": 41697,
+      "byteOffset": 2813623,
+      "byteLength": 38236,
       "granulePos": 44928000
     },
     {
       "timeMs": 936994,
-      "byteOffset": 2856808,
-      "byteLength": 37637,
+      "byteOffset": 2851859,
+      "byteLength": 36327,
       "granulePos": 45504000
     },
     {
       "timeMs": 948994,
-      "byteOffset": 2894445,
-      "byteLength": 37138,
+      "byteOffset": 2888186,
+      "byteLength": 36658,
       "granulePos": 46080000
     },
     {
       "timeMs": 960994,
-      "byteOffset": 2931583,
-      "byteLength": 37061,
+      "byteOffset": 2924844,
+      "byteLength": 36338,
       "granulePos": 46656000
     },
     {
       "timeMs": 972994,
-      "byteOffset": 2968644,
-      "byteLength": 37349,
+      "byteOffset": 2961182,
+      "byteLength": 36878,
       "granulePos": 47232000
     },
     {
       "timeMs": 984994,
-      "byteOffset": 3005993,
-      "byteLength": 36059,
+      "byteOffset": 2998060,
+      "byteLength": 36626,
       "granulePos": 47808000
     },
     {
       "timeMs": 996994,
-      "byteOffset": 3042052,
-      "byteLength": 37132,
+      "byteOffset": 3034686,
+      "byteLength": 36396,
       "granulePos": 48384000
     },
     {
       "timeMs": 1008994,
-      "byteOffset": 3079184,
-      "byteLength": 36889,
+      "byteOffset": 3071082,
+      "byteLength": 37106,
       "granulePos": 48960000
     },
     {
       "timeMs": 1020994,
-      "byteOffset": 3116073,
-      "byteLength": 36742,
+      "byteOffset": 3108188,
+      "byteLength": 36366,
       "granulePos": 49536000
     },
     {
       "timeMs": 1032994,
-      "byteOffset": 3152815,
-      "byteLength": 35807,
+      "byteOffset": 3144554,
+      "byteLength": 37397,
       "granulePos": 50112000
     },
     {
       "timeMs": 1044994,
-      "byteOffset": 3188622,
-      "byteLength": 33813,
+      "byteOffset": 3181951,
+      "byteLength": 36834,
       "granulePos": 50688000
     },
     {
       "timeMs": 1056994,
-      "byteOffset": 3222435,
-      "byteLength": 34478,
+      "byteOffset": 3218785,
+      "byteLength": 33986,
       "granulePos": 51264000
     },
     {
       "timeMs": 1068994,
-      "byteOffset": 3256913,
-      "byteLength": 36922,
+      "byteOffset": 3252771,
+      "byteLength": 33998,
       "granulePos": 51840000
     },
     {
       "timeMs": 1080994,
-      "byteOffset": 3293835,
-      "byteLength": 34829,
+      "byteOffset": 3286769,
+      "byteLength": 34985,
       "granulePos": 52416000
     },
     {
       "timeMs": 1092994,
-      "byteOffset": 3328664,
-      "byteLength": 35228,
+      "byteOffset": 3321754,
+      "byteLength": 35828,
       "granulePos": 52992000
     },
     {
       "timeMs": 1104994,
-      "byteOffset": 3363892,
-      "byteLength": 35847,
+      "byteOffset": 3357582,
+      "byteLength": 35603,
       "granulePos": 53568000
     },
     {
       "timeMs": 1116994,
-      "byteOffset": 3399739,
-      "byteLength": 36593,
+      "byteOffset": 3393185,
+      "byteLength": 35603,
       "granulePos": 54144000
     },
     {
       "timeMs": 1128994,
-      "byteOffset": 3436332,
-      "byteLength": 36071,
+      "byteOffset": 3428788,
+      "byteLength": 36686,
       "granulePos": 54720000
     },
     {
       "timeMs": 1140994,
-      "byteOffset": 3472403,
-      "byteLength": 35992,
+      "byteOffset": 3465474,
+      "byteLength": 35818,
       "granulePos": 55296000
     },
     {
       "timeMs": 1152994,
-      "byteOffset": 3508395,
-      "byteLength": 35642,
+      "byteOffset": 3501292,
+      "byteLength": 35839,
       "granulePos": 55872000
     },
     {
       "timeMs": 1164994,
-      "byteOffset": 3544037,
-      "byteLength": 35415,
+      "byteOffset": 3537131,
+      "byteLength": 35665,
       "granulePos": 56448000
     },
     {
       "timeMs": 1176994,
-      "byteOffset": 3579452,
-      "byteLength": 34505,
+      "byteOffset": 3572796,
+      "byteLength": 36697,
       "granulePos": 57024000
     },
     {
       "timeMs": 1188994,
-      "byteOffset": 3613957,
-      "byteLength": 9232,
-      "granulePos": 57165912
+      "byteOffset": 3609493,
+      "byteLength": 34214,
+      "granulePos": 57600000
+    },
+    {
+      "timeMs": 1200994,
+      "byteOffset": 3643707,
+      "byteLength": 17269,
+      "granulePos": 57884952
     }
   ]
 }
