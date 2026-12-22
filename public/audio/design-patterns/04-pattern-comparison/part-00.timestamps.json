@@ -1,0 +1,4217 @@
+{
+  "schemaVersion": "2.1",
+  "partIndex": 0,
+  "durationMs": 282240,
+  "cues": [
+    {
+      "cueId": "cue-0001",
+      "blockId": null,
+      "type": "intro_dialogue",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 0,
+      "endMs": 5110,
+      "textPreview": "Chào các bạn, mình là Anh Khôi. Hôm nay hãy cùng phân biệt chuyên sâu những Design Patterns dễ nhầm lẫn nhất."
+    },
+    {
+      "cueId": "cue-0002",
+      "blockId": null,
+      "type": "intro_dialogue",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 5660,
+      "endMs": 13040,
+      "textPreview": "Còn mình là Mai Anh. Bài viết gồm mười hai mục chính, mở đầu với nhóm khởi tạo và quản lý đối tượng như Factory Method h..."
+    },
+    {
+      "cueId": "cue-0003",
+      "blockId": null,
+      "type": "intro_dialogue",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 13590,
+      "endMs": 19630,
+      "textPreview": "Tiếp theo là nhóm cấu trúc với bộ tứ Wrapper, cùng các mẫu hành vi tương đồng như State, Strategy và Observer."
+    },
+    {
+      "cueId": "cue-0004",
+      "blockId": null,
+      "type": "intro_dialogue",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 20180,
+      "endMs": 25090,
+      "textPreview": "Cuối cùng là sơ đồ quyết định tổng hợp giúp bạn chọn mẫu phù hợp. Hãy cùng lắng nghe ngay nhé."
+    },
+    {
+      "cueId": "cue-0005",
+      "blockId": "b-0001-14af4d",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 25940,
+      "endMs": 29220,
+      "textPreview": "🔍 So Sánh & Phân Biệt Chuyên Sâu Giữa Các Design Patterns",
+      "words": [
+        {
+          "text": "So",
+          "startMs": 26020,
+          "endMs": 26121,
+          "score": 0.967
+        },
+        {
+          "text": "Sánh",
+          "startMs": 26201,
+          "endMs": 26422,
+          "score": 0.888
+        },
+        {
+          "text": "Phân",
+          "startMs": 26684,
+          "endMs": 26825,
+          "score": 0.941
+        },
+        {
+          "text": "Biệt",
+          "startMs": 26885,
+          "endMs": 27046,
+          "score": 0.94
+        },
+        {
+          "text": "Chuyên",
+          "startMs": 27107,
+          "endMs": 27288,
+          "score": 0.876
+        },
+        {
+          "text": "Sâu",
+          "startMs": 27348,
+          "endMs": 27529,
+          "score": 0.847
+        },
+        {
+          "text": "Giữa",
+          "startMs": 27771,
+          "endMs": 27912,
+          "score": 0.911
+        },
+        {
+          "text": "Các",
+          "startMs": 27972,
+          "endMs": 28113,
+          "score": 0.896
+        },
+        {
+          "text": "Design",
+          "startMs": 28173,
+          "endMs": 28535,
+          "score": 0.345
+        },
+        {
+          "text": "Patterns",
+          "startMs": 28616,
+          "endMs": 29038,
+          "score": 0.559
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0006",
+      "blockId": "b-0002-5e2896",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 29870,
+      "endMs": 36990,
+      "textPreview": "Tài liệu này tập trung vào việc phân biệt các cặp mẫu dễ nhầm lẫn nhất , phân tích biến thể, và cung cấp quy tắc chọn mẫ...",
+      "words": [
+        {
+          "text": "Tài",
+          "startMs": 29950,
+          "endMs": 30070,
+          "score": 0.988
+        },
+        {
+          "text": "liệu",
+          "startMs": 30110,
+          "endMs": 30231,
+          "score": 0.896
+        },
+        {
+          "text": "này",
+          "startMs": 30291,
+          "endMs": 30471,
+          "score": 0.999
+        },
+        {
+          "text": "tập",
+          "startMs": 30592,
+          "endMs": 30712,
+          "score": 0.996
+        },
+        {
+          "text": "trung",
+          "startMs": 30772,
+          "endMs": 30973,
+          "score": 0.57
+        },
+        {
+          "text": "vào",
+          "startMs": 31013,
+          "endMs": 31153,
+          "score": 0.992
+        },
+        {
+          "text": "việc",
+          "startMs": 31193,
+          "endMs": 31354,
+          "score": 0.922
+        },
+        {
+          "text": "phân",
+          "startMs": 31394,
+          "endMs": 31534,
+          "score": 0.988
+        },
+        {
+          "text": "biệt",
+          "startMs": 31614,
+          "endMs": 31775,
+          "score": 0.979
+        },
+        {
+          "text": "các",
+          "startMs": 31815,
+          "endMs": 31935,
+          "score": 0.997
+        },
+        {
+          "text": "cặp",
+          "startMs": 31995,
+          "endMs": 32136,
+          "score": 0.977
+        },
+        {
+          "text": "mẫu",
+          "startMs": 32216,
+          "endMs": 32377,
+          "score": 0.994
+        },
+        {
+          "text": "dễ",
+          "startMs": 32537,
+          "endMs": 32677,
+          "score": 0.375
+        },
+        {
+          "text": "nhầm",
+          "startMs": 32818,
+          "endMs": 32998,
+          "score": 0.971
+        },
+        {
+          "text": "lẫn",
+          "startMs": 33079,
+          "endMs": 33199,
+          "score": 0.989
+        },
+        {
+          "text": "nhất",
+          "startMs": 33239,
+          "endMs": 33419,
+          "score": 0.949
+        },
+        {
+          "text": "phân",
+          "startMs": 33660,
+          "endMs": 33780,
+          "score": 0.933
+        },
+        {
+          "text": "tích",
+          "startMs": 33881,
+          "endMs": 34061,
+          "score": 0.94
+        },
+        {
+          "text": "biến",
+          "startMs": 34101,
+          "endMs": 34262,
+          "score": 0.773
+        },
+        {
+          "text": "thể",
+          "startMs": 34342,
+          "endMs": 34462,
+          "score": 0.994
+        },
+        {
+          "text": "và",
+          "startMs": 34964,
+          "endMs": 35024,
+          "score": 0.999
+        },
+        {
+          "text": "cung",
+          "startMs": 35124,
+          "endMs": 35265,
+          "score": 0.996
+        },
+        {
+          "text": "cấp",
+          "startMs": 35325,
+          "endMs": 35445,
+          "score": 0.618
+        },
+        {
+          "text": "quy",
+          "startMs": 35525,
+          "endMs": 35646,
+          "score": 0.989
+        },
+        {
+          "text": "tắc",
+          "startMs": 35726,
+          "endMs": 35886,
+          "score": 0.771
+        },
+        {
+          "text": "chọn",
+          "startMs": 35987,
+          "endMs": 36147,
+          "score": 0.787
+        },
+        {
+          "text": "mẫu",
+          "startMs": 36227,
+          "endMs": 36368,
+          "score": 0.993
+        },
+        {
+          "text": "phù",
+          "startMs": 36488,
+          "endMs": 36608,
+          "score": 0.963
+        },
+        {
+          "text": "hợp",
+          "startMs": 36729,
+          "endMs": 36909,
+          "score": 0.998
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0007",
+      "blockId": "b-0003-4fd3a0",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 37640,
+      "endMs": 39080,
+      "textPreview": "📋 Mục Lục Các Cặp So Sánh",
+      "words": [
+        {
+          "text": "Mục",
+          "startMs": 37680,
+          "endMs": 37822,
+          "score": 0.577
+        },
+        {
+          "text": "Lục",
+          "startMs": 37883,
+          "endMs": 38025,
+          "score": 0.356
+        },
+        {
+          "text": "Các",
+          "startMs": 38126,
+          "endMs": 38248,
+          "score": 0.292
+        },
+        {
+          "text": "Cặp",
+          "startMs": 38289,
+          "endMs": 38410,
+          "score": 0.331
+        },
+        {
+          "text": "So",
+          "startMs": 38471,
+          "endMs": 38552,
+          "score": 0.542
+        },
+        {
+          "text": "Sánh",
+          "startMs": 38674,
+          "endMs": 38877,
+          "score": 0.318
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0008",
+      "blockId": "b-0004-0e5ef9",
+      "type": "toc",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 39300,
+      "endMs": 42196,
+      "textPreview": "Factory Method vs Abstract Factory vs Builder",
+      "words": [
+        {
+          "text": "Factory",
+          "startMs": 39320,
+          "endMs": 39661,
+          "score": 0.802
+        },
+        {
+          "text": "Method",
+          "startMs": 39782,
+          "endMs": 40124,
+          "score": 0.949
+        },
+        {
+          "text": "vs",
+          "startMs": 40184,
+          "endMs": 40526,
+          "score": 0.539
+        },
+        {
+          "text": "Abstract",
+          "startMs": 40647,
+          "endMs": 41009,
+          "score": 0.655
+        },
+        {
+          "text": "Factory",
+          "startMs": 41049,
+          "endMs": 41391,
+          "score": 0.722
+        },
+        {
+          "text": "vs",
+          "startMs": 41491,
+          "endMs": 41753,
+          "score": 0.749
+        },
+        {
+          "text": "Builder",
+          "startMs": 41833,
+          "endMs": 42135,
+          "score": 0.643
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0009",
+      "blockId": "b-0005-8f567f",
+      "type": "toc",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 42406,
+      "endMs": 45143,
+      "textPreview": "Adapter vs Bridge vs Proxy vs Decorator",
+      "words": [
+        {
+          "text": "Adapter",
+          "startMs": 42426,
+          "endMs": 42808,
+          "score": 0.606
+        },
+        {
+          "text": "vs",
+          "startMs": 42909,
+          "endMs": 43150,
+          "score": 0.452
+        },
+        {
+          "text": "Bridge",
+          "startMs": 43191,
+          "endMs": 43452,
+          "score": 0.161
+        },
+        {
+          "text": "vs",
+          "startMs": 43452,
+          "endMs": 43633,
+          "score": 0.099
+        },
+        {
+          "text": "Proxy",
+          "startMs": 43895,
+          "endMs": 44217,
+          "score": 0.161
+        },
+        {
+          "text": "vs",
+          "startMs": 44318,
+          "endMs": 44479,
+          "score": 0.149
+        },
+        {
+          "text": "Decorator",
+          "startMs": 44519,
+          "endMs": 45083,
+          "score": 0.266
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0010",
+      "blockId": "b-0006-8161e6",
+      "type": "toc",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 45353,
+      "endMs": 46712,
+      "textPreview": "State vs Strategy",
+      "words": [
+        {
+          "text": "State",
+          "startMs": 45434,
+          "endMs": 45697,
+          "score": 0.585
+        },
+        {
+          "text": "vs",
+          "startMs": 45738,
+          "endMs": 46062,
+          "score": 0.135
+        },
+        {
+          "text": "Strategy",
+          "startMs": 46103,
+          "endMs": 46590,
+          "score": 0.562
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0011",
+      "blockId": "b-0007-32b778",
+      "type": "toc",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 46922,
+      "endMs": 48714,
+      "textPreview": "Template Method vs Strategy",
+      "words": [
+        {
+          "text": "Template",
+          "startMs": 46922,
+          "endMs": 47344,
+          "score": 0.46
+        },
+        {
+          "text": "Method",
+          "startMs": 47385,
+          "endMs": 47707,
+          "score": 0.515
+        },
+        {
+          "text": "vs",
+          "startMs": 47727,
+          "endMs": 48089,
+          "score": 0.603
+        },
+        {
+          "text": "Strategy",
+          "startMs": 48109,
+          "endMs": 48592,
+          "score": 0.622
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0012",
+      "blockId": "b-0008-3cdf83",
+      "type": "toc",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 48924,
+      "endMs": 51336,
+      "textPreview": "Observer vs Mediator vs Event Bus",
+      "words": [
+        {
+          "text": "Observer",
+          "startMs": 48964,
+          "endMs": 49346,
+          "score": 0.886
+        },
+        {
+          "text": "vs",
+          "startMs": 49386,
+          "endMs": 49627,
+          "score": 0.478
+        },
+        {
+          "text": "Mediator",
+          "startMs": 49687,
+          "endMs": 50109,
+          "score": 0.937
+        },
+        {
+          "text": "vs",
+          "startMs": 50310,
+          "endMs": 50632,
+          "score": 0.474
+        },
+        {
+          "text": "Event",
+          "startMs": 50752,
+          "endMs": 51014,
+          "score": 0.582
+        },
+        {
+          "text": "Bus",
+          "startMs": 51054,
+          "endMs": 51275,
+          "score": 0.44
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0013",
+      "blockId": "b-0009-a0f5d3",
+      "type": "toc",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 51546,
+      "endMs": 53732,
+      "textPreview": "Command vs Memento vs Strategy",
+      "words": [
+        {
+          "text": "Command",
+          "startMs": 51546,
+          "endMs": 51846,
+          "score": 0.532
+        },
+        {
+          "text": "versus",
+          "startMs": 51886,
+          "endMs": 52207,
+          "score": 0.44
+        },
+        {
+          "text": "Memento",
+          "startMs": 52268,
+          "endMs": 52669,
+          "score": 0.792
+        },
+        {
+          "text": "versus",
+          "startMs": 52849,
+          "endMs": 53150,
+          "score": 0.459
+        },
+        {
+          "text": "Strategy",
+          "startMs": 53190,
+          "endMs": 53611,
+          "score": 0.607
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0014",
+      "blockId": "b-0010-be1e40",
+      "type": "toc",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 53942,
+      "endMs": 56379,
+      "textPreview": "Chain of Responsibility vs Decorator",
+      "words": [
+        {
+          "text": "Chain",
+          "startMs": 53962,
+          "endMs": 54103,
+          "score": 0.556
+        },
+        {
+          "text": "of",
+          "startMs": 54183,
+          "endMs": 54284,
+          "score": 0.718
+        },
+        {
+          "text": "Responsibility",
+          "startMs": 54385,
+          "endMs": 55170,
+          "score": 0.935
+        },
+        {
+          "text": "versus",
+          "startMs": 55271,
+          "endMs": 55654,
+          "score": 0.777
+        },
+        {
+          "text": "Decorator",
+          "startMs": 55755,
+          "endMs": 56299,
+          "score": 0.818
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0015",
+      "blockId": "b-0011-7cb3b7",
+      "type": "toc",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 56589,
+      "endMs": 58106,
+      "textPreview": "Composite vs Decorator",
+      "words": [
+        {
+          "text": "Composite",
+          "startMs": 56589,
+          "endMs": 57054,
+          "score": 0.652
+        },
+        {
+          "text": "versus",
+          "startMs": 57074,
+          "endMs": 57458,
+          "score": 0.5
+        },
+        {
+          "text": "Decorator",
+          "startMs": 57498,
+          "endMs": 58064,
+          "score": 0.54
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0016",
+      "blockId": "b-0012-cf890f",
+      "type": "toc",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 58316,
+      "endMs": 60736,
+      "textPreview": "Flyweight vs Singleton vs Object Pool",
+      "words": [
+        {
+          "text": "Flyweight",
+          "startMs": 58316,
+          "endMs": 58699,
+          "score": 0.372
+        },
+        {
+          "text": "versus",
+          "startMs": 58719,
+          "endMs": 59062,
+          "score": 0.659
+        },
+        {
+          "text": "Singleton",
+          "startMs": 59122,
+          "endMs": 59546,
+          "score": 0.701
+        },
+        {
+          "text": "versus",
+          "startMs": 59626,
+          "endMs": 60009,
+          "score": 0.73
+        },
+        {
+          "text": "Object",
+          "startMs": 60150,
+          "endMs": 60413,
+          "score": 0.72
+        },
+        {
+          "text": "Pool",
+          "startMs": 60453,
+          "endMs": 60655,
+          "score": 0.468
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0017",
+      "blockId": "b-0013-0a25fe",
+      "type": "toc",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 60946,
+      "endMs": 63416,
+      "textPreview": "Visitor vs Iterator vs Strategy",
+      "words": [
+        {
+          "text": "Visitor",
+          "startMs": 60966,
+          "endMs": 61347,
+          "score": 0.332
+        },
+        {
+          "text": "versus",
+          "startMs": 61468,
+          "endMs": 61769,
+          "score": 0.335
+        },
+        {
+          "text": "Iterator",
+          "startMs": 61850,
+          "endMs": 62332,
+          "score": 0.341
+        },
+        {
+          "text": "versus",
+          "startMs": 62432,
+          "endMs": 62774,
+          "score": 0.324
+        },
+        {
+          "text": "Strategy",
+          "startMs": 62794,
+          "endMs": 63296,
+          "score": 0.464
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0018",
+      "blockId": "b-0014-84e04b",
+      "type": "toc",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 63626,
+      "endMs": 65780,
+      "textPreview": "Factory Method vs Template Method",
+      "words": [
+        {
+          "text": "Factory",
+          "startMs": 63626,
+          "endMs": 64028,
+          "score": 0.389
+        },
+        {
+          "text": "Method",
+          "startMs": 64129,
+          "endMs": 64471,
+          "score": 0.506
+        },
+        {
+          "text": "versus",
+          "startMs": 64531,
+          "endMs": 64934,
+          "score": 0.507
+        },
+        {
+          "text": "Template",
+          "startMs": 65014,
+          "endMs": 65416,
+          "score": 0.551
+        },
+        {
+          "text": "Method",
+          "startMs": 65477,
+          "endMs": 65759,
+          "score": 0.495
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0019",
+      "blockId": "b-0015-65d412",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 66430,
+      "endMs": 70750,
+      "textPreview": "1. Factory Method vs Abstract Factory vs Builder",
+      "words": [
+        {
+          "text": "Factory",
+          "startMs": 66851,
+          "endMs": 67294,
+          "score": 0.9
+        },
+        {
+          "text": "Method",
+          "startMs": 67414,
+          "endMs": 67776,
+          "score": 0.716
+        },
+        {
+          "text": "versus",
+          "startMs": 67997,
+          "endMs": 68439,
+          "score": 0.645
+        },
+        {
+          "text": "Abstract",
+          "startMs": 68600,
+          "endMs": 68981,
+          "score": 0.936
+        },
+        {
+          "text": "Factory",
+          "startMs": 69022,
+          "endMs": 69403,
+          "score": 0.905
+        },
+        {
+          "text": "versus",
+          "startMs": 69544,
+          "endMs": 69986,
+          "score": 0.687
+        },
+        {
+          "text": "Builder",
+          "startMs": 70187,
+          "endMs": 70528,
+          "score": 0.836
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0020",
+      "blockId": "b-0016-196933",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 71500,
+      "endMs": 72540,
+      "textPreview": "Sơ đồ quyết định",
+      "words": [
+        {
+          "text": "Sơ",
+          "startMs": 71601,
+          "endMs": 71703,
+          "score": 0.664
+        },
+        {
+          "text": "đồ",
+          "startMs": 71785,
+          "endMs": 71867,
+          "score": 0.518
+        },
+        {
+          "text": "quyết",
+          "startMs": 72030,
+          "endMs": 72193,
+          "score": 0.795
+        },
+        {
+          "text": "định",
+          "startMs": 72234,
+          "endMs": 72417,
+          "score": 0.942
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0021",
+      "blockId": "b-0017-2d38ac",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 73290,
+      "endMs": 74650,
+      "textPreview": "Ma trận so sánh",
+      "words": [
+        {
+          "text": "Ma",
+          "startMs": 73391,
+          "endMs": 73492,
+          "score": 0.972
+        },
+        {
+          "text": "trận",
+          "startMs": 73635,
+          "endMs": 73777,
+          "score": 0.291
+        },
+        {
+          "text": "so",
+          "startMs": 73898,
+          "endMs": 74000,
+          "score": 0.904
+        },
+        {
+          "text": "sánh",
+          "startMs": 74101,
+          "endMs": 74325,
+          "score": 0.961
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0022",
+      "blockId": "b-0018-750e97",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 75300,
+      "endMs": 80420,
+      "textPreview": "Bảng so sánh gồm 7 dòng về Tiêu chí, Factory Method, Abstract Factory, Builder.",
+      "words": [
+        {
+          "text": "Bảng",
+          "startMs": 75420,
+          "endMs": 75601,
+          "score": 0.877
+        },
+        {
+          "text": "so",
+          "startMs": 75661,
+          "endMs": 75761,
+          "score": 0.757
+        },
+        {
+          "text": "sánh",
+          "startMs": 75862,
+          "endMs": 76062,
+          "score": 0.776
+        },
+        {
+          "text": "gồm",
+          "startMs": 76163,
+          "endMs": 76344,
+          "score": 0.767
+        },
+        {
+          "text": "dòng",
+          "startMs": 76625,
+          "endMs": 76825,
+          "score": 0.762
+        },
+        {
+          "text": "về",
+          "startMs": 76906,
+          "endMs": 76986,
+          "score": 0.999
+        },
+        {
+          "text": "Tiêu",
+          "startMs": 77107,
+          "endMs": 77247,
+          "score": 0.842
+        },
+        {
+          "text": "chí",
+          "startMs": 77327,
+          "endMs": 77448,
+          "score": 0.961
+        },
+        {
+          "text": "Factory",
+          "startMs": 77709,
+          "endMs": 78171,
+          "score": 0.595
+        },
+        {
+          "text": "Method",
+          "startMs": 78351,
+          "endMs": 78693,
+          "score": 0.644
+        },
+        {
+          "text": "Abstract",
+          "startMs": 78894,
+          "endMs": 79416,
+          "score": 0.894
+        },
+        {
+          "text": "Factory",
+          "startMs": 79436,
+          "endMs": 79657,
+          "score": 0.217
+        },
+        {
+          "text": "Builder",
+          "startMs": 79857,
+          "endMs": 80219,
+          "score": 0.422
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0023",
+      "blockId": "b-0019-3ef4af",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 81070,
+      "endMs": 83150,
+      "textPreview": "Khi nào một mẫu là biến thể của mẫu khác?",
+      "words": [
+        {
+          "text": "Khi",
+          "startMs": 81110,
+          "endMs": 81191,
+          "score": 0.977
+        },
+        {
+          "text": "nào",
+          "startMs": 81292,
+          "endMs": 81433,
+          "score": 0.867
+        },
+        {
+          "text": "một",
+          "startMs": 81453,
+          "endMs": 81595,
+          "score": 0.971
+        },
+        {
+          "text": "mẫu",
+          "startMs": 81655,
+          "endMs": 81796,
+          "score": 0.777
+        },
+        {
+          "text": "là",
+          "startMs": 81877,
+          "endMs": 81958,
+          "score": 0.995
+        },
+        {
+          "text": "biến",
+          "startMs": 82039,
+          "endMs": 82200,
+          "score": 0.923
+        },
+        {
+          "text": "thể",
+          "startMs": 82241,
+          "endMs": 82342,
+          "score": 0.968
+        },
+        {
+          "text": "của",
+          "startMs": 82463,
+          "endMs": 82584,
+          "score": 0.997
+        },
+        {
+          "text": "mẫu",
+          "startMs": 82624,
+          "endMs": 82766,
+          "score": 0.444
+        },
+        {
+          "text": "khác",
+          "startMs": 82847,
+          "endMs": 83028,
+          "score": 0.958
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0024",
+      "blockId": "b-0020-14e271",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 83800,
+      "endMs": 89880,
+      "textPreview": "Abstract Factory thường dùng Factory Method bên trong — mỗi create() method là một Factory Method",
+      "words": [
+        {
+          "text": "Abstract",
+          "startMs": 83880,
+          "endMs": 84321,
+          "score": 0.704
+        },
+        {
+          "text": "Factory",
+          "startMs": 84361,
+          "endMs": 84803,
+          "score": 0.687
+        },
+        {
+          "text": "thường",
+          "startMs": 84963,
+          "endMs": 85164,
+          "score": 0.973
+        },
+        {
+          "text": "dùng",
+          "startMs": 85204,
+          "endMs": 85405,
+          "score": 0.875
+        },
+        {
+          "text": "Factory",
+          "startMs": 85465,
+          "endMs": 85886,
+          "score": 0.682
+        },
+        {
+          "text": "Method",
+          "startMs": 86007,
+          "endMs": 86288,
+          "score": 0.834
+        },
+        {
+          "text": "bên",
+          "startMs": 86348,
+          "endMs": 86488,
+          "score": 0.995
+        },
+        {
+          "text": "trong",
+          "startMs": 86569,
+          "endMs": 86789,
+          "score": 0.638
+        },
+        {
+          "text": "mỗi",
+          "startMs": 87130,
+          "endMs": 87271,
+          "score": 0.989
+        },
+        {
+          "text": "create",
+          "startMs": 87351,
+          "endMs": 87753,
+          "score": 0.472
+        },
+        {
+          "text": "method",
+          "startMs": 87833,
+          "endMs": 88174,
+          "score": 0.666
+        },
+        {
+          "text": "là",
+          "startMs": 88495,
+          "endMs": 88575,
+          "score": 0.999
+        },
+        {
+          "text": "một",
+          "startMs": 88635,
+          "endMs": 88776,
+          "score": 0.992
+        },
+        {
+          "text": "Factory",
+          "startMs": 88836,
+          "endMs": 89257,
+          "score": 0.68
+        },
+        {
+          "text": "Method",
+          "startMs": 89378,
+          "endMs": 89759,
+          "score": 0.91
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0025",
+      "blockId": "b-0021-a06d6c",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 90330,
+      "endMs": 96170,
+      "textPreview": "Bắt đầu với Factory Method , khi cần nhiều product liên quan → tiến hóa thành Abstract Factory",
+      "words": [
+        {
+          "text": "Bắt",
+          "startMs": 90430,
+          "endMs": 90570,
+          "score": 0.997
+        },
+        {
+          "text": "đầu",
+          "startMs": 90631,
+          "endMs": 90791,
+          "score": 0.995
+        },
+        {
+          "text": "với",
+          "startMs": 90891,
+          "endMs": 91032,
+          "score": 0.708
+        },
+        {
+          "text": "Factory",
+          "startMs": 91112,
+          "endMs": 91493,
+          "score": 0.514
+        },
+        {
+          "text": "Method",
+          "startMs": 91594,
+          "endMs": 91995,
+          "score": 0.244
+        },
+        {
+          "text": "khi",
+          "startMs": 92457,
+          "endMs": 92537,
+          "score": 0.999
+        },
+        {
+          "text": "cần",
+          "startMs": 92637,
+          "endMs": 92758,
+          "score": 0.946
+        },
+        {
+          "text": "nhiều",
+          "startMs": 92818,
+          "endMs": 93019,
+          "score": 0.923
+        },
+        {
+          "text": "product",
+          "startMs": 93079,
+          "endMs": 93460,
+          "score": 0.847
+        },
+        {
+          "text": "liên",
+          "startMs": 93520,
+          "endMs": 93681,
+          "score": 0.999
+        },
+        {
+          "text": "quan",
+          "startMs": 93761,
+          "endMs": 93962,
+          "score": 0.996
+        },
+        {
+          "text": "sang",
+          "startMs": 94042,
+          "endMs": 94243,
+          "score": 0.768
+        },
+        {
+          "text": "tiến",
+          "startMs": 94283,
+          "endMs": 94444,
+          "score": 0.999
+        },
+        {
+          "text": "hóa",
+          "startMs": 94484,
+          "endMs": 94604,
+          "score": 0.996
+        },
+        {
+          "text": "thành",
+          "startMs": 94805,
+          "endMs": 95006,
+          "score": 0.955
+        },
+        {
+          "text": "Abstract",
+          "startMs": 95106,
+          "endMs": 95487,
+          "score": 0.749
+        },
+        {
+          "text": "Factory",
+          "startMs": 95527,
+          "endMs": 95929,
+          "score": 0.348
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0026",
+      "blockId": "b-0022-9546c7",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 96620,
+      "endMs": 102300,
+      "textPreview": "Builder có thể kết hợp với Abstract Factory — factory quyết định Builder nào, Builder xây product",
+      "words": [
+        {
+          "text": "Builder",
+          "startMs": 96700,
+          "endMs": 97001,
+          "score": 0.402
+        },
+        {
+          "text": "có",
+          "startMs": 97121,
+          "endMs": 97202,
+          "score": 0.999
+        },
+        {
+          "text": "thể",
+          "startMs": 97242,
+          "endMs": 97342,
+          "score": 0.599
+        },
+        {
+          "text": "kết",
+          "startMs": 97422,
+          "endMs": 97583,
+          "score": 0.989
+        },
+        {
+          "text": "hợp",
+          "startMs": 97623,
+          "endMs": 97784,
+          "score": 0.988
+        },
+        {
+          "text": "với",
+          "startMs": 97804,
+          "endMs": 97944,
+          "score": 0.994
+        },
+        {
+          "text": "Abstract",
+          "startMs": 98045,
+          "endMs": 98386,
+          "score": 0.776
+        },
+        {
+          "text": "Factory",
+          "startMs": 98426,
+          "endMs": 98867,
+          "score": 0.729
+        },
+        {
+          "text": "factory",
+          "startMs": 99329,
+          "endMs": 99751,
+          "score": 0.702
+        },
+        {
+          "text": "quyết",
+          "startMs": 99871,
+          "endMs": 100011,
+          "score": 0.919
+        },
+        {
+          "text": "định",
+          "startMs": 100052,
+          "endMs": 100232,
+          "score": 0.834
+        },
+        {
+          "text": "Builder",
+          "startMs": 100313,
+          "endMs": 100634,
+          "score": 0.418
+        },
+        {
+          "text": "nào",
+          "startMs": 100714,
+          "endMs": 100915,
+          "score": 0.876
+        },
+        {
+          "text": "Builder",
+          "startMs": 101296,
+          "endMs": 101617,
+          "score": 0.424
+        },
+        {
+          "text": "xây",
+          "startMs": 101717,
+          "endMs": 101858,
+          "score": 0.928
+        },
+        {
+          "text": "product",
+          "startMs": 101918,
+          "endMs": 102199,
+          "score": 0.488
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0027",
+      "blockId": "b-0023-779758",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 102950,
+      "endMs": 108230,
+      "textPreview": "2. Adapter vs Bridge vs Proxy vs Decorator — Bộ Tứ Wrapper",
+      "words": [
+        {
+          "text": "Adapter",
+          "startMs": 103331,
+          "endMs": 103753,
+          "score": 0.701
+        },
+        {
+          "text": "vs",
+          "startMs": 103853,
+          "endMs": 104194,
+          "score": 0.51
+        },
+        {
+          "text": "Bridge",
+          "startMs": 104295,
+          "endMs": 104576,
+          "score": 0.551
+        },
+        {
+          "text": "vs",
+          "startMs": 104776,
+          "endMs": 105098,
+          "score": 0.87
+        },
+        {
+          "text": "Proxy",
+          "startMs": 105198,
+          "endMs": 105519,
+          "score": 0.605
+        },
+        {
+          "text": "vs",
+          "startMs": 105660,
+          "endMs": 105840,
+          "score": 0.831
+        },
+        {
+          "text": "Decorator",
+          "startMs": 106142,
+          "endMs": 106704,
+          "score": 0.701
+        },
+        {
+          "text": "Bộ",
+          "startMs": 107085,
+          "endMs": 107165,
+          "score": 0.989
+        },
+        {
+          "text": "Tứ",
+          "startMs": 107286,
+          "endMs": 107386,
+          "score": 0.996
+        },
+        {
+          "text": "Wrapper",
+          "startMs": 107426,
+          "endMs": 107848,
+          "score": 0.308
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0028",
+      "blockId": "b-0024-854dd8",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 108880,
+      "endMs": 112400,
+      "textPreview": "Cả 4 đều \"bọc\" một object khác, nhưng mục đích hoàn toàn khác :",
+      "words": [
+        {
+          "text": "Cả",
+          "startMs": 108960,
+          "endMs": 109020,
+          "score": 0.996
+        },
+        {
+          "text": "đều",
+          "startMs": 109523,
+          "endMs": 109664,
+          "score": 0.907
+        },
+        {
+          "text": "bọc",
+          "startMs": 109684,
+          "endMs": 109825,
+          "score": 0.99
+        },
+        {
+          "text": "một",
+          "startMs": 109885,
+          "endMs": 110006,
+          "score": 0.925
+        },
+        {
+          "text": "object",
+          "startMs": 110106,
+          "endMs": 110388,
+          "score": 0.36
+        },
+        {
+          "text": "khác",
+          "startMs": 110408,
+          "endMs": 110629,
+          "score": 0.986
+        },
+        {
+          "text": "nhưng",
+          "startMs": 110971,
+          "endMs": 111152,
+          "score": 0.912
+        },
+        {
+          "text": "mục",
+          "startMs": 111173,
+          "endMs": 111313,
+          "score": 0.689
+        },
+        {
+          "text": "đích",
+          "startMs": 111354,
+          "endMs": 111474,
+          "score": 0.649
+        },
+        {
+          "text": "hoàn",
+          "startMs": 111514,
+          "endMs": 111675,
+          "score": 0.984
+        },
+        {
+          "text": "toàn",
+          "startMs": 111756,
+          "endMs": 111937,
+          "score": 0.99
+        },
+        {
+          "text": "khác",
+          "startMs": 112037,
+          "endMs": 112259,
+          "score": 0.991
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0029",
+      "blockId": "b-0025-129562",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 113050,
+      "endMs": 114650,
+      "textPreview": "Ma trận phân biệt cốt lõi",
+      "words": [
+        {
+          "text": "Ma",
+          "startMs": 113050,
+          "endMs": 113110,
+          "score": 0.998
+        },
+        {
+          "text": "trận",
+          "startMs": 113252,
+          "endMs": 113394,
+          "score": 0.484
+        },
+        {
+          "text": "phân",
+          "startMs": 113455,
+          "endMs": 113596,
+          "score": 0.967
+        },
+        {
+          "text": "biệt",
+          "startMs": 113637,
+          "endMs": 113779,
+          "score": 0.971
+        },
+        {
+          "text": "cốt",
+          "startMs": 113839,
+          "endMs": 113981,
+          "score": 0.682
+        },
+        {
+          "text": "lõi",
+          "startMs": 114042,
+          "endMs": 114244,
+          "score": 0.999
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0030",
+      "blockId": "b-0026-b4a8b3",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 115300,
+      "endMs": 119700,
+      "textPreview": "Bảng so sánh gồm 6 dòng về Tiêu chí, Adapter, Bridge, Decorator.",
+      "words": [
+        {
+          "text": "Bảng",
+          "startMs": 115400,
+          "endMs": 115601,
+          "score": 0.862
+        },
+        {
+          "text": "so",
+          "startMs": 115641,
+          "endMs": 115721,
+          "score": 0.716
+        },
+        {
+          "text": "sánh",
+          "startMs": 115822,
+          "endMs": 116003,
+          "score": 0.787
+        },
+        {
+          "text": "gồm",
+          "startMs": 116103,
+          "endMs": 116284,
+          "score": 0.77
+        },
+        {
+          "text": "dòng",
+          "startMs": 116626,
+          "endMs": 116806,
+          "score": 0.748
+        },
+        {
+          "text": "về",
+          "startMs": 116847,
+          "endMs": 116927,
+          "score": 0.801
+        },
+        {
+          "text": "Tiêu",
+          "startMs": 117007,
+          "endMs": 117148,
+          "score": 0.895
+        },
+        {
+          "text": "chí",
+          "startMs": 117228,
+          "endMs": 117349,
+          "score": 0.964
+        },
+        {
+          "text": "Adapter",
+          "startMs": 117630,
+          "endMs": 118092,
+          "score": 0.714
+        },
+        {
+          "text": "Bridge",
+          "startMs": 118273,
+          "endMs": 118554,
+          "score": 0.482
+        },
+        {
+          "text": "Decorator",
+          "startMs": 118836,
+          "endMs": 119458,
+          "score": 0.811
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0031",
+      "blockId": "b-0027-3cf672",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 120350,
+      "endMs": 121550,
+      "textPreview": "Sơ đồ trực quan",
+      "words": [
+        {
+          "text": "Sơ",
+          "startMs": 120472,
+          "endMs": 120594,
+          "score": 0.714
+        },
+        {
+          "text": "đồ",
+          "startMs": 120695,
+          "endMs": 120777,
+          "score": 0.901
+        },
+        {
+          "text": "trực",
+          "startMs": 120939,
+          "endMs": 121082,
+          "score": 0.465
+        },
+        {
+          "text": "quan",
+          "startMs": 121143,
+          "endMs": 121366,
+          "score": 0.965
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0032",
+      "blockId": "b-0028-1773f6",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 122300,
+      "endMs": 123420,
+      "textPreview": "Quy tắc vàng phân biệt",
+      "words": [
+        {
+          "text": "Quy",
+          "startMs": 122340,
+          "endMs": 122442,
+          "score": 0.972
+        },
+        {
+          "text": "tắc",
+          "startMs": 122524,
+          "endMs": 122666,
+          "score": 0.888
+        },
+        {
+          "text": "vàng",
+          "startMs": 122748,
+          "endMs": 122931,
+          "score": 0.9
+        },
+        {
+          "text": "phân",
+          "startMs": 122951,
+          "endMs": 123094,
+          "score": 0.932
+        },
+        {
+          "text": "biệt",
+          "startMs": 123155,
+          "endMs": 123318,
+          "score": 0.987
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0033",
+      "blockId": "b-0029-d24b34",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 124070,
+      "endMs": 127270,
+      "textPreview": "Interface khác nhau giữa 2 bên? → Adapter",
+      "words": [
+        {
+          "text": "Interface",
+          "startMs": 124150,
+          "endMs": 124673,
+          "score": 0.404
+        },
+        {
+          "text": "khác",
+          "startMs": 124714,
+          "endMs": 124895,
+          "score": 0.93
+        },
+        {
+          "text": "nhau",
+          "startMs": 124935,
+          "endMs": 125136,
+          "score": 0.983
+        },
+        {
+          "text": "giữa",
+          "startMs": 125197,
+          "endMs": 125337,
+          "score": 0.949
+        },
+        {
+          "text": "bên",
+          "startMs": 125599,
+          "endMs": 125800,
+          "score": 0.997
+        },
+        {
+          "text": "sang",
+          "startMs": 126324,
+          "endMs": 126525,
+          "score": 0.91
+        },
+        {
+          "text": "Adapter",
+          "startMs": 126605,
+          "endMs": 127048,
+          "score": 0.677
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0034",
+      "blockId": "b-0030-c972e6",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 127720,
+      "endMs": 130040,
+      "textPreview": "Hai trục thay đổi độc lập? → Bridge",
+      "words": [
+        {
+          "text": "Hai",
+          "startMs": 127780,
+          "endMs": 127941,
+          "score": 0.872
+        },
+        {
+          "text": "trục",
+          "startMs": 127982,
+          "endMs": 128143,
+          "score": 0.417
+        },
+        {
+          "text": "thay",
+          "startMs": 128163,
+          "endMs": 128284,
+          "score": 0.79
+        },
+        {
+          "text": "đổi",
+          "startMs": 128345,
+          "endMs": 128526,
+          "score": 0.712
+        },
+        {
+          "text": "độc",
+          "startMs": 128587,
+          "endMs": 128748,
+          "score": 0.629
+        },
+        {
+          "text": "lập",
+          "startMs": 128809,
+          "endMs": 128950,
+          "score": 0.85
+        },
+        {
+          "text": "sang",
+          "startMs": 129333,
+          "endMs": 129555,
+          "score": 0.945
+        },
+        {
+          "text": "Bridge",
+          "startMs": 129656,
+          "endMs": 129999,
+          "score": 0.499
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0035",
+      "blockId": "b-0031-a5a1b1",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 130490,
+      "endMs": 134570,
+      "textPreview": "Interface cùng + thêm chức năng + stack nhiều? → Decorator",
+      "words": [
+        {
+          "text": "Interface",
+          "startMs": 130630,
+          "endMs": 131374,
+          "score": 0.316
+        },
+        {
+          "text": "cùng",
+          "startMs": 131454,
+          "endMs": 131635,
+          "score": 0.697
+        },
+        {
+          "text": "thêm",
+          "startMs": 131675,
+          "endMs": 131836,
+          "score": 0.978
+        },
+        {
+          "text": "chức",
+          "startMs": 131916,
+          "endMs": 132057,
+          "score": 0.904
+        },
+        {
+          "text": "năng",
+          "startMs": 132117,
+          "endMs": 132540,
+          "score": 0.938
+        },
+        {
+          "text": "stack",
+          "startMs": 132580,
+          "endMs": 132841,
+          "score": 0.58
+        },
+        {
+          "text": "nhiều",
+          "startMs": 132861,
+          "endMs": 133002,
+          "score": 0.581
+        },
+        {
+          "text": "sang",
+          "startMs": 133424,
+          "endMs": 133665,
+          "score": 0.825
+        },
+        {
+          "text": "Decorator",
+          "startMs": 133745,
+          "endMs": 134308,
+          "score": 0.788
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0036",
+      "blockId": "b-0032-24554b",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 135020,
+      "endMs": 139260,
+      "textPreview": "Interface cùng + kiểm soát (lazy, auth, cache, log)? → Proxy",
+      "words": [
+        {
+          "text": "Interface",
+          "startMs": 135100,
+          "endMs": 135622,
+          "score": 0.407
+        },
+        {
+          "text": "cùng",
+          "startMs": 135683,
+          "endMs": 136105,
+          "score": 0.711
+        },
+        {
+          "text": "kiểm",
+          "startMs": 136165,
+          "endMs": 136326,
+          "score": 0.78
+        },
+        {
+          "text": "soát",
+          "startMs": 136406,
+          "endMs": 136607,
+          "score": 0.67
+        },
+        {
+          "text": "lazy",
+          "startMs": 136748,
+          "endMs": 137170,
+          "score": 0.383
+        },
+        {
+          "text": "auth",
+          "startMs": 137411,
+          "endMs": 137572,
+          "score": 0.082
+        },
+        {
+          "text": "cache",
+          "startMs": 137712,
+          "endMs": 138014,
+          "score": 0.38
+        },
+        {
+          "text": "log",
+          "startMs": 138094,
+          "endMs": 138255,
+          "score": 0.629
+        },
+        {
+          "text": "sang",
+          "startMs": 138355,
+          "endMs": 138556,
+          "score": 0.956
+        },
+        {
+          "text": "Proxy",
+          "startMs": 138637,
+          "endMs": 139038,
+          "score": 0.404
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0037",
+      "blockId": "b-0033-29ee1d",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 139910,
+      "endMs": 142470,
+      "textPreview": "3. State vs Strategy — Cặp Song Sinh",
+      "words": [
+        {
+          "text": "State",
+          "startMs": 140333,
+          "endMs": 140615,
+          "score": 0.469
+        },
+        {
+          "text": "vs",
+          "startMs": 140675,
+          "endMs": 140857,
+          "score": 0.489
+        },
+        {
+          "text": "Strategy",
+          "startMs": 140917,
+          "endMs": 141482,
+          "score": 0.584
+        },
+        {
+          "text": "Cặp",
+          "startMs": 141683,
+          "endMs": 141824,
+          "score": 0.998
+        },
+        {
+          "text": "Song",
+          "startMs": 141865,
+          "endMs": 142046,
+          "score": 0.884
+        },
+        {
+          "text": "Sinh",
+          "startMs": 142087,
+          "endMs": 142288,
+          "score": 0.812
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0038",
+      "blockId": "b-0034-640ca4",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 143120,
+      "endMs": 145840,
+      "textPreview": "Cấu trúc giống hệt nhau nhưng ý nghĩa hoàn toàn khác :",
+      "words": [
+        {
+          "text": "Cấu",
+          "startMs": 143200,
+          "endMs": 143321,
+          "score": 0.99
+        },
+        {
+          "text": "trúc",
+          "startMs": 143361,
+          "endMs": 143522,
+          "score": 0.61
+        },
+        {
+          "text": "giống",
+          "startMs": 143563,
+          "endMs": 143744,
+          "score": 0.65
+        },
+        {
+          "text": "hệt",
+          "startMs": 143784,
+          "endMs": 143966,
+          "score": 0.919
+        },
+        {
+          "text": "nhau",
+          "startMs": 144026,
+          "endMs": 144228,
+          "score": 0.979
+        },
+        {
+          "text": "nhưng",
+          "startMs": 144328,
+          "endMs": 144530,
+          "score": 0.958
+        },
+        {
+          "text": "ý",
+          "startMs": 144590,
+          "endMs": 144610,
+          "score": 0.998
+        },
+        {
+          "text": "nghĩa",
+          "startMs": 144691,
+          "endMs": 144872,
+          "score": 0.905
+        },
+        {
+          "text": "hoàn",
+          "startMs": 144973,
+          "endMs": 145175,
+          "score": 0.99
+        },
+        {
+          "text": "toàn",
+          "startMs": 145235,
+          "endMs": 145396,
+          "score": 0.999
+        },
+        {
+          "text": "khác",
+          "startMs": 145497,
+          "endMs": 145719,
+          "score": 0.986
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0039",
+      "blockId": "b-0035-539ea6",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 146490,
+      "endMs": 147690,
+      "textPreview": "5 tiêu chí phân biệt",
+      "words": [
+        {
+          "text": "tiêu",
+          "startMs": 146713,
+          "endMs": 146856,
+          "score": 0.823
+        },
+        {
+          "text": "chí",
+          "startMs": 146917,
+          "endMs": 147018,
+          "score": 0.99
+        },
+        {
+          "text": "phân",
+          "startMs": 147161,
+          "endMs": 147303,
+          "score": 0.992
+        },
+        {
+          "text": "biệt",
+          "startMs": 147364,
+          "endMs": 147547,
+          "score": 0.994
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0040",
+      "blockId": "b-0036-5a4223",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 148340,
+      "endMs": 152180,
+      "textPreview": "Bảng so sánh gồm 5 dòng về #, Tiêu chí, State, Strategy.",
+      "words": [
+        {
+          "text": "Bảng",
+          "startMs": 148460,
+          "endMs": 148621,
+          "score": 0.808
+        },
+        {
+          "text": "so",
+          "startMs": 148681,
+          "endMs": 148782,
+          "score": 0.746
+        },
+        {
+          "text": "sánh",
+          "startMs": 148882,
+          "endMs": 149063,
+          "score": 0.829
+        },
+        {
+          "text": "gồm",
+          "startMs": 149164,
+          "endMs": 149566,
+          "score": 0.335
+        },
+        {
+          "text": "dòng",
+          "startMs": 149646,
+          "endMs": 149807,
+          "score": 0.833
+        },
+        {
+          "text": "về",
+          "startMs": 149847,
+          "endMs": 149928,
+          "score": 0.997
+        },
+        {
+          "text": "Tiêu",
+          "startMs": 150290,
+          "endMs": 150450,
+          "score": 0.947
+        },
+        {
+          "text": "chí",
+          "startMs": 150511,
+          "endMs": 150631,
+          "score": 0.889
+        },
+        {
+          "text": "State",
+          "startMs": 150853,
+          "endMs": 151194,
+          "score": 0.633
+        },
+        {
+          "text": "Strategy",
+          "startMs": 151315,
+          "endMs": 151918,
+          "score": 0.787
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0041",
+      "blockId": "b-0037-fb30d3",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 152830,
+      "endMs": 154030,
+      "textPreview": "Khi nào dùng cái nào?",
+      "words": [
+        {
+          "text": "Khi",
+          "startMs": 152870,
+          "endMs": 152972,
+          "score": 0.969
+        },
+        {
+          "text": "nào",
+          "startMs": 153033,
+          "endMs": 153196,
+          "score": 0.99
+        },
+        {
+          "text": "dùng",
+          "startMs": 153236,
+          "endMs": 153399,
+          "score": 0.966
+        },
+        {
+          "text": "cái",
+          "startMs": 153440,
+          "endMs": 153541,
+          "score": 0.74
+        },
+        {
+          "text": "nào",
+          "startMs": 153582,
+          "endMs": 153765,
+          "score": 0.94
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0042",
+      "blockId": "b-0038-511105",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 154780,
+      "endMs": 157340,
+      "textPreview": "4. Template Method vs Strategy",
+      "words": [
+        {
+          "text": "Template",
+          "startMs": 155304,
+          "endMs": 155727,
+          "score": 0.557
+        },
+        {
+          "text": "Method",
+          "startMs": 155747,
+          "endMs": 156029,
+          "score": 0.627
+        },
+        {
+          "text": "vs",
+          "startMs": 156110,
+          "endMs": 156332,
+          "score": 0.581
+        },
+        {
+          "text": "Strategy",
+          "startMs": 156432,
+          "endMs": 156916,
+          "score": 0.438
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0043",
+      "blockId": "b-0039-06bfbf",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 157990,
+      "endMs": 162390,
+      "textPreview": "Bảng so sánh gồm 6 dòng về Tiêu chí, Template Method, Strategy.",
+      "words": [
+        {
+          "text": "Bảng",
+          "startMs": 158110,
+          "endMs": 158291,
+          "score": 0.956
+        },
+        {
+          "text": "so",
+          "startMs": 158371,
+          "endMs": 158472,
+          "score": 0.867
+        },
+        {
+          "text": "sánh",
+          "startMs": 158572,
+          "endMs": 158773,
+          "score": 0.883
+        },
+        {
+          "text": "gồm",
+          "startMs": 158874,
+          "endMs": 159054,
+          "score": 0.971
+        },
+        {
+          "text": "dòng",
+          "startMs": 159416,
+          "endMs": 159617,
+          "score": 0.757
+        },
+        {
+          "text": "về",
+          "startMs": 159657,
+          "endMs": 159737,
+          "score": 0.984
+        },
+        {
+          "text": "Tiêu",
+          "startMs": 159838,
+          "endMs": 159979,
+          "score": 0.812
+        },
+        {
+          "text": "chí",
+          "startMs": 160059,
+          "endMs": 160179,
+          "score": 0.929
+        },
+        {
+          "text": "Template",
+          "startMs": 160461,
+          "endMs": 160923,
+          "score": 0.764
+        },
+        {
+          "text": "Method",
+          "startMs": 160983,
+          "endMs": 161385,
+          "score": 0.761
+        },
+        {
+          "text": "Strategy",
+          "startMs": 161505,
+          "endMs": 162088,
+          "score": 0.786
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0044",
+      "blockId": "b-0040-ffbc2f",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 163040,
+      "endMs": 164000,
+      "textPreview": "Quy tắc chọn",
+      "words": [
+        {
+          "text": "Quy",
+          "startMs": 163060,
+          "endMs": 163142,
+          "score": 0.214
+        },
+        {
+          "text": "tắc",
+          "startMs": 163244,
+          "endMs": 163366,
+          "score": 0.019
+        },
+        {
+          "text": "chọn",
+          "startMs": 163448,
+          "endMs": 163632,
+          "score": 0.013
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0045",
+      "blockId": "b-0041-0d223d",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 164650,
+      "endMs": 174170,
+      "textPreview": "Xu hướng hiện đại : Ưu tiên Strategy (composition) hơn Template Method (inheritance) — phù hợp với nguyên tắc \"Favor com...",
+      "words": [
+        {
+          "text": "Xu",
+          "startMs": 164810,
+          "endMs": 164910,
+          "score": 0.917
+        },
+        {
+          "text": "hướng",
+          "startMs": 164990,
+          "endMs": 165171,
+          "score": 0.907
+        },
+        {
+          "text": "hiện",
+          "startMs": 165191,
+          "endMs": 165351,
+          "score": 0.787
+        },
+        {
+          "text": "đại",
+          "startMs": 165391,
+          "endMs": 165571,
+          "score": 0.969
+        },
+        {
+          "text": "Ưu",
+          "startMs": 165732,
+          "endMs": 165812,
+          "score": 0.687
+        },
+        {
+          "text": "tiên",
+          "startMs": 165892,
+          "endMs": 166093,
+          "score": 0.811
+        },
+        {
+          "text": "Strategy",
+          "startMs": 166153,
+          "endMs": 166674,
+          "score": 0.945
+        },
+        {
+          "text": "composition",
+          "startMs": 167075,
+          "endMs": 167796,
+          "score": 0.96
+        },
+        {
+          "text": "hơn",
+          "startMs": 168197,
+          "endMs": 168337,
+          "score": 0.914
+        },
+        {
+          "text": "Template",
+          "startMs": 168417,
+          "endMs": 168878,
+          "score": 0.749
+        },
+        {
+          "text": "Method",
+          "startMs": 168939,
+          "endMs": 169259,
+          "score": 0.97
+        },
+        {
+          "text": "inheritance",
+          "startMs": 169500,
+          "endMs": 170281,
+          "score": 0.828
+        },
+        {
+          "text": "phù",
+          "startMs": 170622,
+          "endMs": 170722,
+          "score": 0.99
+        },
+        {
+          "text": "hợp",
+          "startMs": 170802,
+          "endMs": 170963,
+          "score": 0.964
+        },
+        {
+          "text": "với",
+          "startMs": 171003,
+          "endMs": 171103,
+          "score": 0.466
+        },
+        {
+          "text": "nguyên",
+          "startMs": 171103,
+          "endMs": 171324,
+          "score": 0.833
+        },
+        {
+          "text": "tắc",
+          "startMs": 171364,
+          "endMs": 171504,
+          "score": 0.743
+        },
+        {
+          "text": "Favor",
+          "startMs": 171604,
+          "endMs": 171945,
+          "score": 0.813
+        },
+        {
+          "text": "composition",
+          "startMs": 172025,
+          "endMs": 172767,
+          "score": 0.987
+        },
+        {
+          "text": "over",
+          "startMs": 172927,
+          "endMs": 173147,
+          "score": 0.999
+        },
+        {
+          "text": "inheritance",
+          "startMs": 173308,
+          "endMs": 174049,
+          "score": 0.819
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0046",
+      "blockId": "b-0042-711fe8",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 174820,
+      "endMs": 177140,
+      "textPreview": "5. Observer vs Mediator",
+      "words": [
+        {
+          "text": "Observer",
+          "startMs": 175223,
+          "endMs": 175969,
+          "score": 0.379
+        },
+        {
+          "text": "vs",
+          "startMs": 176090,
+          "endMs": 176151,
+          "score": 0.012
+        },
+        {
+          "text": "Mediator",
+          "startMs": 176252,
+          "endMs": 176837,
+          "score": 0.629
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0047",
+      "blockId": "b-0043-dcc7f5",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 177790,
+      "endMs": 181710,
+      "textPreview": "Bảng so sánh gồm 5 dòng về Tiêu chí, Observer, Mediator.",
+      "words": [
+        {
+          "text": "Bảng",
+          "startMs": 177850,
+          "endMs": 178031,
+          "score": 0.874
+        },
+        {
+          "text": "so",
+          "startMs": 178091,
+          "endMs": 178171,
+          "score": 0.738
+        },
+        {
+          "text": "sánh",
+          "startMs": 178272,
+          "endMs": 178473,
+          "score": 0.842
+        },
+        {
+          "text": "gồm",
+          "startMs": 178574,
+          "endMs": 178996,
+          "score": 0.403
+        },
+        {
+          "text": "dòng",
+          "startMs": 179076,
+          "endMs": 179257,
+          "score": 0.806
+        },
+        {
+          "text": "về",
+          "startMs": 179337,
+          "endMs": 179438,
+          "score": 0.996
+        },
+        {
+          "text": "Tiêu",
+          "startMs": 179559,
+          "endMs": 179719,
+          "score": 0.964
+        },
+        {
+          "text": "chí",
+          "startMs": 179780,
+          "endMs": 179900,
+          "score": 0.951
+        },
+        {
+          "text": "Observer",
+          "startMs": 180202,
+          "endMs": 180724,
+          "score": 0.891
+        },
+        {
+          "text": "Mediator",
+          "startMs": 180946,
+          "endMs": 181448,
+          "score": 0.706
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0048",
+      "blockId": "b-0044-1ac948",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 182360,
+      "endMs": 184920,
+      "textPreview": "Khi nào chuyển Observer → Mediator?",
+      "words": [
+        {
+          "text": "Khi",
+          "startMs": 182360,
+          "endMs": 182440,
+          "score": 0.871
+        },
+        {
+          "text": "nào",
+          "startMs": 182521,
+          "endMs": 182702,
+          "score": 0.958
+        },
+        {
+          "text": "chuyển",
+          "startMs": 182803,
+          "endMs": 182984,
+          "score": 0.976
+        },
+        {
+          "text": "Observer",
+          "startMs": 183146,
+          "endMs": 183589,
+          "score": 0.321
+        },
+        {
+          "text": "sang",
+          "startMs": 183690,
+          "endMs": 183891,
+          "score": 0.819
+        },
+        {
+          "text": "Mediator",
+          "startMs": 183952,
+          "endMs": 184516,
+          "score": 0.388
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0049",
+      "blockId": "b-0045-6c80ac",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 185570,
+      "endMs": 192210,
+      "textPreview": "Thực tế : Mediator thường chứa Observer pattern bên trong — components \"subscribe\" vào mediator events.",
+      "words": [
+        {
+          "text": "Thực",
+          "startMs": 185670,
+          "endMs": 185810,
+          "score": 0.998
+        },
+        {
+          "text": "tế",
+          "startMs": 185850,
+          "endMs": 185931,
+          "score": 0.869
+        },
+        {
+          "text": "Mediator",
+          "startMs": 186211,
+          "endMs": 186793,
+          "score": 0.822
+        },
+        {
+          "text": "thường",
+          "startMs": 186954,
+          "endMs": 187154,
+          "score": 0.959
+        },
+        {
+          "text": "chứa",
+          "startMs": 187194,
+          "endMs": 187395,
+          "score": 0.972
+        },
+        {
+          "text": "Observer",
+          "startMs": 187555,
+          "endMs": 188017,
+          "score": 0.7
+        },
+        {
+          "text": "pattern",
+          "startMs": 188057,
+          "endMs": 188418,
+          "score": 0.613
+        },
+        {
+          "text": "bên",
+          "startMs": 188478,
+          "endMs": 188599,
+          "score": 0.918
+        },
+        {
+          "text": "trong",
+          "startMs": 188659,
+          "endMs": 188879,
+          "score": 0.654
+        },
+        {
+          "text": "components",
+          "startMs": 189381,
+          "endMs": 189943,
+          "score": 0.575
+        },
+        {
+          "text": "subscribe",
+          "startMs": 189963,
+          "endMs": 190484,
+          "score": 0.561
+        },
+        {
+          "text": "vào",
+          "startMs": 190504,
+          "endMs": 190685,
+          "score": 0.996
+        },
+        {
+          "text": "mediator",
+          "startMs": 190785,
+          "endMs": 191387,
+          "score": 0.836
+        },
+        {
+          "text": "events",
+          "startMs": 191668,
+          "endMs": 192069,
+          "score": 0.467
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0050",
+      "blockId": "b-0046-1c0106",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 192860,
+      "endMs": 196060,
+      "textPreview": "6. Command vs Memento vs Strategy",
+      "words": [
+        {
+          "text": "Command",
+          "startMs": 193322,
+          "endMs": 193644,
+          "score": 0.584
+        },
+        {
+          "text": "vs",
+          "startMs": 193745,
+          "endMs": 194127,
+          "score": 0.509
+        },
+        {
+          "text": "Memento",
+          "startMs": 194268,
+          "endMs": 194691,
+          "score": 0.747
+        },
+        {
+          "text": "vs",
+          "startMs": 194832,
+          "endMs": 195174,
+          "score": 0.562
+        },
+        {
+          "text": "Strategy",
+          "startMs": 195254,
+          "endMs": 195798,
+          "score": 0.596
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0051",
+      "blockId": "b-0047-32e404",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 196710,
+      "endMs": 199590,
+      "textPreview": "Cả 3 đều \"đóng gói\" một thứ gì đó thành object:",
+      "words": [
+        {
+          "text": "Cả",
+          "startMs": 196750,
+          "endMs": 196830,
+          "score": 0.501
+        },
+        {
+          "text": "đều",
+          "startMs": 197173,
+          "endMs": 197334,
+          "score": 0.835
+        },
+        {
+          "text": "đóng",
+          "startMs": 197374,
+          "endMs": 197535,
+          "score": 0.957
+        },
+        {
+          "text": "gói",
+          "startMs": 197596,
+          "endMs": 197777,
+          "score": 0.994
+        },
+        {
+          "text": "một",
+          "startMs": 197878,
+          "endMs": 198019,
+          "score": 0.993
+        },
+        {
+          "text": "thứ",
+          "startMs": 198059,
+          "endMs": 198160,
+          "score": 0.9
+        },
+        {
+          "text": "gì",
+          "startMs": 198260,
+          "endMs": 198361,
+          "score": 0.877
+        },
+        {
+          "text": "đó",
+          "startMs": 198442,
+          "endMs": 198562,
+          "score": 1.0
+        },
+        {
+          "text": "thành",
+          "startMs": 198744,
+          "endMs": 198945,
+          "score": 0.952
+        },
+        {
+          "text": "object",
+          "startMs": 199106,
+          "endMs": 199469,
+          "score": 0.334
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0052",
+      "blockId": "b-0048-579c1f",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 200040,
+      "endMs": 204600,
+      "textPreview": "Bảng so sánh gồm 5 dòng về Đóng gói gì?, Command, Memento, Strategy.",
+      "words": [
+        {
+          "text": "Bảng",
+          "startMs": 200160,
+          "endMs": 200321,
+          "score": 0.794
+        },
+        {
+          "text": "so",
+          "startMs": 200361,
+          "endMs": 200461,
+          "score": 0.764
+        },
+        {
+          "text": "sánh",
+          "startMs": 200582,
+          "endMs": 200763,
+          "score": 0.845
+        },
+        {
+          "text": "gồm",
+          "startMs": 200883,
+          "endMs": 201245,
+          "score": 0.921
+        },
+        {
+          "text": "dòng",
+          "startMs": 201325,
+          "endMs": 201506,
+          "score": 0.747
+        },
+        {
+          "text": "về",
+          "startMs": 201566,
+          "endMs": 201647,
+          "score": 0.983
+        },
+        {
+          "text": "Đóng",
+          "startMs": 201707,
+          "endMs": 201868,
+          "score": 0.998
+        },
+        {
+          "text": "gói",
+          "startMs": 201908,
+          "endMs": 202088,
+          "score": 0.692
+        },
+        {
+          "text": "gì",
+          "startMs": 202149,
+          "endMs": 202269,
+          "score": 0.982
+        },
+        {
+          "text": "Command",
+          "startMs": 202651,
+          "endMs": 203013,
+          "score": 0.65
+        },
+        {
+          "text": "Memento",
+          "startMs": 203113,
+          "endMs": 203575,
+          "score": 0.846
+        },
+        {
+          "text": "Strategy",
+          "startMs": 203776,
+          "endMs": 204298,
+          "score": 0.73
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0053",
+      "blockId": "b-0049-80d33a",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 205250,
+      "endMs": 208290,
+      "textPreview": "Kết hợp Command + Memento cho Undo hoàn chỉnh",
+      "words": [
+        {
+          "text": "Kết",
+          "startMs": 205310,
+          "endMs": 205451,
+          "score": 0.965
+        },
+        {
+          "text": "hợp",
+          "startMs": 205451,
+          "endMs": 205612,
+          "score": 0.581
+        },
+        {
+          "text": "Command",
+          "startMs": 205672,
+          "endMs": 206055,
+          "score": 0.513
+        },
+        {
+          "text": "Memento",
+          "startMs": 206256,
+          "endMs": 206659,
+          "score": 0.888
+        },
+        {
+          "text": "cho",
+          "startMs": 206900,
+          "endMs": 207001,
+          "score": 0.814
+        },
+        {
+          "text": "Undo",
+          "startMs": 207182,
+          "endMs": 207524,
+          "score": 0.256
+        },
+        {
+          "text": "hoàn",
+          "startMs": 207565,
+          "endMs": 207726,
+          "score": 0.739
+        },
+        {
+          "text": "chỉnh",
+          "startMs": 207786,
+          "endMs": 207988,
+          "score": 0.802
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0054",
+      "blockId": "b-0050-8fd07e",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 209040,
+      "endMs": 212480,
+      "textPreview": "7. Chain of Responsibility vs Decorator",
+      "words": [
+        {
+          "text": "Chain",
+          "startMs": 209502,
+          "endMs": 209703,
+          "score": 0.589
+        },
+        {
+          "text": "of",
+          "startMs": 209844,
+          "endMs": 209945,
+          "score": 0.965
+        },
+        {
+          "text": "Responsibility",
+          "startMs": 210025,
+          "endMs": 210991,
+          "score": 0.875
+        },
+        {
+          "text": "vs",
+          "startMs": 211172,
+          "endMs": 211494,
+          "score": 0.966
+        },
+        {
+          "text": "Decorator",
+          "startMs": 211614,
+          "endMs": 212278,
+          "score": 0.695
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0055",
+      "blockId": "b-0051-39894b",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 213130,
+      "endMs": 218330,
+      "textPreview": "Bảng so sánh gồm 5 dòng về Tiêu chí, Chain of Responsibility, Decorator.",
+      "words": [
+        {
+          "text": "Bảng",
+          "startMs": 213230,
+          "endMs": 213411,
+          "score": 0.843
+        },
+        {
+          "text": "so",
+          "startMs": 213511,
+          "endMs": 213611,
+          "score": 0.821
+        },
+        {
+          "text": "sánh",
+          "startMs": 213752,
+          "endMs": 213933,
+          "score": 0.822
+        },
+        {
+          "text": "gồm",
+          "startMs": 214053,
+          "endMs": 214475,
+          "score": 0.406
+        },
+        {
+          "text": "dòng",
+          "startMs": 214555,
+          "endMs": 214736,
+          "score": 0.758
+        },
+        {
+          "text": "về",
+          "startMs": 214796,
+          "endMs": 214896,
+          "score": 0.742
+        },
+        {
+          "text": "Tiêu",
+          "startMs": 214977,
+          "endMs": 215097,
+          "score": 0.857
+        },
+        {
+          "text": "chí",
+          "startMs": 215157,
+          "endMs": 215298,
+          "score": 0.929
+        },
+        {
+          "text": "Chain",
+          "startMs": 215780,
+          "endMs": 215980,
+          "score": 0.557
+        },
+        {
+          "text": "of",
+          "startMs": 216081,
+          "endMs": 216201,
+          "score": 0.928
+        },
+        {
+          "text": "Responsibility",
+          "startMs": 216262,
+          "endMs": 217245,
+          "score": 0.862
+        },
+        {
+          "text": "Decorator",
+          "startMs": 217486,
+          "endMs": 218089,
+          "score": 0.747
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0056",
+      "blockId": "b-0052-7dca4e",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 218980,
+      "endMs": 221460,
+      "textPreview": "8. Composite vs Decorator",
+      "words": [
+        {
+          "text": "Composite",
+          "startMs": 219443,
+          "endMs": 219988,
+          "score": 0.721
+        },
+        {
+          "text": "vs",
+          "startMs": 220068,
+          "endMs": 220270,
+          "score": 0.49
+        },
+        {
+          "text": "Decorator",
+          "startMs": 220451,
+          "endMs": 221097,
+          "score": 0.555
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0057",
+      "blockId": "b-0053-5f72fa",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 222110,
+      "endMs": 225790,
+      "textPreview": "Cả 2 đều sử dụng recursive composition nhưng khác mục đích:",
+      "words": [
+        {
+          "text": "Cả",
+          "startMs": 222210,
+          "endMs": 222270,
+          "score": 0.999
+        },
+        {
+          "text": "đều",
+          "startMs": 222632,
+          "endMs": 222793,
+          "score": 0.973
+        },
+        {
+          "text": "sử",
+          "startMs": 222874,
+          "endMs": 222994,
+          "score": 0.789
+        },
+        {
+          "text": "dụng",
+          "startMs": 223095,
+          "endMs": 223276,
+          "score": 0.89
+        },
+        {
+          "text": "recursive",
+          "startMs": 223336,
+          "endMs": 223859,
+          "score": 0.267
+        },
+        {
+          "text": "composition",
+          "startMs": 223919,
+          "endMs": 224663,
+          "score": 0.654
+        },
+        {
+          "text": "nhưng",
+          "startMs": 224844,
+          "endMs": 225045,
+          "score": 0.963
+        },
+        {
+          "text": "khác",
+          "startMs": 225106,
+          "endMs": 225267,
+          "score": 0.96
+        },
+        {
+          "text": "mục",
+          "startMs": 225327,
+          "endMs": 225468,
+          "score": 0.667
+        },
+        {
+          "text": "đích",
+          "startMs": 225508,
+          "endMs": 225689,
+          "score": 0.538
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0058",
+      "blockId": "b-0054-6c3738",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 226240,
+      "endMs": 230480,
+      "textPreview": "Bảng so sánh gồm 4 dòng về Tiêu chí, Composite, Decorator.",
+      "words": [
+        {
+          "text": "Bảng",
+          "startMs": 226340,
+          "endMs": 226541,
+          "score": 0.819
+        },
+        {
+          "text": "so",
+          "startMs": 226621,
+          "endMs": 226722,
+          "score": 0.736
+        },
+        {
+          "text": "sánh",
+          "startMs": 226842,
+          "endMs": 227043,
+          "score": 0.774
+        },
+        {
+          "text": "gồm",
+          "startMs": 227164,
+          "endMs": 227325,
+          "score": 0.298
+        },
+        {
+          "text": "dòng",
+          "startMs": 227646,
+          "endMs": 227827,
+          "score": 0.732
+        },
+        {
+          "text": "về",
+          "startMs": 227867,
+          "endMs": 227948,
+          "score": 0.878
+        },
+        {
+          "text": "Tiêu",
+          "startMs": 228048,
+          "endMs": 228209,
+          "score": 0.975
+        },
+        {
+          "text": "chí",
+          "startMs": 228269,
+          "endMs": 228410,
+          "score": 0.996
+        },
+        {
+          "text": "Composite",
+          "startMs": 228852,
+          "endMs": 229475,
+          "score": 0.545
+        },
+        {
+          "text": "Decorator",
+          "startMs": 229575,
+          "endMs": 230258,
+          "score": 0.671
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0059",
+      "blockId": "b-0055-97278a",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 231130,
+      "endMs": 232170,
+      "textPreview": "Kết hợp mạnh mẽ",
+      "words": [
+        {
+          "text": "Kết",
+          "startMs": 231130,
+          "endMs": 231252,
+          "score": 0.231
+        },
+        {
+          "text": "hợp",
+          "startMs": 231272,
+          "endMs": 231415,
+          "score": 0.918
+        },
+        {
+          "text": "mạnh",
+          "startMs": 231537,
+          "endMs": 231700,
+          "score": 0.613
+        },
+        {
+          "text": "mẽ",
+          "startMs": 231762,
+          "endMs": 231864,
+          "score": 0.998
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0060",
+      "blockId": "b-0056-ed644b",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 232820,
+      "endMs": 236900,
+      "textPreview": "Decorator thường kết hợp với Composite — decorate từng node trong tree:",
+      "words": [
+        {
+          "text": "Decorator",
+          "startMs": 232920,
+          "endMs": 233523,
+          "score": 0.755
+        },
+        {
+          "text": "thường",
+          "startMs": 233623,
+          "endMs": 233824,
+          "score": 0.991
+        },
+        {
+          "text": "kết",
+          "startMs": 233865,
+          "endMs": 233985,
+          "score": 0.706
+        },
+        {
+          "text": "hợp",
+          "startMs": 234046,
+          "endMs": 234206,
+          "score": 0.676
+        },
+        {
+          "text": "với",
+          "startMs": 234267,
+          "endMs": 234447,
+          "score": 0.669
+        },
+        {
+          "text": "Composite",
+          "startMs": 234548,
+          "endMs": 235131,
+          "score": 0.592
+        },
+        {
+          "text": "decorate",
+          "startMs": 235231,
+          "endMs": 235714,
+          "score": 0.595
+        },
+        {
+          "text": "từng",
+          "startMs": 235754,
+          "endMs": 235935,
+          "score": 0.933
+        },
+        {
+          "text": "node",
+          "startMs": 235995,
+          "endMs": 236216,
+          "score": 0.478
+        },
+        {
+          "text": "trong",
+          "startMs": 236236,
+          "endMs": 236417,
+          "score": 0.701
+        },
+        {
+          "text": "tree",
+          "startMs": 236477,
+          "endMs": 236638,
+          "score": 0.007
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0061",
+      "blockId": "b-0057-f8e07d",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 237550,
+      "endMs": 240990,
+      "textPreview": "9. Flyweight vs Singleton vs Object Pool",
+      "words": [
+        {
+          "text": "Flyweight",
+          "startMs": 238052,
+          "endMs": 238596,
+          "score": 0.309
+        },
+        {
+          "text": "vs",
+          "startMs": 238656,
+          "endMs": 238857,
+          "score": 0.497
+        },
+        {
+          "text": "Singleton",
+          "startMs": 238917,
+          "endMs": 239400,
+          "score": 0.367
+        },
+        {
+          "text": "vs",
+          "startMs": 239501,
+          "endMs": 239923,
+          "score": 0.961
+        },
+        {
+          "text": "Object",
+          "startMs": 240044,
+          "endMs": 240346,
+          "score": 0.456
+        },
+        {
+          "text": "Pool",
+          "startMs": 240406,
+          "endMs": 240648,
+          "score": 0.244
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0062",
+      "blockId": "b-0058-a3624f",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 241640,
+      "endMs": 244440,
+      "textPreview": "Cả 3 đều liên quan đến quản lý số lượng object :",
+      "words": [
+        {
+          "text": "Cả",
+          "startMs": 241720,
+          "endMs": 241801,
+          "score": 0.999
+        },
+        {
+          "text": "đều",
+          "startMs": 242103,
+          "endMs": 242264,
+          "score": 0.961
+        },
+        {
+          "text": "liên",
+          "startMs": 242324,
+          "endMs": 242465,
+          "score": 0.87
+        },
+        {
+          "text": "quan",
+          "startMs": 242526,
+          "endMs": 242707,
+          "score": 0.997
+        },
+        {
+          "text": "đến",
+          "startMs": 242768,
+          "endMs": 242909,
+          "score": 0.994
+        },
+        {
+          "text": "quản",
+          "startMs": 242989,
+          "endMs": 243150,
+          "score": 0.975
+        },
+        {
+          "text": "lý",
+          "startMs": 243211,
+          "endMs": 243311,
+          "score": 0.895
+        },
+        {
+          "text": "số",
+          "startMs": 243432,
+          "endMs": 243533,
+          "score": 0.548
+        },
+        {
+          "text": "lượng",
+          "startMs": 243634,
+          "endMs": 243875,
+          "score": 0.601
+        },
+        {
+          "text": "object",
+          "startMs": 243956,
+          "endMs": 244319,
+          "score": 0.39
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0063",
+      "blockId": "b-0059-75a4ff",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 244890,
+      "endMs": 249770,
+      "textPreview": "Bảng so sánh gồm 4 dòng về Tiêu chí, Flyweight, Singleton, Object Pool.",
+      "words": [
+        {
+          "text": "Bảng",
+          "startMs": 244990,
+          "endMs": 245171,
+          "score": 0.934
+        },
+        {
+          "text": "so",
+          "startMs": 245231,
+          "endMs": 245331,
+          "score": 0.754
+        },
+        {
+          "text": "sánh",
+          "startMs": 245452,
+          "endMs": 245653,
+          "score": 0.842
+        },
+        {
+          "text": "gồm",
+          "startMs": 245753,
+          "endMs": 245914,
+          "score": 0.229
+        },
+        {
+          "text": "dòng",
+          "startMs": 246315,
+          "endMs": 246496,
+          "score": 0.741
+        },
+        {
+          "text": "về",
+          "startMs": 246536,
+          "endMs": 246617,
+          "score": 0.994
+        },
+        {
+          "text": "Tiêu",
+          "startMs": 246697,
+          "endMs": 246858,
+          "score": 0.888
+        },
+        {
+          "text": "chí",
+          "startMs": 246918,
+          "endMs": 247038,
+          "score": 0.951
+        },
+        {
+          "text": "Flyweight",
+          "startMs": 247299,
+          "endMs": 247822,
+          "score": 0.234
+        },
+        {
+          "text": "Singleton",
+          "startMs": 247962,
+          "endMs": 248504,
+          "score": 0.54
+        },
+        {
+          "text": "Object",
+          "startMs": 248966,
+          "endMs": 249267,
+          "score": 0.426
+        },
+        {
+          "text": "Pool",
+          "startMs": 249348,
+          "endMs": 249589,
+          "score": 0.273
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0064",
+      "blockId": "b-0060-cafe87",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 250420,
+      "endMs": 253780,
+      "textPreview": "10. Visitor vs Iterator vs Strategy",
+      "words": [
+        {
+          "text": "Visitor",
+          "startMs": 251023,
+          "endMs": 251486,
+          "score": 0.671
+        },
+        {
+          "text": "vs",
+          "startMs": 251566,
+          "endMs": 251768,
+          "score": 0.638
+        },
+        {
+          "text": "Iterator",
+          "startMs": 251828,
+          "endMs": 252411,
+          "score": 0.572
+        },
+        {
+          "text": "vs",
+          "startMs": 252512,
+          "endMs": 252874,
+          "score": 0.47
+        },
+        {
+          "text": "Strategy",
+          "startMs": 252995,
+          "endMs": 253518,
+          "score": 0.765
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0065",
+      "blockId": "b-0061-6fe09a",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 254430,
+      "endMs": 259470,
+      "textPreview": "Bảng so sánh gồm 4 dòng về Tiêu chí, Visitor, Iterator, Strategy.",
+      "words": [
+        {
+          "text": "Bảng",
+          "startMs": 254550,
+          "endMs": 254731,
+          "score": 0.857
+        },
+        {
+          "text": "so",
+          "startMs": 254791,
+          "endMs": 254891,
+          "score": 0.76
+        },
+        {
+          "text": "sánh",
+          "startMs": 255012,
+          "endMs": 255213,
+          "score": 0.76
+        },
+        {
+          "text": "gồm",
+          "startMs": 255313,
+          "endMs": 255735,
+          "score": 0.044
+        },
+        {
+          "text": "dòng",
+          "startMs": 255855,
+          "endMs": 256036,
+          "score": 0.682
+        },
+        {
+          "text": "về",
+          "startMs": 256096,
+          "endMs": 256197,
+          "score": 0.908
+        },
+        {
+          "text": "Tiêu",
+          "startMs": 256297,
+          "endMs": 256458,
+          "score": 0.94
+        },
+        {
+          "text": "chí",
+          "startMs": 256518,
+          "endMs": 256638,
+          "score": 0.946
+        },
+        {
+          "text": "Visitor",
+          "startMs": 256839,
+          "endMs": 257542,
+          "score": 0.379
+        },
+        {
+          "text": "Iterator",
+          "startMs": 257783,
+          "endMs": 258345,
+          "score": 0.706
+        },
+        {
+          "text": "Strategy",
+          "startMs": 258566,
+          "endMs": 259168,
+          "score": 0.777
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0066",
+      "blockId": "b-0062-1478fd",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 260120,
+      "endMs": 263480,
+      "textPreview": "11. Factory Method vs Template Method",
+      "words": [
+        {
+          "text": "Factory",
+          "startMs": 260723,
+          "endMs": 261146,
+          "score": 0.822
+        },
+        {
+          "text": "Method",
+          "startMs": 261266,
+          "endMs": 261588,
+          "score": 0.681
+        },
+        {
+          "text": "vs",
+          "startMs": 261749,
+          "endMs": 262051,
+          "score": 0.875
+        },
+        {
+          "text": "Template",
+          "startMs": 262212,
+          "endMs": 262634,
+          "score": 0.727
+        },
+        {
+          "text": "Method",
+          "startMs": 262755,
+          "endMs": 263178,
+          "score": 0.728
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0067",
+      "blockId": "b-0063-17e105",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 264130,
+      "endMs": 269090,
+      "textPreview": "Factory Method là dạng đặc biệt của Template Method , chuyên cho việc tạo object:",
+      "words": [
+        {
+          "text": "Factory",
+          "startMs": 264170,
+          "endMs": 264571,
+          "score": 0.85
+        },
+        {
+          "text": "Method",
+          "startMs": 264712,
+          "endMs": 265113,
+          "score": 0.669
+        },
+        {
+          "text": "là",
+          "startMs": 265214,
+          "endMs": 265274,
+          "score": 0.999
+        },
+        {
+          "text": "dạng",
+          "startMs": 265375,
+          "endMs": 265575,
+          "score": 0.623
+        },
+        {
+          "text": "đặc",
+          "startMs": 265636,
+          "endMs": 265776,
+          "score": 0.8
+        },
+        {
+          "text": "biệt",
+          "startMs": 265856,
+          "endMs": 266037,
+          "score": 0.948
+        },
+        {
+          "text": "của",
+          "startMs": 266118,
+          "endMs": 266238,
+          "score": 0.995
+        },
+        {
+          "text": "Template",
+          "startMs": 266318,
+          "endMs": 266800,
+          "score": 0.69
+        },
+        {
+          "text": "Method",
+          "startMs": 266861,
+          "endMs": 267262,
+          "score": 0.751
+        },
+        {
+          "text": "chuyên",
+          "startMs": 267644,
+          "endMs": 267824,
+          "score": 0.958
+        },
+        {
+          "text": "cho",
+          "startMs": 267865,
+          "endMs": 267965,
+          "score": 0.932
+        },
+        {
+          "text": "việc",
+          "startMs": 268025,
+          "endMs": 268186,
+          "score": 0.992
+        },
+        {
+          "text": "tạo",
+          "startMs": 268246,
+          "endMs": 268427,
+          "score": 0.997
+        },
+        {
+          "text": "object",
+          "startMs": 268567,
+          "endMs": 268969,
+          "score": 0.405
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0068",
+      "blockId": "b-0064-8d367d",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 269540,
+      "endMs": 274340,
+      "textPreview": "Bảng so sánh gồm 4 dòng về Tiêu chí, Factory Method, Template Method.",
+      "words": [
+        {
+          "text": "Bảng",
+          "startMs": 269640,
+          "endMs": 269841,
+          "score": 0.912
+        },
+        {
+          "text": "so",
+          "startMs": 269901,
+          "endMs": 270001,
+          "score": 0.926
+        },
+        {
+          "text": "sánh",
+          "startMs": 270122,
+          "endMs": 270323,
+          "score": 0.807
+        },
+        {
+          "text": "gồm",
+          "startMs": 270443,
+          "endMs": 270624,
+          "score": 0.871
+        },
+        {
+          "text": "dòng",
+          "startMs": 271046,
+          "endMs": 271247,
+          "score": 0.728
+        },
+        {
+          "text": "về",
+          "startMs": 271287,
+          "endMs": 271367,
+          "score": 0.919
+        },
+        {
+          "text": "Tiêu",
+          "startMs": 271427,
+          "endMs": 271588,
+          "score": 0.91
+        },
+        {
+          "text": "chí",
+          "startMs": 271648,
+          "endMs": 271789,
+          "score": 0.972
+        },
+        {
+          "text": "Factory",
+          "startMs": 272150,
+          "endMs": 272572,
+          "score": 0.551
+        },
+        {
+          "text": "Method",
+          "startMs": 272693,
+          "endMs": 273094,
+          "score": 0.734
+        },
+        {
+          "text": "Template",
+          "startMs": 273235,
+          "endMs": 273737,
+          "score": 0.483
+        },
+        {
+          "text": "Method",
+          "startMs": 273797,
+          "endMs": 274219,
+          "score": 0.762
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0069",
+      "blockId": "b-0065-0f347a",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 274790,
+      "endMs": 280070,
+      "textPreview": "Bản chất : Factory Method = Template Method trong đó bước được override là bước tạo object .",
+      "words": [
+        {
+          "text": "Bản",
+          "startMs": 274910,
+          "endMs": 275030,
+          "score": 0.962
+        },
+        {
+          "text": "chất",
+          "startMs": 275091,
+          "endMs": 275251,
+          "score": 0.628
+        },
+        {
+          "text": "Factory",
+          "startMs": 275311,
+          "endMs": 275713,
+          "score": 0.639
+        },
+        {
+          "text": "Method",
+          "startMs": 275854,
+          "endMs": 276175,
+          "score": 0.691
+        },
+        {
+          "text": "Template",
+          "startMs": 276536,
+          "endMs": 276958,
+          "score": 0.701
+        },
+        {
+          "text": "Method",
+          "startMs": 276998,
+          "endMs": 277339,
+          "score": 0.77
+        },
+        {
+          "text": "trong",
+          "startMs": 277419,
+          "endMs": 277600,
+          "score": 0.828
+        },
+        {
+          "text": "đó",
+          "startMs": 277660,
+          "endMs": 277761,
+          "score": 0.999
+        },
+        {
+          "text": "bước",
+          "startMs": 277982,
+          "endMs": 278122,
+          "score": 0.876
+        },
+        {
+          "text": "được",
+          "startMs": 278162,
+          "endMs": 278323,
+          "score": 1.0
+        },
+        {
+          "text": "override",
+          "startMs": 278423,
+          "endMs": 278885,
+          "score": 0.376
+        },
+        {
+          "text": "là",
+          "startMs": 278945,
+          "endMs": 279026,
+          "score": 0.98
+        },
+        {
+          "text": "bước",
+          "startMs": 279106,
+          "endMs": 279226,
+          "score": 0.901
+        },
+        {
+          "text": "tạo",
+          "startMs": 279307,
+          "endMs": 279487,
+          "score": 0.957
+        },
+        {
+          "text": "object",
+          "startMs": 279608,
+          "endMs": 279969,
+          "score": 0.415
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0070",
+      "blockId": "b-0066-7262bc",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 280720,
+      "endMs": 282240,
+      "textPreview": "📐 Sơ Đồ Quyết Định Tổng Hợp",
+      "words": [
+        {
+          "text": "Sơ",
+          "startMs": 280780,
+          "endMs": 280882,
+          "score": 0.662
+        },
+        {
+          "text": "Đồ",
+          "startMs": 280983,
+          "endMs": 281064,
+          "score": 0.97
+        },
+        {
+          "text": "Quyết",
+          "startMs": 281226,
+          "endMs": 281388,
+          "score": 0.38
+        },
+        {
+          "text": "Định",
+          "startMs": 281388,
+          "endMs": 281550,
+          "score": 0.962
+        },
+        {
+          "text": "Tổng",
+          "startMs": 281631,
+          "endMs": 281794,
+          "score": 0.94
+        },
+        {
+          "text": "Hợp",
+          "startMs": 281834,
+          "endMs": 281996,
+          "score": 0.984
+        }
+      ]
+    }
+  ]
+}

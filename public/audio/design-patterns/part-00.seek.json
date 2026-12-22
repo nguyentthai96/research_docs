@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "2.1",
+  "codec": "opus",
+  "sampleRateHz": 48000,
+  "preSkipSamples": 312,
+  "initByteEnd": 137,
+  "totalBytes": 278799,
+  "totalDurationMs": 95080,
+  "chunkSeconds": 12.0,
+  "points": [
+    {
+      "timeMs": 0,
+      "byteOffset": 137,
+      "byteLength": 37431,
+      "granulePos": 576000
+    },
+    {
+      "timeMs": 12994,
+      "byteOffset": 37568,
+      "byteLength": 36854,
+      "granulePos": 1152000
+    },
+    {
+      "timeMs": 24994,
+      "byteOffset": 74422,
+      "byteLength": 36789,
+      "granulePos": 1728000
+    },
+    {
+      "timeMs": 36994,
+      "byteOffset": 111211,
+      "byteLength": 34476,
+      "granulePos": 2304000
+    },
+    {
+      "timeMs": 48994,
+      "byteOffset": 145687,
+      "byteLength": 33896,
+      "granulePos": 2880000
+    },
+    {
+      "timeMs": 60994,
+      "byteOffset": 179583,
+      "byteLength": 32275,
+      "granulePos": 3456000
+    },
+    {
+      "timeMs": 72994,
+      "byteOffset": 211858,
+      "byteLength": 34644,
+      "granulePos": 4032000
+    },
+    {
+      "timeMs": 84994,
+      "byteOffset": 246502,
+      "byteLength": 32297,
+      "granulePos": 4564152
+    }
+  ]
+}
