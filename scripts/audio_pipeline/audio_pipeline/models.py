@@ -7,7 +7,7 @@ from typing import Any, Literal, Optional
 
 SpeakerRole = Literal["male_host", "female_narrator"]
 BlockRole = Literal["heading", "callout_warning", "callout_tip", "summary", "body", "table"]
-CueType = Literal["intro_dialogue", "heading", "callout", "body"]
+CueType = Literal["intro_dialogue", "heading", "callout", "toc", "body"]
 
 
 @dataclass
@@ -23,6 +23,8 @@ class ArticleBlock:
     h3_slug: Optional[str] = None
     callout_kind: Optional[str] = None
     estimated_words: int = 0
+    is_toc: bool = False
+    toc_depth: Optional[int] = None
 
 
 @dataclass
@@ -49,6 +51,7 @@ class UtteranceSpec:
     raw_text: str
     tts_text: str
     preprocessed_by: str  # llm | nlp_fallback | glossary_rule
+    toc_depth: Optional[int] = None
 
 
 @dataclass
@@ -164,7 +167,7 @@ class ArticleManifestEntry:
     total_duration_ms: int
     parts: list[AudioPartMeta] = field(default_factory=list)
     preprocessed_by: str = "nlp_fallback"
-    preprocessing_version: str = "v2.0"
+    preprocessing_version: str = "v2.1"
 
     def to_dict(self) -> dict[str, Any]:
         return {

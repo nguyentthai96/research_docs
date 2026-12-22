@@ -95,12 +95,78 @@ def normalize_utterance_two_pass(wav: np.ndarray, sr: int = SAMPLE_RATE, target_
     return np.clip(wav * min(1.5, ceil_amp / peak), -ceil_amp, ceil_amp).astype(np.float32)
 
 
-def pause_ms_between(prev_type: str | None, prev_speaker: str | None, next_type: str, next_speaker: str) -> int:
-    """Compute structural pause duration matching natural podcast / section pacing."""
+def trim_utterance_silence(
+    wav: np.ndarray,
+    sr: int = SAMPLE_RATE,
+    thresh: float = 0.008,
+    pad_ms: float = 22.0,
+) -> np.ndarray:
+    """Trim excess leading/trailing dead air while preserving crisp consonant onset/release."""
+    wav = np.asarray(wav, dtype=np.float32).flatten()
+    if wav.size < int(0.12 * sr):
+        return wav
+    win = max(1, int(0.01 * sr))
+    pad = int(round(pad_ms * sr / 1000.0))
+    active = [
+        i
+        for i in range(0, max(1, wav.size - win), win)
+        if float(np.sqrt(np.mean(wav[i : i + win] ** 2))) > thresh
+    ]
+    if not active:
+        return wav
+    start = max(0, active[0] - pad)
+    end = min(wav.size, active[-1] + win + pad)
+    if end - start < int(0.12 * sr):
+        return wav
+    return wav[start:end].astype(np.float32)
+
+
+def tempo_scale_wav(wav: np.ndarray, sr: int = SAMPLE_RATE, rate: float = 1.20) -> np.ndarray:
+    """Adjust speech rate using pitch-preserving FFmpeg atempo (WSOLA) filter."""
+    wav = np.asarray(wav, dtype=np.float32).flatten()
+    if wav.size == 0 or abs(rate - 1.0) < 0.01:
+        return wav
+    with tempfile.TemporaryDirectory(prefix="tempo_") as tmp:
+        in_wav = Path(tmp) / "in.wav"
+        out_wav = Path(tmp) / "out.wav"
+        sf.write(str(in_wav), wav, sr, subtype="FLOAT")
+        res = subprocess.run(
+            [
+                "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+                "-i", str(in_wav),
+                "-filter:a", f"atempo={rate:.3f}",
+                "-ar", str(sr), "-ac", "1", "-c:a", "pcm_f32le",
+                str(out_wav),
+            ],
+            capture_output=True,
+            text=True,
+        )
+        if res.returncode == 0 and out_wav.exists():
+            scaled, _ = sf.read(str(out_wav), dtype="float32")
+            return np.asarray(scaled, dtype=np.float32).flatten()
+    return wav
+
+
+def pause_ms_between(
+    prev_type: str | None,
+    prev_speaker: str | None,
+    next_type: str,
+    next_speaker: str,
+    next_toc_depth: int | None = None,
+) -> int:
+    """Compute structural pause duration matching natural podcast / section / TOC pacing."""
     if prev_speaker is None:
         return 0
     if prev_type == "intro_dialogue" and next_type != "intro_dialogue":
-        return 900
+        return 850
+    if prev_type == "intro_dialogue" and next_type == "intro_dialogue":
+        return 550 if prev_speaker != next_speaker else 350
+    if prev_type == "heading" and next_type == "toc":
+        return 220
+    if prev_type == "toc" and next_type == "toc":
+        return 85 if next_toc_depth == 1 else 210
+    if prev_type == "toc" and next_type != "toc":
+        return 650
     if prev_speaker != next_speaker:
         return 650
     if next_type == "heading":
@@ -112,26 +178,37 @@ def stitch_part_audio(
     utterances: list[tuple[str, str | None, str, str, str, str, str, np.ndarray]],
     out_wav_path: Path,
     sr: int = SAMPLE_RATE,
+    toc_depths: dict[str, int] | None = None,
+    toc_rate: float = 1.20,
 ) -> tuple[list[StitchedSegment], int]:
-    """Normalize and concatenate utterances into one 48kHz WAV with exact cue intervals.
-
-    Each tuple in `utterances` is:
-      (cue_id, block_id, cue_type, speaker, voice_name, raw_text, tts_text, wav_48k)
-    """
+    """Normalize, apply TOC smart-speed/trim when applicable, and concatenate into 48kHz WAV."""
     chunks: list[np.ndarray] = []
     segments: list[StitchedSegment] = []
     cursor_samples = 0
     prev_type: str | None = None
     prev_speaker: str | None = None
+    toc_depth_map = toc_depths or {}
 
     for cue_id, block_id, cue_type, speaker, voice_name, raw_text, tts_text, raw_wav in utterances:
-        gap_ms = pause_ms_between(prev_type, prev_speaker, cue_type, speaker)
+        gap_ms = pause_ms_between(
+            prev_type,
+            prev_speaker,
+            cue_type,
+            speaker,
+            next_toc_depth=toc_depth_map.get(cue_id),
+        )
         if gap_ms > 0:
             gap_samples = int(sr * gap_ms / 1000.0)
             chunks.append(np.zeros(gap_samples, dtype=np.float32))
             cursor_samples += gap_samples
 
         norm_wav = normalize_utterance_two_pass(raw_wav, sr=sr)
+        if cue_type == "toc":
+            norm_wav = trim_utterance_silence(norm_wav, sr=sr, pad_ms=22.0)
+            norm_wav = tempo_scale_wav(norm_wav, sr=sr, rate=toc_rate)
+        elif cue_type == "intro_dialogue":
+            norm_wav = trim_utterance_silence(norm_wav, sr=sr, pad_ms=30.0)
+
         start_ms = int(round(cursor_samples * 1000.0 / sr))
         chunks.append(norm_wav)
         cursor_samples += len(norm_wav)

@@ -23,9 +23,10 @@ from .opus_packager import (
     update_audio_manifest,
     write_timestamps_json,
 )
-from .preprocessor import PROMPT_VERSION, BilingualPreprocessor, PreprocessConfig
+from .preprocessor import BilingualPreprocessor, PreprocessConfig
 from .tts_engine import VieNeuSynthesizer
 
+PIPELINE_VERSION = "v2.1"
 EXCLUDE_DIRS = {"node_modules", ".vitepress", ".agents", "scripts", "public", "api", "server", "shared", "docs"}
 
 
@@ -67,7 +68,7 @@ def can_resume_article(
     expected_parts: int,
     audio_dir: Path,
     require_llm: bool = False,
-    expected_pp_version: str = PROMPT_VERSION,
+    expected_pp_version: str | None = PIPELINE_VERSION,
 ) -> bool:
     """Check whether pre-baked part artifacts already exist and match current Markdown contentHash."""
     if not manifest_path.exists():
@@ -79,7 +80,7 @@ def can_resume_article(
             return False
         if require_llm and ent.get("preprocessedBy") != "llm":
             return False
-        if ent.get("preprocessingVersion") != expected_pp_version:
+        if expected_pp_version is not None and ent.get("preprocessingVersion") != expected_pp_version:
             return False
         for p in ent.get("parts", []):
             for key in ("audioUrl", "seekIndexUrl", "timestampsUrl"):
@@ -155,7 +156,11 @@ def process_article(
             cue_seq += 1
             methods_used.add(method)
             voice = "Anh Khôi" if blk.speaker == "male_host" else "Mai Anh"
-            ctype = "heading" if blk.role == "heading" else ("callout" if blk.role.startswith("callout") else "body")
+            ctype = (
+                "toc"
+                if blk.is_toc
+                else ("heading" if blk.role == "heading" else ("callout" if blk.role.startswith("callout") else "body"))
+            )
             specs.append(
                 UtteranceSpec(
                     cue_id=f"cue-{cue_seq:04d}",
@@ -166,6 +171,7 @@ def process_article(
                     raw_text=blk.raw_text,
                     tts_text=tts_txt,
                     preprocessed_by=method,
+                    toc_depth=blk.toc_depth,
                 )
             )
         part_utterances[part.part_index] = specs
@@ -198,7 +204,13 @@ def process_article(
 
         with tempfile.TemporaryDirectory(prefix="stitch_") as tmp:
             stitched_wav = Path(tmp) / f"{part_stem}.wav"
-            stitched_segments, total_part_ms = stitch_part_audio(raw_audio_rows, stitched_wav)
+            toc_depths = {s.cue_id: s.toc_depth for s in specs if s.toc_depth is not None}
+            stitched_segments, total_part_ms = stitch_part_audio(
+                raw_audio_rows,
+                stitched_wav,
+                toc_depths=toc_depths,
+                toc_rate=1.20,
+            )
 
             # Stage B: Forced Alignment (CUDA VRAM cleared before MMS_FA loads)
             cues: list[TimestampCue] = []
@@ -271,7 +283,7 @@ def process_article(
         total_duration_ms=total_article_ms,
         parts=part_metas,
         preprocessed_by=article_pp,
-        preprocessing_version=PROMPT_VERSION,
+        preprocessing_version=PIPELINE_VERSION,
     )
     update_audio_manifest(manifest_path, resolved_base, bitrate_kbps, entry)
     return entry

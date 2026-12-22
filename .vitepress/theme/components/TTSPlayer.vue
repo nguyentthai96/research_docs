@@ -200,7 +200,12 @@ const progressLabel = computed(() => {
     if (activeCue.value?.type === 'intro_dialogue' || activeCue.value?.blockId === null) {
       return '🎙️ Giới thiệu Podcast (2 giọng · Anh Khôi & Mai Anh)';
     }
-    const spLabel = activeCue.value?.speaker === 'male_host' ? 'Nam · Heading/Tóm tắt' : 'Nữ · Nội dung';
+    const spLabel =
+      activeCue.value?.type === 'toc'
+        ? '📑 Mục Lục (lướt nhanh)'
+        : activeCue.value?.speaker === 'male_host'
+          ? 'Nam · Heading/Tóm tắt'
+          : 'Nữ · Nội dung';
     return `🎧 ${spLabel} (${formatClock(audioCurrentTime.value)} / ${formatClock(audioDuration.value)})`;
   }
   if (state.value === 'idle') return '🔊 Nhấn Play để nghe bài viết';

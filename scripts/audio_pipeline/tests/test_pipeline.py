@@ -60,11 +60,14 @@ def test_intro_dialogue_fallback_structure(tmp_path: Path) -> None:
         cache_dir=tmp_path,
         use_llm=False,
     )
-    title, h, blocks = parse_markdown_file(REPO_ROOT / "guides" / "rag_kag_evaluation_guide.md")
+    title, h, blocks = parse_markdown_file(REPO_ROOT / "guides" / "tts-research" / "vietnamese-tts-research.md")
     turns = generate_intro_dialogue(title, blocks, h, cfg, g)
-    assert len(turns) == 3
+    assert len(turns) == 4
     assert turns[0].speaker == "male_host"
     assert turns[1].speaker == "female_narrator"
+    assert turns[2].speaker == "male_host"
+    assert turns[3].speaker == "female_narrator"
+    assert "mười ba mục chính" in turns[1].tts_text.lower()
 
 
 def test_ogg_opus_seek_index_granule_parsing(tmp_path: Path) -> None:
@@ -183,3 +186,61 @@ def test_sanitizer_strips_icons_edge_hacks_digits_and_acronyms() -> None:
 
     # Hyphenated display tokens split cleanly for MMS_FA scoring
     assert strip_markup_words("2.5 <en>Vietnamese-Specific</en>") == ["2.5", "Vietnamese", "Specific"]
+
+
+def test_toc_ast_hierarchy_and_outline_extraction() -> None:
+    from audio_pipeline.markdown_ast import extract_article_outline
+
+    _, _, blocks = parse_markdown_file(REPO_ROOT / "guides" / "tts-research" / "vietnamese-tts-research.md")
+    section_count, titles, has_toc = extract_article_outline(blocks)
+    assert section_count == 13
+    assert len(titles) == 13
+    assert has_toc is True
+    assert all("mục lục" not in t.lower() for t in titles)
+
+    toc_blocks = [b for b in blocks if b.is_toc]
+    assert len(toc_blocks) == 17
+    parent_blocks = [b for b in toc_blocks if b.toc_depth == 0]
+    sub_blocks = [b for b in toc_blocks if b.toc_depth == 1]
+    assert len(parent_blocks) == 12
+    assert len(sub_blocks) == 5
+    # Verify deterministic DOM blockId parity stays unchanged
+    assert toc_blocks[0].block_id == "b-0005-507ca4"
+
+
+def test_toc_audio_stitcher_speedup_and_hierarchical_pauses(tmp_path: Path) -> None:
+    from audio_pipeline.audio_stitcher import pause_ms_between, stitch_part_audio
+
+    assert pause_ms_between("heading", "male_host", "toc", "female_narrator", next_toc_depth=0) == 220
+    assert pause_ms_between("toc", "female_narrator", "toc", "female_narrator", next_toc_depth=1) == 85
+    assert pause_ms_between("toc", "female_narrator", "toc", "female_narrator", next_toc_depth=0) == 210
+    assert pause_ms_between("toc", "female_narrator", "heading", "male_host") == 650
+
+    sr = 48_000
+    t = np.linspace(0, 1.0, sr, endpoint=False, dtype=np.float32)
+    # 200ms leading silence + 1.0s tone + 250ms trailing silence
+    pad_l = np.zeros(int(0.20 * sr), dtype=np.float32)
+    tone = 0.25 * np.sin(2.0 * np.pi * 220.0 * t).astype(np.float32)
+    pad_r = np.zeros(int(0.25 * sr), dtype=np.float32)
+    raw = np.concatenate([pad_l, tone, pad_r])
+
+    segs, total_ms = stitch_part_audio(
+        [
+            ("cue-0001", "b-1", "heading", "male_host", "Anh Khôi", "Mục Lục", "Mục Lục", raw),
+            ("cue-0002", "b-2", "toc", "female_narrator", "Mai Anh", "2. Ma trận", "2. Ma trận", raw),
+            ("cue-0003", "b-3", "toc", "female_narrator", "Mai Anh", "2.1 Cloud", "2.1 Cloud", raw),
+            ("cue-0004", "b-4", "toc", "female_narrator", "Mai Anh", "3. Tradeoff", "3. Tradeoff", raw),
+        ],
+        tmp_path / "out.wav",
+        toc_depths={"cue-0002": 0, "cue-0003": 1, "cue-0004": 0},
+        toc_rate=1.20,
+    )
+    assert len(segs) == 4
+    # Exact hierarchical pauses between TOC cues
+    assert segs[1].start_ms - segs[0].end_ms == 220
+    assert segs[2].start_ms - segs[1].end_ms == 85
+    assert segs[3].start_ms - segs[2].end_ms == 210
+    # 1.0s active speech / 1.20 + ~44ms pad ~= 877ms (vs ~1450ms raw)
+    toc_dur = segs[1].end_ms - segs[1].start_ms
+    assert 780 <= toc_dur <= 980
+    assert total_ms > 0

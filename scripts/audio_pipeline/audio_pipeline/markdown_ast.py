@@ -15,6 +15,7 @@ from typing import Optional
 from markdown_it import MarkdownIt
 
 from .models import ArticleBlock, BlockRole, PartPlan, SpeakerRole
+from .sanitizer import strip_decorative_symbols
 
 WORDS_PER_MINUTE = 155.0
 MAX_PART_MINUTES = 28.0  # Reserve ~2m headroom under 30m cap for intro dialogue & pauses
@@ -26,6 +27,8 @@ RE_SUMMARY_KEYWORDS = re.compile(
     r"^(tóm tắt|abstract|tổng quan|overview|phạm vi|kết luận|executive summary|key takeaways)\b",
     re.IGNORECASE,
 )
+RE_TOC_HEADING = re.compile(r"^(?:mục\s+lục|table\s+of\s+contents)\b", re.IGNORECASE)
+RE_TOC_SUBNUMBER = re.compile(r"^\d+\.\d+(?:\.\d+)*\b")
 RE_URL = re.compile(r"https?://\S+")
 RE_MD_LINK = re.compile(r"\[([^\]]+)\]\([^)]+\)")
 RE_INLINE_CODE = re.compile(r"`([^`]+)`")
@@ -158,6 +161,8 @@ def parse_markdown_file(md_path: Path) -> tuple[str, str, list[ArticleBlock]]:
     current_h2: Optional[str] = None
     current_h3: Optional[str] = None
     after_summary_heading = False
+    in_toc_section = False
+    list_stack: list[str] = []
     blockquote_depth = 0
     active_bq_callout: Optional[str] = None
     idx = 0
@@ -167,6 +172,16 @@ def parse_markdown_file(md_path: Path) -> tuple[str, str, list[ArticleBlock]]:
         tok = tokens[t_i]
 
         if tok.type in ("fence", "code_block", "html_block"):
+            t_i += 1
+            continue
+
+        if tok.type in ("bullet_list_open", "ordered_list_open"):
+            list_stack.append(tok.type)
+            t_i += 1
+            continue
+        if tok.type in ("bullet_list_close", "ordered_list_close"):
+            if list_stack:
+                list_stack.pop()
             t_i += 1
             continue
 
@@ -190,9 +205,13 @@ def parse_markdown_file(md_path: Path) -> tuple[str, str, list[ArticleBlock]]:
             if level == 1 and not fm_title:
                 article_title = text
             slug = slugify_heading(text)
-            if level == 2:
+            heading_core = re.sub(r"^[^\wÀ-ỹ]+", "", strip_decorative_symbols(text), flags=re.UNICODE).strip()
+            if level == 1:
+                in_toc_section = False
+            elif level == 2:
                 current_h2 = slug
                 current_h3 = None
+                in_toc_section = bool(RE_TOC_HEADING.match(heading_core))
             elif level == 3:
                 current_h3 = slug
             after_summary_heading = bool(RE_SUMMARY_KEYWORDS.match(re.sub(r"^\d+(?:\.\d+)*\.?\s*", "", text)))
@@ -243,7 +262,14 @@ def parse_markdown_file(md_path: Path) -> tuple[str, str, list[ArticleBlock]]:
 
             idx += 1
             b_type = "callout" if callout_kind else "p"
-            role, speaker = _assign_role_and_speaker(b_type, text, callout_kind, after_summary_heading)
+            is_toc_item = in_toc_section and bool(list_stack) and not callout_kind
+            if is_toc_item:
+                toc_depth = 1 if (len(list_stack) >= 2 or RE_TOC_SUBNUMBER.match(text)) else 0
+                role: BlockRole = "body"
+                speaker: SpeakerRole = "female_narrator"
+            else:
+                toc_depth = None
+                role, speaker = _assign_role_and_speaker(b_type, text, callout_kind, after_summary_heading)
             after_summary_heading = False
             blocks.append(
                 ArticleBlock(
@@ -256,6 +282,8 @@ def parse_markdown_file(md_path: Path) -> tuple[str, str, list[ArticleBlock]]:
                     h3_slug=current_h3,
                     callout_kind=callout_kind,
                     estimated_words=len(text.split()),
+                    is_toc=is_toc_item,
+                    toc_depth=toc_depth,
                 )
             )
             continue
@@ -302,6 +330,30 @@ def parse_markdown_file(md_path: Path) -> tuple[str, str, list[ArticleBlock]]:
         t_i += 1
 
     return article_title, content_hash, blocks
+
+
+def is_toc_heading_text(text: str) -> bool:
+    """Return True when a heading title represents a Table of Contents section."""
+    heading_core = re.sub(r"^[^\wÀ-ỹ]+", "", strip_decorative_symbols(text), flags=re.UNICODE).strip()
+    return bool(RE_TOC_HEADING.match(heading_core))
+
+
+def extract_article_outline(blocks: list[ArticleBlock]) -> tuple[int, list[str], bool]:
+    """Return `(section_count, clean_section_titles, has_toc_section)` excluding Mục Lục."""
+    has_toc = any(b.is_toc or (b.block_type == "h2" and is_toc_heading_text(b.raw_text)) for b in blocks)
+    h2_titles = [
+        strip_decorative_symbols(b.raw_text)
+        for b in blocks
+        if b.block_type == "h2" and not is_toc_heading_text(b.raw_text)
+    ]
+    if not h2_titles:
+        h2_titles = [
+            strip_decorative_symbols(b.raw_text)
+            for b in blocks
+            if b.block_type == "h3" and not is_toc_heading_text(b.raw_text)
+        ]
+    h2_titles = [t for t in h2_titles if t]
+    return len(h2_titles), h2_titles, has_toc
 
 
 def split_blocks_into_parts(

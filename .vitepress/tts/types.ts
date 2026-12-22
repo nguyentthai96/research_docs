@@ -132,7 +132,7 @@ export interface AlignedWord {
   score?: number;
 }
 
-export type CueType = 'intro_dialogue' | 'heading' | 'callout' | 'body';
+export type CueType = 'intro_dialogue' | 'heading' | 'callout' | 'toc' | 'body';
 export type SpeakerRole = 'male_host' | 'female_narrator';
 
 export interface TimestampCue {
