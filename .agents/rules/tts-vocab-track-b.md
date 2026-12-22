@@ -55,6 +55,10 @@ description: "Persistent Track B user preferences for the EN-US Technical Vocabu
   - Lưu tại `.cache/audio_pipeline/vocab/`. Khi proxy LLM lỗi/offline, fallback sang AST/glossary **KHÔNG** được ghi đè vào slot cache của LLM.
 - **Quy tắc đặt Part (`<= 30m`)**:
   - Gắn vào cuối `parts[-1]` nếu `(parts[-1].estimated_minutes * 1.20) + ((6 + 13 * N) / 60.0) <= 28.5`; ngược lại tách **Part cuối chuyên biệt** (`hasIntroDialogue=false`, `hasVocabGlossary=true`).
+- **Chuẩn chọn tập từ vựng (`10–25` mục/bài)**:
+  - Co giãn theo số từ sạch của bài (bỏ `Mục lục`, `References/Tài liệu tham khảo/Nguồn/Appendix`, nhiễu MathML): `<1,000` từ → `10–15` mục; `1,000–3,000` từ → `15–20` mục; `>3,000` từ → `20–25` mục. Cấm lấy từ chung chung/tên biến code; gộp số ít/nhiều và gộp cặp `ACRONYM (Full Expansion)`.
+- **Chuẩn thực thi CLI**:
+  - Chạy từ `scripts/audio_pipeline` bằng `HF_HUB_OFFLINE=1 .venv/bin/python -m audio_pipeline.cli ...` (package không có `__main__.py`).
 
 ## 5. Anti-Patterns (Cấm vi phạm)
 
@@ -66,6 +70,7 @@ description: "Persistent Track B user preferences for the EN-US Technical Vocabu
 
 ## 6. Tài liệu Tham chiếu
 
+- Skill hướng dẫn quy trình chi tiết: `.agents/skills/tts-vocab-appendix/SKILL.md`
 - Đặc tả & thiết kế OpenSpec: `docs/tts-english-vocab-appendix/{proposal.md,design.md,tasks.md}`
 - Báo cáo kiểm định & benchmark: `docs/tts-english-vocab-appendix/{validation_and_handoff.md,empirical_voice_benchmark.md}`
 - Cấu hình mẫu: `.env.example`
