@@ -1,0 +1,2639 @@
+{
+  "schemaVersion": "2.1",
+  "partIndex": 0,
+  "durationMs": 157090,
+  "cues": [
+    {
+      "cueId": "cue-0001",
+      "blockId": null,
+      "type": "intro_dialogue",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 0,
+      "endMs": 5020,
+      "textPreview": "Chào các bạn, mình là Anh Khôi, cùng Mai Anh giới thiệu podcast Cẩm Nang và Hướng Dẫn Kỹ Thuật Thực Chiến."
+    },
+    {
+      "cueId": "cue-0002",
+      "blockId": null,
+      "type": "intro_dialogue",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 5570,
+      "endMs": 11930,
+      "textPreview": "Chào Anh Khôi. Bài viết gồm tám mục chính, mở đầu bằng bản đồ phân nhóm và cẩm nang cho Senior, Technical Lead."
+    },
+    {
+      "cueId": "cue-0003",
+      "blockId": null,
+      "type": "intro_dialogue",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 12480,
+      "endMs": 18950,
+      "textPreview": "Tiếp theo là mảng mở rộng hệ thống, thời gian thực Web RTC, cùng nhóm cơ sở dữ liệu, ORM, RAG và nghiên cứu A I."
+    },
+    {
+      "cueId": "cue-0004",
+      "blockId": null,
+      "type": "intro_dialogue",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 19500,
+      "endMs": 26350,
+      "textPreview": "Khép lại là chuyển đổi số doanh nghiệp với Reverse Engineering A I, hướng tới hệ thống hàng triệu người dùng. Cùng bắt đ..."
+    },
+    {
+      "cueId": "cue-0005",
+      "blockId": "b-0001-dc7464",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 27200,
+      "endMs": 30640,
+      "textPreview": "🧭 Cẩm Nang & Hướng Dẫn Kỹ Thuật Thực Chiến (Engineering Guides)",
+      "words": [
+        {
+          "text": "Cẩm",
+          "startMs": 27220,
+          "endMs": 27320,
+          "score": 0.189
+        },
+        {
+          "text": "Nang",
+          "startMs": 27401,
+          "endMs": 27622,
+          "score": 0.954
+        },
+        {
+          "text": "và",
+          "startMs": 27682,
+          "endMs": 27763,
+          "score": 0.992
+        },
+        {
+          "text": "Hướng",
+          "startMs": 27823,
+          "endMs": 28004,
+          "score": 0.984
+        },
+        {
+          "text": "Dẫn",
+          "startMs": 28044,
+          "endMs": 28165,
+          "score": 0.8
+        },
+        {
+          "text": "Kỹ",
+          "startMs": 28246,
+          "endMs": 28306,
+          "score": 0.793
+        },
+        {
+          "text": "Thuật",
+          "startMs": 28366,
+          "endMs": 28507,
+          "score": 0.939
+        },
+        {
+          "text": "Thực",
+          "startMs": 28547,
+          "endMs": 28708,
+          "score": 0.744
+        },
+        {
+          "text": "Chiến",
+          "startMs": 28749,
+          "endMs": 28930,
+          "score": 0.584
+        },
+        {
+          "text": "Engineering",
+          "startMs": 29272,
+          "endMs": 29915,
+          "score": 0.668
+        },
+        {
+          "text": "Guides",
+          "startMs": 29976,
+          "endMs": 30298,
+          "score": 0.394
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0006",
+      "blockId": "b-0002-6845f7",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 31290,
+      "endMs": 38490,
+      "textPreview": "Tổng hợp các hướng dẫn chuyên sâu, cẩm nang kiến trúc hệ thống và quy trình kỹ thuật từ nền tảng đến quy mô hàng triệu n...",
+      "words": [
+        {
+          "text": "Tổng",
+          "startMs": 31330,
+          "endMs": 31490,
+          "score": 0.984
+        },
+        {
+          "text": "hợp",
+          "startMs": 31530,
+          "endMs": 31691,
+          "score": 0.998
+        },
+        {
+          "text": "các",
+          "startMs": 31731,
+          "endMs": 31851,
+          "score": 0.993
+        },
+        {
+          "text": "hướng",
+          "startMs": 31891,
+          "endMs": 32072,
+          "score": 0.962
+        },
+        {
+          "text": "dẫn",
+          "startMs": 32112,
+          "endMs": 32272,
+          "score": 0.654
+        },
+        {
+          "text": "chuyên",
+          "startMs": 32413,
+          "endMs": 32633,
+          "score": 0.949
+        },
+        {
+          "text": "sâu",
+          "startMs": 32734,
+          "endMs": 32914,
+          "score": 0.701
+        },
+        {
+          "text": "cẩm",
+          "startMs": 33476,
+          "endMs": 33616,
+          "score": 0.383
+        },
+        {
+          "text": "nang",
+          "startMs": 33696,
+          "endMs": 33877,
+          "score": 0.87
+        },
+        {
+          "text": "kiến",
+          "startMs": 33937,
+          "endMs": 34077,
+          "score": 0.802
+        },
+        {
+          "text": "trúc",
+          "startMs": 34117,
+          "endMs": 34278,
+          "score": 0.396
+        },
+        {
+          "text": "hệ",
+          "startMs": 34318,
+          "endMs": 34418,
+          "score": 0.507
+        },
+        {
+          "text": "thống",
+          "startMs": 34539,
+          "endMs": 34759,
+          "score": 0.932
+        },
+        {
+          "text": "và",
+          "startMs": 35000,
+          "endMs": 35080,
+          "score": 0.999
+        },
+        {
+          "text": "quy",
+          "startMs": 35160,
+          "endMs": 35261,
+          "score": 0.993
+        },
+        {
+          "text": "trình",
+          "startMs": 35321,
+          "endMs": 35501,
+          "score": 0.449
+        },
+        {
+          "text": "kỹ",
+          "startMs": 35561,
+          "endMs": 35662,
+          "score": 0.416
+        },
+        {
+          "text": "thuật",
+          "startMs": 35782,
+          "endMs": 35983,
+          "score": 0.924
+        },
+        {
+          "text": "từ",
+          "startMs": 36043,
+          "endMs": 36123,
+          "score": 0.993
+        },
+        {
+          "text": "nền",
+          "startMs": 36183,
+          "endMs": 36364,
+          "score": 0.872
+        },
+        {
+          "text": "tảng",
+          "startMs": 36444,
+          "endMs": 36644,
+          "score": 0.897
+        },
+        {
+          "text": "đến",
+          "startMs": 36765,
+          "endMs": 36905,
+          "score": 0.967
+        },
+        {
+          "text": "quy",
+          "startMs": 37025,
+          "endMs": 37146,
+          "score": 0.988
+        },
+        {
+          "text": "mô",
+          "startMs": 37206,
+          "endMs": 37306,
+          "score": 0.959
+        },
+        {
+          "text": "hàng",
+          "startMs": 37427,
+          "endMs": 37627,
+          "score": 0.933
+        },
+        {
+          "text": "triệu",
+          "startMs": 37687,
+          "endMs": 37868,
+          "score": 0.583
+        },
+        {
+          "text": "người",
+          "startMs": 37928,
+          "endMs": 38088,
+          "score": 0.965
+        },
+        {
+          "text": "dùng",
+          "startMs": 38128,
+          "endMs": 38329,
+          "score": 0.771
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0007",
+      "blockId": "b-0003-12dfde",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 39140,
+      "endMs": 40420,
+      "textPreview": "🗺️ Bản Đồ Phân Nhóm Guides",
+      "words": [
+        {
+          "text": "Bản",
+          "startMs": 39140,
+          "endMs": 39241,
+          "score": 0.403
+        },
+        {
+          "text": "Đồ",
+          "startMs": 39261,
+          "endMs": 39363,
+          "score": 0.947
+        },
+        {
+          "text": "Phân",
+          "startMs": 39485,
+          "endMs": 39627,
+          "score": 0.882
+        },
+        {
+          "text": "Nhóm",
+          "startMs": 39668,
+          "endMs": 39830,
+          "score": 0.651
+        },
+        {
+          "text": "Guides",
+          "startMs": 39912,
+          "endMs": 40135,
+          "score": 0.344
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0008",
+      "blockId": "b-0004-c75e70",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 41170,
+      "endMs": 44530,
+      "textPreview": "0. 🎓 Cẩm Nang Ôn Tập Tổng Hợp (Senior / Technical Lead)",
+      "words": [
+        {
+          "text": "Cẩm",
+          "startMs": 41532,
+          "endMs": 41672,
+          "score": 0.535
+        },
+        {
+          "text": "Nang",
+          "startMs": 41733,
+          "endMs": 41914,
+          "score": 0.926
+        },
+        {
+          "text": "Ôn",
+          "startMs": 41974,
+          "endMs": 42055,
+          "score": 0.809
+        },
+        {
+          "text": "Tập",
+          "startMs": 42095,
+          "endMs": 42216,
+          "score": 0.805
+        },
+        {
+          "text": "Tổng",
+          "startMs": 42276,
+          "endMs": 42457,
+          "score": 0.915
+        },
+        {
+          "text": "Hợp",
+          "startMs": 42497,
+          "endMs": 42658,
+          "score": 0.773
+        },
+        {
+          "text": "Senior",
+          "startMs": 42819,
+          "endMs": 43423,
+          "score": 0.256
+        },
+        {
+          "text": "Technical",
+          "startMs": 43483,
+          "endMs": 43946,
+          "score": 0.512
+        },
+        {
+          "text": "Lead",
+          "startMs": 44027,
+          "endMs": 44187,
+          "score": 0.256
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0009",
+      "blockId": "b-0005-92fbd3",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 45180,
+      "endMs": 49420,
+      "textPreview": "Bảng so sánh gồm 1 dòng về Tài Liệu, Trọng Tâm Kiến Trúc, Cấp Độ, Liên Kết.",
+      "words": [
+        {
+          "text": "Bảng",
+          "startMs": 45260,
+          "endMs": 45461,
+          "score": 0.782
+        },
+        {
+          "text": "so",
+          "startMs": 45541,
+          "endMs": 45622,
+          "score": 0.792
+        },
+        {
+          "text": "sánh",
+          "startMs": 45722,
+          "endMs": 45923,
+          "score": 0.833
+        },
+        {
+          "text": "gồm",
+          "startMs": 46044,
+          "endMs": 46245,
+          "score": 0.356
+        },
+        {
+          "text": "dòng",
+          "startMs": 46425,
+          "endMs": 46606,
+          "score": 0.748
+        },
+        {
+          "text": "về",
+          "startMs": 46667,
+          "endMs": 46727,
+          "score": 0.988
+        },
+        {
+          "text": "Tài",
+          "startMs": 46827,
+          "endMs": 46988,
+          "score": 0.674
+        },
+        {
+          "text": "Liệu",
+          "startMs": 47048,
+          "endMs": 47249,
+          "score": 0.941
+        },
+        {
+          "text": "Trọng",
+          "startMs": 47390,
+          "endMs": 47591,
+          "score": 0.686
+        },
+        {
+          "text": "Tâm",
+          "startMs": 47631,
+          "endMs": 47752,
+          "score": 0.671
+        },
+        {
+          "text": "Kiến",
+          "startMs": 47852,
+          "endMs": 48013,
+          "score": 0.936
+        },
+        {
+          "text": "Trúc",
+          "startMs": 48073,
+          "endMs": 48254,
+          "score": 0.468
+        },
+        {
+          "text": "Cấp",
+          "startMs": 48435,
+          "endMs": 48555,
+          "score": 0.678
+        },
+        {
+          "text": "Độ",
+          "startMs": 48636,
+          "endMs": 48716,
+          "score": 0.652
+        },
+        {
+          "text": "Liên",
+          "startMs": 48897,
+          "endMs": 49058,
+          "score": 0.995
+        },
+        {
+          "text": "Kết",
+          "startMs": 49118,
+          "endMs": 49319,
+          "score": 0.997
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0010",
+      "blockId": "b-0006-61d33f",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 50070,
+      "endMs": 52870,
+      "textPreview": "1. 🚀 System Engineering & Scaling",
+      "words": [
+        {
+          "text": "System",
+          "startMs": 50593,
+          "endMs": 50956,
+          "score": 0.667
+        },
+        {
+          "text": "Engineering",
+          "startMs": 51137,
+          "endMs": 51802,
+          "score": 0.868
+        },
+        {
+          "text": "và",
+          "startMs": 51903,
+          "endMs": 52003,
+          "score": 0.719
+        },
+        {
+          "text": "Scaling",
+          "startMs": 52104,
+          "endMs": 52547,
+          "score": 0.675
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0011",
+      "blockId": "b-0007-7cc8d5",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 53520,
+      "endMs": 58960,
+      "textPreview": "Các tài liệu nghiên cứu và cẩm nang thực chiến về hiệu năng, đo lường độ trễ và mở rộng hệ thống:",
+      "words": [
+        {
+          "text": "Các",
+          "startMs": 53600,
+          "endMs": 53720,
+          "score": 0.998
+        },
+        {
+          "text": "tài",
+          "startMs": 53760,
+          "endMs": 53881,
+          "score": 0.939
+        },
+        {
+          "text": "liệu",
+          "startMs": 53921,
+          "endMs": 54041,
+          "score": 0.594
+        },
+        {
+          "text": "nghiên",
+          "startMs": 54142,
+          "endMs": 54302,
+          "score": 0.686
+        },
+        {
+          "text": "cứu",
+          "startMs": 54363,
+          "endMs": 54543,
+          "score": 0.349
+        },
+        {
+          "text": "và",
+          "startMs": 54644,
+          "endMs": 54724,
+          "score": 0.993
+        },
+        {
+          "text": "cẩm",
+          "startMs": 54844,
+          "endMs": 54965,
+          "score": 0.979
+        },
+        {
+          "text": "nang",
+          "startMs": 55045,
+          "endMs": 55246,
+          "score": 0.914
+        },
+        {
+          "text": "thực",
+          "startMs": 55286,
+          "endMs": 55427,
+          "score": 0.568
+        },
+        {
+          "text": "chiến",
+          "startMs": 55467,
+          "endMs": 55647,
+          "score": 0.926
+        },
+        {
+          "text": "về",
+          "startMs": 55768,
+          "endMs": 55848,
+          "score": 0.973
+        },
+        {
+          "text": "hiệu",
+          "startMs": 55928,
+          "endMs": 56069,
+          "score": 0.75
+        },
+        {
+          "text": "năng",
+          "startMs": 56189,
+          "endMs": 56390,
+          "score": 0.935
+        },
+        {
+          "text": "đo",
+          "startMs": 56771,
+          "endMs": 56872,
+          "score": 0.999
+        },
+        {
+          "text": "lường",
+          "startMs": 56952,
+          "endMs": 57153,
+          "score": 0.987
+        },
+        {
+          "text": "độ",
+          "startMs": 57193,
+          "endMs": 57293,
+          "score": 0.782
+        },
+        {
+          "text": "trễ",
+          "startMs": 57394,
+          "endMs": 57534,
+          "score": 0.334
+        },
+        {
+          "text": "và",
+          "startMs": 57695,
+          "endMs": 57775,
+          "score": 0.936
+        },
+        {
+          "text": "mở",
+          "startMs": 57876,
+          "endMs": 57976,
+          "score": 0.526
+        },
+        {
+          "text": "rộng",
+          "startMs": 58096,
+          "endMs": 58297,
+          "score": 0.515
+        },
+        {
+          "text": "hệ",
+          "startMs": 58337,
+          "endMs": 58418,
+          "score": 0.984
+        },
+        {
+          "text": "thống",
+          "startMs": 58518,
+          "endMs": 58739,
+          "score": 0.887
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0012",
+      "blockId": "b-0008-33d63d",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 59410,
+      "endMs": 63970,
+      "textPreview": "Bảng so sánh gồm 3 dòng về Tài Liệu, Trọng Tâm Kiến Trúc, Cấp Độ, Liên Kết.",
+      "words": [
+        {
+          "text": "Bảng",
+          "startMs": 59510,
+          "endMs": 59711,
+          "score": 0.814
+        },
+        {
+          "text": "so",
+          "startMs": 59771,
+          "endMs": 59872,
+          "score": 0.799
+        },
+        {
+          "text": "sánh",
+          "startMs": 60012,
+          "endMs": 60213,
+          "score": 0.836
+        },
+        {
+          "text": "gồm",
+          "startMs": 60354,
+          "endMs": 60534,
+          "score": 0.919
+        },
+        {
+          "text": "dòng",
+          "startMs": 60836,
+          "endMs": 61037,
+          "score": 0.769
+        },
+        {
+          "text": "về",
+          "startMs": 61137,
+          "endMs": 61217,
+          "score": 0.998
+        },
+        {
+          "text": "Tài",
+          "startMs": 61318,
+          "endMs": 61479,
+          "score": 0.692
+        },
+        {
+          "text": "Liệu",
+          "startMs": 61539,
+          "endMs": 61720,
+          "score": 0.91
+        },
+        {
+          "text": "Trọng",
+          "startMs": 61961,
+          "endMs": 62162,
+          "score": 0.655
+        },
+        {
+          "text": "Tâm",
+          "startMs": 62222,
+          "endMs": 62362,
+          "score": 0.986
+        },
+        {
+          "text": "Kiến",
+          "startMs": 62463,
+          "endMs": 62644,
+          "score": 0.916
+        },
+        {
+          "text": "Trúc",
+          "startMs": 62704,
+          "endMs": 62865,
+          "score": 0.547
+        },
+        {
+          "text": "Cấp",
+          "startMs": 62945,
+          "endMs": 63086,
+          "score": 0.71
+        },
+        {
+          "text": "Độ",
+          "startMs": 63146,
+          "endMs": 63246,
+          "score": 0.998
+        },
+        {
+          "text": "Liên",
+          "startMs": 63427,
+          "endMs": 63608,
+          "score": 0.981
+        },
+        {
+          "text": "Kết",
+          "startMs": 63668,
+          "endMs": 63829,
+          "score": 0.669
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0013",
+      "blockId": "b-0009-6f4905",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 64620,
+      "endMs": 67740,
+      "textPreview": "2. ⚡ Realtime Architecture & WebRTC",
+      "words": [
+        {
+          "text": "Realtime",
+          "startMs": 65123,
+          "endMs": 65626,
+          "score": 0.501
+        },
+        {
+          "text": "Architecture",
+          "startMs": 65626,
+          "endMs": 66149,
+          "score": 0.414
+        },
+        {
+          "text": "và",
+          "startMs": 66330,
+          "endMs": 66431,
+          "score": 0.971
+        },
+        {
+          "text": "Web",
+          "startMs": 66552,
+          "endMs": 66693,
+          "score": 0.46
+        },
+        {
+          "text": "R",
+          "startMs": 66914,
+          "endMs": 66934,
+          "score": 0.681
+        },
+        {
+          "text": "T",
+          "startMs": 66975,
+          "endMs": 66995,
+          "score": 0.094
+        },
+        {
+          "text": "C",
+          "startMs": 67176,
+          "endMs": 67196,
+          "score": 0.638
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0014",
+      "blockId": "b-0010-25b113",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 68390,
+      "endMs": 73750,
+      "textPreview": "Hạ tầng truyền thông âm thanh/hình ảnh thời gian thực, vượt tường lửa mạng và đồng bộ trạng thái phân tán:",
+      "words": [
+        {
+          "text": "Hạ",
+          "startMs": 68470,
+          "endMs": 68550,
+          "score": 0.989
+        },
+        {
+          "text": "tầng",
+          "startMs": 68630,
+          "endMs": 68791,
+          "score": 0.83
+        },
+        {
+          "text": "truyền",
+          "startMs": 68811,
+          "endMs": 68992,
+          "score": 0.632
+        },
+        {
+          "text": "thông",
+          "startMs": 69052,
+          "endMs": 69233,
+          "score": 0.943
+        },
+        {
+          "text": "âm",
+          "startMs": 69313,
+          "endMs": 69393,
+          "score": 0.5
+        },
+        {
+          "text": "thanh",
+          "startMs": 69474,
+          "endMs": 69694,
+          "score": 0.791
+        },
+        {
+          "text": "hình",
+          "startMs": 69935,
+          "endMs": 70096,
+          "score": 0.826
+        },
+        {
+          "text": "ảnh",
+          "startMs": 70156,
+          "endMs": 70277,
+          "score": 0.961
+        },
+        {
+          "text": "thời",
+          "startMs": 70337,
+          "endMs": 70497,
+          "score": 0.988
+        },
+        {
+          "text": "gian",
+          "startMs": 70538,
+          "endMs": 70698,
+          "score": 0.531
+        },
+        {
+          "text": "thực",
+          "startMs": 70758,
+          "endMs": 70959,
+          "score": 0.987
+        },
+        {
+          "text": "vượt",
+          "startMs": 71200,
+          "endMs": 71341,
+          "score": 0.459
+        },
+        {
+          "text": "tường",
+          "startMs": 71361,
+          "endMs": 71541,
+          "score": 0.96
+        },
+        {
+          "text": "lửa",
+          "startMs": 71561,
+          "endMs": 71722,
+          "score": 0.998
+        },
+        {
+          "text": "mạng",
+          "startMs": 71822,
+          "endMs": 72043,
+          "score": 0.876
+        },
+        {
+          "text": "và",
+          "startMs": 72083,
+          "endMs": 72144,
+          "score": 1.0
+        },
+        {
+          "text": "đồng",
+          "startMs": 72204,
+          "endMs": 72364,
+          "score": 0.809
+        },
+        {
+          "text": "bộ",
+          "startMs": 72384,
+          "endMs": 72465,
+          "score": 0.999
+        },
+        {
+          "text": "trạng",
+          "startMs": 72605,
+          "endMs": 72786,
+          "score": 0.504
+        },
+        {
+          "text": "thái",
+          "startMs": 72826,
+          "endMs": 73007,
+          "score": 0.752
+        },
+        {
+          "text": "phân",
+          "startMs": 73107,
+          "endMs": 73288,
+          "score": 0.92
+        },
+        {
+          "text": "tán",
+          "startMs": 73368,
+          "endMs": 73569,
+          "score": 0.999
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0015",
+      "blockId": "b-0011-1873fc",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 74200,
+      "endMs": 78760,
+      "textPreview": "Bảng so sánh gồm 4 dòng về Tài Liệu, Trọng Tâm Kiến Trúc, Cấp Độ, Liên Kết.",
+      "words": [
+        {
+          "text": "Bảng",
+          "startMs": 74260,
+          "endMs": 74461,
+          "score": 0.658
+        },
+        {
+          "text": "so",
+          "startMs": 74521,
+          "endMs": 74621,
+          "score": 0.779
+        },
+        {
+          "text": "sánh",
+          "startMs": 74722,
+          "endMs": 74923,
+          "score": 0.817
+        },
+        {
+          "text": "gồm",
+          "startMs": 75003,
+          "endMs": 75144,
+          "score": 0.122
+        },
+        {
+          "text": "dòng",
+          "startMs": 75545,
+          "endMs": 75726,
+          "score": 0.732
+        },
+        {
+          "text": "về",
+          "startMs": 75766,
+          "endMs": 75847,
+          "score": 0.991
+        },
+        {
+          "text": "Tài",
+          "startMs": 75947,
+          "endMs": 76108,
+          "score": 0.95
+        },
+        {
+          "text": "Liệu",
+          "startMs": 76148,
+          "endMs": 76349,
+          "score": 0.647
+        },
+        {
+          "text": "Trọng",
+          "startMs": 76530,
+          "endMs": 76731,
+          "score": 0.854
+        },
+        {
+          "text": "Tâm",
+          "startMs": 76791,
+          "endMs": 76931,
+          "score": 0.828
+        },
+        {
+          "text": "Kiến",
+          "startMs": 77032,
+          "endMs": 77193,
+          "score": 0.956
+        },
+        {
+          "text": "Trúc",
+          "startMs": 77253,
+          "endMs": 77414,
+          "score": 0.351
+        },
+        {
+          "text": "Cấp",
+          "startMs": 77594,
+          "endMs": 77735,
+          "score": 0.394
+        },
+        {
+          "text": "Độ",
+          "startMs": 77815,
+          "endMs": 77916,
+          "score": 0.872
+        },
+        {
+          "text": "Liên",
+          "startMs": 78197,
+          "endMs": 78378,
+          "score": 0.995
+        },
+        {
+          "text": "Kết",
+          "startMs": 78438,
+          "endMs": 78619,
+          "score": 0.896
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0016",
+      "blockId": "b-0012-793978",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 79410,
+      "endMs": 83170,
+      "textPreview": "3. 🤖 AI Research, Graph Mining & Profile Analysis",
+      "words": [
+        {
+          "text": "A",
+          "startMs": 79892,
+          "endMs": 79912,
+          "score": 0.597
+        },
+        {
+          "text": "I",
+          "startMs": 80053,
+          "endMs": 80073,
+          "score": 0.332
+        },
+        {
+          "text": "Research",
+          "startMs": 80194,
+          "endMs": 80596,
+          "score": 0.828
+        },
+        {
+          "text": "Graph",
+          "startMs": 80757,
+          "endMs": 81018,
+          "score": 0.575
+        },
+        {
+          "text": "Mining",
+          "startMs": 81119,
+          "endMs": 81501,
+          "score": 0.91
+        },
+        {
+          "text": "và",
+          "startMs": 81581,
+          "endMs": 81682,
+          "score": 0.726
+        },
+        {
+          "text": "Profile",
+          "startMs": 81762,
+          "endMs": 82204,
+          "score": 0.885
+        },
+        {
+          "text": "Analysis",
+          "startMs": 82305,
+          "endMs": 82868,
+          "score": 0.846
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0017",
+      "blockId": "b-0013-152c40",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 83820,
+      "endMs": 89420,
+      "textPreview": "Nghiên cứu các framework Multi-Agent, phân tích mạng đồ thị xã hội và nhận diện thực thể:",
+      "words": [
+        {
+          "text": "Nghiên",
+          "startMs": 83920,
+          "endMs": 84101,
+          "score": 0.95
+        },
+        {
+          "text": "cứu",
+          "startMs": 84161,
+          "endMs": 84321,
+          "score": 0.968
+        },
+        {
+          "text": "các",
+          "startMs": 84422,
+          "endMs": 84562,
+          "score": 0.996
+        },
+        {
+          "text": "framework",
+          "startMs": 84622,
+          "endMs": 85064,
+          "score": 0.485
+        },
+        {
+          "text": "Multi",
+          "startMs": 85124,
+          "endMs": 85425,
+          "score": 0.552
+        },
+        {
+          "text": "Agent",
+          "startMs": 85586,
+          "endMs": 85967,
+          "score": 0.561
+        },
+        {
+          "text": "phân",
+          "startMs": 86409,
+          "endMs": 86529,
+          "score": 0.967
+        },
+        {
+          "text": "tích",
+          "startMs": 86589,
+          "endMs": 86750,
+          "score": 0.992
+        },
+        {
+          "text": "mạng",
+          "startMs": 86790,
+          "endMs": 86971,
+          "score": 0.893
+        },
+        {
+          "text": "đồ",
+          "startMs": 87031,
+          "endMs": 87131,
+          "score": 0.996
+        },
+        {
+          "text": "thị",
+          "startMs": 87252,
+          "endMs": 87332,
+          "score": 0.992
+        },
+        {
+          "text": "xã",
+          "startMs": 87452,
+          "endMs": 87553,
+          "score": 0.917
+        },
+        {
+          "text": "hội",
+          "startMs": 87653,
+          "endMs": 87854,
+          "score": 0.997
+        },
+        {
+          "text": "và",
+          "startMs": 88195,
+          "endMs": 88255,
+          "score": 0.999
+        },
+        {
+          "text": "nhận",
+          "startMs": 88316,
+          "endMs": 88476,
+          "score": 0.919
+        },
+        {
+          "text": "diện",
+          "startMs": 88556,
+          "endMs": 88737,
+          "score": 0.798
+        },
+        {
+          "text": "thực",
+          "startMs": 88777,
+          "endMs": 88918,
+          "score": 0.998
+        },
+        {
+          "text": "thể",
+          "startMs": 88978,
+          "endMs": 89078,
+          "score": 0.971
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0018",
+      "blockId": "b-0014-f64f3f",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 89870,
+      "endMs": 94430,
+      "textPreview": "Bảng so sánh gồm 6 dòng về Tài Liệu, Trọng Tâm Kiến Trúc, Cấp Độ, Liên Kết.",
+      "words": [
+        {
+          "text": "Bảng",
+          "startMs": 89970,
+          "endMs": 90151,
+          "score": 0.813
+        },
+        {
+          "text": "so",
+          "startMs": 90211,
+          "endMs": 90291,
+          "score": 0.793
+        },
+        {
+          "text": "sánh",
+          "startMs": 90392,
+          "endMs": 90613,
+          "score": 0.813
+        },
+        {
+          "text": "gồm",
+          "startMs": 90773,
+          "endMs": 90934,
+          "score": 0.948
+        },
+        {
+          "text": "dòng",
+          "startMs": 91296,
+          "endMs": 91477,
+          "score": 0.71
+        },
+        {
+          "text": "về",
+          "startMs": 91537,
+          "endMs": 91637,
+          "score": 0.972
+        },
+        {
+          "text": "Tài",
+          "startMs": 91718,
+          "endMs": 91878,
+          "score": 0.977
+        },
+        {
+          "text": "Liệu",
+          "startMs": 91918,
+          "endMs": 92119,
+          "score": 0.981
+        },
+        {
+          "text": "Trọng",
+          "startMs": 92240,
+          "endMs": 92421,
+          "score": 0.686
+        },
+        {
+          "text": "Tâm",
+          "startMs": 92481,
+          "endMs": 92622,
+          "score": 0.814
+        },
+        {
+          "text": "Kiến",
+          "startMs": 92722,
+          "endMs": 92883,
+          "score": 0.926
+        },
+        {
+          "text": "Trúc",
+          "startMs": 92963,
+          "endMs": 93124,
+          "score": 0.47
+        },
+        {
+          "text": "Cấp",
+          "startMs": 93184,
+          "endMs": 93305,
+          "score": 0.41
+        },
+        {
+          "text": "Độ",
+          "startMs": 93385,
+          "endMs": 93485,
+          "score": 0.741
+        },
+        {
+          "text": "Liên",
+          "startMs": 93847,
+          "endMs": 94008,
+          "score": 0.997
+        },
+        {
+          "text": "Kết",
+          "startMs": 94088,
+          "endMs": 94269,
+          "score": 0.997
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0019",
+      "blockId": "b-0015-dc3044",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 95080,
+      "endMs": 97720,
+      "textPreview": "4. 📚 Database & RAG Systems",
+      "words": [
+        {
+          "text": "Database",
+          "startMs": 95583,
+          "endMs": 96188,
+          "score": 0.702
+        },
+        {
+          "text": "và",
+          "startMs": 96410,
+          "endMs": 96490,
+          "score": 0.901
+        },
+        {
+          "text": "R",
+          "startMs": 96712,
+          "endMs": 96732,
+          "score": 0.057
+        },
+        {
+          "text": "A",
+          "startMs": 96853,
+          "endMs": 96873,
+          "score": 0.35
+        },
+        {
+          "text": "G",
+          "startMs": 96974,
+          "endMs": 96994,
+          "score": 0.541
+        },
+        {
+          "text": "Systems",
+          "startMs": 97196,
+          "endMs": 97639,
+          "score": 0.756
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0020",
+      "blockId": "b-0016-6ba116",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 98370,
+      "endMs": 105170,
+      "textPreview": "Quy trình thiết kế, triển khai và đánh giá độ chính xác của hệ thống RAG (Retrieval-Augmented Generation):",
+      "words": [
+        {
+          "text": "Quy",
+          "startMs": 98410,
+          "endMs": 98490,
+          "score": 0.978
+        },
+        {
+          "text": "trình",
+          "startMs": 98570,
+          "endMs": 98731,
+          "score": 0.561
+        },
+        {
+          "text": "thiết",
+          "startMs": 98751,
+          "endMs": 98891,
+          "score": 0.709
+        },
+        {
+          "text": "kế",
+          "startMs": 98951,
+          "endMs": 99031,
+          "score": 0.891
+        },
+        {
+          "text": "triển",
+          "startMs": 99292,
+          "endMs": 99513,
+          "score": 0.516
+        },
+        {
+          "text": "khai",
+          "startMs": 99593,
+          "endMs": 99794,
+          "score": 0.971
+        },
+        {
+          "text": "và",
+          "startMs": 99874,
+          "endMs": 99934,
+          "score": 0.999
+        },
+        {
+          "text": "đánh",
+          "startMs": 99994,
+          "endMs": 100135,
+          "score": 0.893
+        },
+        {
+          "text": "giá",
+          "startMs": 100195,
+          "endMs": 100295,
+          "score": 0.995
+        },
+        {
+          "text": "độ",
+          "startMs": 100436,
+          "endMs": 100516,
+          "score": 0.996
+        },
+        {
+          "text": "chính",
+          "startMs": 100656,
+          "endMs": 100837,
+          "score": 0.942
+        },
+        {
+          "text": "xác",
+          "startMs": 100917,
+          "endMs": 101118,
+          "score": 0.828
+        },
+        {
+          "text": "của",
+          "startMs": 101178,
+          "endMs": 101298,
+          "score": 0.997
+        },
+        {
+          "text": "hệ",
+          "startMs": 101338,
+          "endMs": 101398,
+          "score": 0.914
+        },
+        {
+          "text": "thống",
+          "startMs": 101499,
+          "endMs": 101679,
+          "score": 0.875
+        },
+        {
+          "text": "R",
+          "startMs": 101900,
+          "endMs": 101920,
+          "score": 0.402
+        },
+        {
+          "text": "A",
+          "startMs": 102040,
+          "endMs": 102060,
+          "score": 0.722
+        },
+        {
+          "text": "G",
+          "startMs": 102181,
+          "endMs": 102201,
+          "score": 0.895
+        },
+        {
+          "text": "Retrieval",
+          "startMs": 102903,
+          "endMs": 103485,
+          "score": 0.422
+        },
+        {
+          "text": "Augmented",
+          "startMs": 103625,
+          "endMs": 104207,
+          "score": 0.389
+        },
+        {
+          "text": "Generation",
+          "startMs": 104267,
+          "endMs": 104969,
+          "score": 0.914
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0021",
+      "blockId": "b-0017-33d63d",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 105620,
+      "endMs": 110020,
+      "textPreview": "Bảng so sánh gồm 3 dòng về Tài Liệu, Trọng Tâm Kiến Trúc, Cấp Độ, Liên Kết.",
+      "words": [
+        {
+          "text": "Bảng",
+          "startMs": 105740,
+          "endMs": 105921,
+          "score": 0.835
+        },
+        {
+          "text": "so",
+          "startMs": 105981,
+          "endMs": 106062,
+          "score": 0.746
+        },
+        {
+          "text": "sánh",
+          "startMs": 106162,
+          "endMs": 106383,
+          "score": 0.792
+        },
+        {
+          "text": "gồm",
+          "startMs": 106524,
+          "endMs": 106704,
+          "score": 0.542
+        },
+        {
+          "text": "dòng",
+          "startMs": 106986,
+          "endMs": 107187,
+          "score": 0.748
+        },
+        {
+          "text": "về",
+          "startMs": 107247,
+          "endMs": 107327,
+          "score": 0.997
+        },
+        {
+          "text": "Tài",
+          "startMs": 107408,
+          "endMs": 107568,
+          "score": 0.979
+        },
+        {
+          "text": "Liệu",
+          "startMs": 107609,
+          "endMs": 107809,
+          "score": 0.985
+        },
+        {
+          "text": "Trọng",
+          "startMs": 107990,
+          "endMs": 108171,
+          "score": 0.95
+        },
+        {
+          "text": "Tâm",
+          "startMs": 108231,
+          "endMs": 108372,
+          "score": 0.91
+        },
+        {
+          "text": "Kiến",
+          "startMs": 108513,
+          "endMs": 108673,
+          "score": 0.947
+        },
+        {
+          "text": "Trúc",
+          "startMs": 108754,
+          "endMs": 108914,
+          "score": 0.397
+        },
+        {
+          "text": "Cấp",
+          "startMs": 109015,
+          "endMs": 109135,
+          "score": 0.662
+        },
+        {
+          "text": "Độ",
+          "startMs": 109196,
+          "endMs": 109296,
+          "score": 0.943
+        },
+        {
+          "text": "Liên",
+          "startMs": 109497,
+          "endMs": 109658,
+          "score": 0.996
+        },
+        {
+          "text": "Kết",
+          "startMs": 109718,
+          "endMs": 109899,
+          "score": 0.996
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0022",
+      "blockId": "b-0018-96fcb1",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 110670,
+      "endMs": 113630,
+      "textPreview": "5. 🗄️ ORM & Database Engineering",
+      "words": [
+        {
+          "text": "O",
+          "startMs": 111253,
+          "endMs": 111274,
+          "score": 0.96
+        },
+        {
+          "text": "R",
+          "startMs": 111535,
+          "endMs": 111555,
+          "score": 0.866
+        },
+        {
+          "text": "M",
+          "startMs": 111757,
+          "endMs": 111777,
+          "score": 0.969
+        },
+        {
+          "text": "và",
+          "startMs": 111898,
+          "endMs": 111958,
+          "score": 0.991
+        },
+        {
+          "text": "Database",
+          "startMs": 112039,
+          "endMs": 112623,
+          "score": 0.745
+        },
+        {
+          "text": "Engineering",
+          "startMs": 112744,
+          "endMs": 113327,
+          "score": 0.771
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0023",
+      "blockId": "b-0019-7e2489",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 114280,
+      "endMs": 123400,
+      "textPreview": "Phân tích, so sánh và đánh giá các ORM/Query Builder trong hệ sinh thái Node.js/TypeScript kết nối PostgreSQL/MySQL:",
+      "words": [
+        {
+          "text": "Phân",
+          "startMs": 114340,
+          "endMs": 114460,
+          "score": 0.677
+        },
+        {
+          "text": "tích",
+          "startMs": 114540,
+          "endMs": 114741,
+          "score": 0.68
+        },
+        {
+          "text": "so",
+          "startMs": 114841,
+          "endMs": 114921,
+          "score": 0.766
+        },
+        {
+          "text": "sánh",
+          "startMs": 115061,
+          "endMs": 115282,
+          "score": 0.801
+        },
+        {
+          "text": "và",
+          "startMs": 115362,
+          "endMs": 115442,
+          "score": 0.999
+        },
+        {
+          "text": "đánh",
+          "startMs": 115502,
+          "endMs": 115642,
+          "score": 0.947
+        },
+        {
+          "text": "giá",
+          "startMs": 115703,
+          "endMs": 115803,
+          "score": 0.583
+        },
+        {
+          "text": "các",
+          "startMs": 116043,
+          "endMs": 116184,
+          "score": 0.995
+        },
+        {
+          "text": "O",
+          "startMs": 116284,
+          "endMs": 116304,
+          "score": 0.996
+        },
+        {
+          "text": "R",
+          "startMs": 116524,
+          "endMs": 116544,
+          "score": 0.938
+        },
+        {
+          "text": "M",
+          "startMs": 116765,
+          "endMs": 116785,
+          "score": 0.995
+        },
+        {
+          "text": "hoặc",
+          "startMs": 116945,
+          "endMs": 117106,
+          "score": 0.955
+        },
+        {
+          "text": "Query",
+          "startMs": 117146,
+          "endMs": 117386,
+          "score": 0.595
+        },
+        {
+          "text": "Builder",
+          "startMs": 117466,
+          "endMs": 117767,
+          "score": 0.298
+        },
+        {
+          "text": "trong",
+          "startMs": 117867,
+          "endMs": 118028,
+          "score": 0.818
+        },
+        {
+          "text": "hệ",
+          "startMs": 118048,
+          "endMs": 118128,
+          "score": 0.948
+        },
+        {
+          "text": "sinh",
+          "startMs": 118228,
+          "endMs": 118409,
+          "score": 0.633
+        },
+        {
+          "text": "thái",
+          "startMs": 118449,
+          "endMs": 118629,
+          "score": 0.778
+        },
+        {
+          "text": "Node",
+          "startMs": 118709,
+          "endMs": 118950,
+          "score": 0.498
+        },
+        {
+          "text": "chấm",
+          "startMs": 118970,
+          "endMs": 119130,
+          "score": 0.732
+        },
+        {
+          "text": "J",
+          "startMs": 119230,
+          "endMs": 119250,
+          "score": 0.22
+        },
+        {
+          "text": "S",
+          "startMs": 119631,
+          "endMs": 119651,
+          "score": 0.933
+        },
+        {
+          "text": "TypeScript",
+          "startMs": 119972,
+          "endMs": 120533,
+          "score": 0.698
+        },
+        {
+          "text": "kết",
+          "startMs": 120593,
+          "endMs": 120714,
+          "score": 0.897
+        },
+        {
+          "text": "nối",
+          "startMs": 120774,
+          "endMs": 120954,
+          "score": 0.665
+        },
+        {
+          "text": "Postgre",
+          "startMs": 121054,
+          "endMs": 121596,
+          "score": 0.6
+        },
+        {
+          "text": "SQL",
+          "startMs": 121676,
+          "endMs": 122057,
+          "score": 0.912
+        },
+        {
+          "text": "My",
+          "startMs": 122457,
+          "endMs": 122538,
+          "score": 0.539
+        },
+        {
+          "text": "SQL",
+          "startMs": 122798,
+          "endMs": 123199,
+          "score": 0.91
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0024",
+      "blockId": "b-0020-fde73f",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 123850,
+      "endMs": 128090,
+      "textPreview": "Bảng so sánh gồm 2 dòng về Tài Liệu, Trọng Tâm Kiến Trúc, Cấp Độ, Liên Kết.",
+      "words": [
+        {
+          "text": "Bảng",
+          "startMs": 123970,
+          "endMs": 124151,
+          "score": 0.929
+        },
+        {
+          "text": "so",
+          "startMs": 124231,
+          "endMs": 124352,
+          "score": 0.798
+        },
+        {
+          "text": "sánh",
+          "startMs": 124452,
+          "endMs": 124633,
+          "score": 0.81
+        },
+        {
+          "text": "gồm",
+          "startMs": 124714,
+          "endMs": 124894,
+          "score": 0.939
+        },
+        {
+          "text": "dòng",
+          "startMs": 125236,
+          "endMs": 125437,
+          "score": 0.717
+        },
+        {
+          "text": "về",
+          "startMs": 125477,
+          "endMs": 125537,
+          "score": 0.687
+        },
+        {
+          "text": "Tài",
+          "startMs": 125618,
+          "endMs": 125759,
+          "score": 0.836
+        },
+        {
+          "text": "Liệu",
+          "startMs": 125819,
+          "endMs": 126000,
+          "score": 0.916
+        },
+        {
+          "text": "Trọng",
+          "startMs": 126180,
+          "endMs": 126361,
+          "score": 0.655
+        },
+        {
+          "text": "Tâm",
+          "startMs": 126381,
+          "endMs": 126522,
+          "score": 0.906
+        },
+        {
+          "text": "Kiến",
+          "startMs": 126582,
+          "endMs": 126743,
+          "score": 0.954
+        },
+        {
+          "text": "Trúc",
+          "startMs": 126844,
+          "endMs": 127004,
+          "score": 0.367
+        },
+        {
+          "text": "Cấp",
+          "startMs": 127085,
+          "endMs": 127205,
+          "score": 0.743
+        },
+        {
+          "text": "Độ",
+          "startMs": 127286,
+          "endMs": 127366,
+          "score": 0.971
+        },
+        {
+          "text": "Liên",
+          "startMs": 127567,
+          "endMs": 127728,
+          "score": 0.998
+        },
+        {
+          "text": "Kết",
+          "startMs": 127808,
+          "endMs": 127989,
+          "score": 0.997
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0025",
+      "blockId": "b-0021-014b77",
+      "type": "heading",
+      "speaker": "male_host",
+      "voiceName": "Anh Khôi",
+      "startMs": 128740,
+      "endMs": 132820,
+      "textPreview": "6. 🏢 Chuyển Đổi Số Doanh Nghiệp & Reverse Engineering AI (REA)",
+      "words": [
+        {
+          "text": "Chuyển",
+          "startMs": 129141,
+          "endMs": 129282,
+          "score": 0.815
+        },
+        {
+          "text": "Đổi",
+          "startMs": 129302,
+          "endMs": 129443,
+          "score": 0.837
+        },
+        {
+          "text": "Số",
+          "startMs": 129483,
+          "endMs": 129584,
+          "score": 0.598
+        },
+        {
+          "text": "Doanh",
+          "startMs": 129644,
+          "endMs": 129785,
+          "score": 0.344
+        },
+        {
+          "text": "Nghiệp",
+          "startMs": 129805,
+          "endMs": 129966,
+          "score": 0.812
+        },
+        {
+          "text": "và",
+          "startMs": 130026,
+          "endMs": 130106,
+          "score": 0.998
+        },
+        {
+          "text": "Reverse",
+          "startMs": 130207,
+          "endMs": 130609,
+          "score": 0.666
+        },
+        {
+          "text": "Engineering",
+          "startMs": 130729,
+          "endMs": 131312,
+          "score": 0.626
+        },
+        {
+          "text": "A",
+          "startMs": 131473,
+          "endMs": 131493,
+          "score": 0.944
+        },
+        {
+          "text": "I",
+          "startMs": 131815,
+          "endMs": 131835,
+          "score": 0.82
+        },
+        {
+          "text": "R",
+          "startMs": 131855,
+          "endMs": 131875,
+          "score": 0.0
+        },
+        {
+          "text": "E",
+          "startMs": 132297,
+          "endMs": 132317,
+          "score": 0.0
+        },
+        {
+          "text": "A",
+          "startMs": 132438,
+          "endMs": 132458,
+          "score": 0.922
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0026",
+      "blockId": "b-0022-3f76fe",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 133470,
+      "endMs": 138030,
+      "textPreview": "📂 Đã tổ chức thành bộ tài liệu chuyên đề riêng — Xem REA Research Hub →",
+      "words": [
+        {
+          "text": "Đã",
+          "startMs": 133610,
+          "endMs": 133690,
+          "score": 1.0
+        },
+        {
+          "text": "tổ",
+          "startMs": 133771,
+          "endMs": 133871,
+          "score": 0.512
+        },
+        {
+          "text": "chức",
+          "startMs": 133972,
+          "endMs": 134112,
+          "score": 0.937
+        },
+        {
+          "text": "thành",
+          "startMs": 134132,
+          "endMs": 134293,
+          "score": 0.936
+        },
+        {
+          "text": "bộ",
+          "startMs": 134313,
+          "endMs": 134394,
+          "score": 0.994
+        },
+        {
+          "text": "tài",
+          "startMs": 134514,
+          "endMs": 134675,
+          "score": 0.912
+        },
+        {
+          "text": "liệu",
+          "startMs": 134715,
+          "endMs": 134876,
+          "score": 0.914
+        },
+        {
+          "text": "chuyên",
+          "startMs": 134936,
+          "endMs": 135117,
+          "score": 0.965
+        },
+        {
+          "text": "đề",
+          "startMs": 135157,
+          "endMs": 135257,
+          "score": 0.993
+        },
+        {
+          "text": "riêng",
+          "startMs": 135358,
+          "endMs": 135599,
+          "score": 0.66
+        },
+        {
+          "text": "Xem",
+          "startMs": 135960,
+          "endMs": 136141,
+          "score": 0.584
+        },
+        {
+          "text": "R",
+          "startMs": 136382,
+          "endMs": 136402,
+          "score": 0.92
+        },
+        {
+          "text": "E",
+          "startMs": 136543,
+          "endMs": 136563,
+          "score": 0.604
+        },
+        {
+          "text": "A",
+          "startMs": 136704,
+          "endMs": 136724,
+          "score": 0.878
+        },
+        {
+          "text": "Research",
+          "startMs": 136925,
+          "endMs": 137326,
+          "score": 0.78
+        },
+        {
+          "text": "Hub",
+          "startMs": 137367,
+          "endMs": 137507,
+          "score": 0.333
+        },
+        {
+          "text": "sang",
+          "startMs": 137608,
+          "endMs": 137829,
+          "score": 0.9
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0027",
+      "blockId": "b-0023-be1ce5",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 138480,
+      "endMs": 152080,
+      "textPreview": "Chiến lược hiện đại hóa hệ thống legacy (Excel/VBA, p-code, DLL, ODBC) sang kiến trúc phần mềm đa nền tảng hiện đại, ngh...",
+      "words": [
+        {
+          "text": "Chiến",
+          "startMs": 138620,
+          "endMs": 138760,
+          "score": 0.816
+        },
+        {
+          "text": "lược",
+          "startMs": 138800,
+          "endMs": 138920,
+          "score": 0.791
+        },
+        {
+          "text": "hiện",
+          "startMs": 138960,
+          "endMs": 139100,
+          "score": 0.995
+        },
+        {
+          "text": "đại",
+          "startMs": 139140,
+          "endMs": 139281,
+          "score": 0.944
+        },
+        {
+          "text": "hóa",
+          "startMs": 139341,
+          "endMs": 139481,
+          "score": 0.986
+        },
+        {
+          "text": "hệ",
+          "startMs": 139621,
+          "endMs": 139721,
+          "score": 0.779
+        },
+        {
+          "text": "thống",
+          "startMs": 139801,
+          "endMs": 139962,
+          "score": 0.981
+        },
+        {
+          "text": "legacy",
+          "startMs": 140062,
+          "endMs": 140563,
+          "score": 0.419
+        },
+        {
+          "text": "Excel",
+          "startMs": 140923,
+          "endMs": 141384,
+          "score": 0.449
+        },
+        {
+          "text": "V",
+          "startMs": 141524,
+          "endMs": 141544,
+          "score": 0.981
+        },
+        {
+          "text": "B",
+          "startMs": 141684,
+          "endMs": 141704,
+          "score": 0.981
+        },
+        {
+          "text": "A",
+          "startMs": 141905,
+          "endMs": 141925,
+          "score": 0.354
+        },
+        {
+          "text": "p",
+          "startMs": 142265,
+          "endMs": 142285,
+          "score": 0.966
+        },
+        {
+          "text": "code",
+          "startMs": 142445,
+          "endMs": 142706,
+          "score": 0.382
+        },
+        {
+          "text": "D",
+          "startMs": 142846,
+          "endMs": 142866,
+          "score": 0.992
+        },
+        {
+          "text": "L",
+          "startMs": 143106,
+          "endMs": 143126,
+          "score": 0.943
+        },
+        {
+          "text": "L",
+          "startMs": 143387,
+          "endMs": 143407,
+          "score": 0.929
+        },
+        {
+          "text": "O",
+          "startMs": 143727,
+          "endMs": 143747,
+          "score": 0.992
+        },
+        {
+          "text": "D",
+          "startMs": 143968,
+          "endMs": 143988,
+          "score": 0.997
+        },
+        {
+          "text": "B",
+          "startMs": 144148,
+          "endMs": 144168,
+          "score": 0.994
+        },
+        {
+          "text": "C",
+          "startMs": 144348,
+          "endMs": 144368,
+          "score": 0.988
+        },
+        {
+          "text": "sang",
+          "startMs": 144989,
+          "endMs": 145169,
+          "score": 0.887
+        },
+        {
+          "text": "kiến",
+          "startMs": 145209,
+          "endMs": 145370,
+          "score": 0.922
+        },
+        {
+          "text": "trúc",
+          "startMs": 145410,
+          "endMs": 145590,
+          "score": 0.415
+        },
+        {
+          "text": "phần",
+          "startMs": 145630,
+          "endMs": 145770,
+          "score": 0.967
+        },
+        {
+          "text": "mềm",
+          "startMs": 145850,
+          "endMs": 146011,
+          "score": 0.91
+        },
+        {
+          "text": "đa",
+          "startMs": 146071,
+          "endMs": 146131,
+          "score": 0.998
+        },
+        {
+          "text": "nền",
+          "startMs": 146231,
+          "endMs": 146371,
+          "score": 0.928
+        },
+        {
+          "text": "tảng",
+          "startMs": 146451,
+          "endMs": 146611,
+          "score": 0.952
+        },
+        {
+          "text": "hiện",
+          "startMs": 146631,
+          "endMs": 146772,
+          "score": 0.937
+        },
+        {
+          "text": "đại",
+          "startMs": 146812,
+          "endMs": 146992,
+          "score": 0.955
+        },
+        {
+          "text": "nghiên",
+          "startMs": 147312,
+          "endMs": 147473,
+          "score": 0.856
+        },
+        {
+          "text": "cứu",
+          "startMs": 147533,
+          "endMs": 147673,
+          "score": 0.986
+        },
+        {
+          "text": "công",
+          "startMs": 147793,
+          "endMs": 147933,
+          "score": 0.807
+        },
+        {
+          "text": "nghệ",
+          "startMs": 147933,
+          "endMs": 148054,
+          "score": 0.656
+        },
+        {
+          "text": "Reverse",
+          "startMs": 148194,
+          "endMs": 148634,
+          "score": 0.78
+        },
+        {
+          "text": "Engineering",
+          "startMs": 148735,
+          "endMs": 149315,
+          "score": 0.801
+        },
+        {
+          "text": "A",
+          "startMs": 149416,
+          "endMs": 149436,
+          "score": 0.931
+        },
+        {
+          "text": "I",
+          "startMs": 149736,
+          "endMs": 149756,
+          "score": 0.922
+        },
+        {
+          "text": "và",
+          "startMs": 150237,
+          "endMs": 150297,
+          "score": 0.957
+        },
+        {
+          "text": "phòng",
+          "startMs": 150377,
+          "endMs": 150537,
+          "score": 0.932
+        },
+        {
+          "text": "thủ",
+          "startMs": 150577,
+          "endMs": 150677,
+          "score": 0.993
+        },
+        {
+          "text": "chống",
+          "startMs": 150858,
+          "endMs": 151058,
+          "score": 0.783
+        },
+        {
+          "text": "R",
+          "startMs": 151398,
+          "endMs": 151419,
+          "score": 0.001
+        },
+        {
+          "text": "E",
+          "startMs": 151519,
+          "endMs": 151539,
+          "score": 0.846
+        },
+        {
+          "text": "A",
+          "startMs": 151699,
+          "endMs": 151719,
+          "score": 0.171
+        }
+      ]
+    },
+    {
+      "cueId": "cue-0028",
+      "blockId": "b-0024-f64f3f",
+      "type": "body",
+      "speaker": "female_narrator",
+      "voiceName": "Mai Anh",
+      "startMs": 152530,
+      "endMs": 157090,
+      "textPreview": "Bảng so sánh gồm 6 dòng về Tài Liệu, Trọng Tâm Kiến Trúc, Cấp Độ, Liên Kết.",
+      "words": [
+        {
+          "text": "Bảng",
+          "startMs": 152650,
+          "endMs": 152831,
+          "score": 0.775
+        },
+        {
+          "text": "so",
+          "startMs": 152911,
+          "endMs": 153012,
+          "score": 0.71
+        },
+        {
+          "text": "sánh",
+          "startMs": 153132,
+          "endMs": 153313,
+          "score": 0.837
+        },
+        {
+          "text": "gồm",
+          "startMs": 153413,
+          "endMs": 153574,
+          "score": 0.704
+        },
+        {
+          "text": "dòng",
+          "startMs": 153956,
+          "endMs": 154137,
+          "score": 0.806
+        },
+        {
+          "text": "về",
+          "startMs": 154177,
+          "endMs": 154277,
+          "score": 0.999
+        },
+        {
+          "text": "Tài",
+          "startMs": 154398,
+          "endMs": 154558,
+          "score": 0.979
+        },
+        {
+          "text": "Liệu",
+          "startMs": 154599,
+          "endMs": 154799,
+          "score": 0.616
+        },
+        {
+          "text": "Trọng",
+          "startMs": 155061,
+          "endMs": 155261,
+          "score": 0.791
+        },
+        {
+          "text": "Tâm",
+          "startMs": 155322,
+          "endMs": 155462,
+          "score": 0.876
+        },
+        {
+          "text": "Kiến",
+          "startMs": 155543,
+          "endMs": 155703,
+          "score": 0.947
+        },
+        {
+          "text": "Trúc",
+          "startMs": 155824,
+          "endMs": 156005,
+          "score": 0.392
+        },
+        {
+          "text": "Cấp",
+          "startMs": 156085,
+          "endMs": 156206,
+          "score": 0.396
+        },
+        {
+          "text": "Độ",
+          "startMs": 156266,
+          "endMs": 156366,
+          "score": 0.963
+        },
+        {
+          "text": "Liên",
+          "startMs": 156587,
+          "endMs": 156748,
+          "score": 0.988
+        },
+        {
+          "text": "Kết",
+          "startMs": 156828,
+          "endMs": 156989,
+          "score": 0.996
+        }
+      ]
+    }
+  ]
+}

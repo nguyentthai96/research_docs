@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.1",
-  "generatedAt": "2026-12-22T06:00:44+00:00",
+  "generatedAt": "2026-12-22T06:38:49+00:00",
   "baseUrl": "/research_docs/audio",
   "defaults": {
     "codec": "opus",
@@ -162,6 +162,292 @@
           "durationMs": 1195795,
           "bytes": 3642493,
           "sha256": "sha256:806e4a3cda279fa0778fa87e"
+        }
+      ]
+    },
+    "design-patterns/01-creational-patterns": {
+      "title": "🔨 Creational Patterns — Các Mẫu Khởi Tạo",
+      "contentHash": "sha256:d2418227387ce7b2",
+      "languageMix": "vi-en",
+      "preprocessedBy": "llm",
+      "preprocessingVersion": "v2.1",
+      "totalDurationMs": 337700,
+      "partCount": 1,
+      "parts": [
+        {
+          "partIndex": 0,
+          "title": "🔨 Creational Patterns — Các Mẫu Khởi Tạo",
+          "h2Range": {
+            "startSlug": null,
+            "endSlug": "ma-tran-so-sanh-tong-hop-creational-patterns"
+          },
+          "hasIntroDialogue": true,
+          "audioUrl": "design-patterns/01-creational-patterns/part-00.opus",
+          "seekIndexUrl": "design-patterns/01-creational-patterns/part-00.seek.json",
+          "timestampsUrl": "design-patterns/01-creational-patterns/part-00.timestamps.json",
+          "durationMs": 337700,
+          "bytes": 966745,
+          "sha256": "sha256:0c0b5bda62f13d310a879f9f"
+        }
+      ]
+    },
+    "design-patterns/02-structural-patterns": {
+      "title": "🏗️ Structural Patterns — Các Mẫu Cấu Trúc",
+      "contentHash": "sha256:7075e7f4ad672b58",
+      "languageMix": "vi-en",
+      "preprocessedBy": "llm",
+      "preprocessingVersion": "v2.1",
+      "totalDurationMs": 351150,
+      "partCount": 1,
+      "parts": [
+        {
+          "partIndex": 0,
+          "title": "🏗️ Structural Patterns — Các Mẫu Cấu Trúc",
+          "h2Range": {
+            "startSlug": null,
+            "endSlug": "ma-tran-so-sanh-structural-patterns"
+          },
+          "hasIntroDialogue": true,
+          "audioUrl": "design-patterns/02-structural-patterns/part-00.opus",
+          "seekIndexUrl": "design-patterns/02-structural-patterns/part-00.seek.json",
+          "timestampsUrl": "design-patterns/02-structural-patterns/part-00.timestamps.json",
+          "durationMs": 351150,
+          "bytes": 984572,
+          "sha256": "sha256:727de822cbfbae4042ae8e67"
+        }
+      ]
+    },
+    "design-patterns/03a-behavioral-patterns-part1": {
+      "title": "⚙️ Behavioral Patterns — Các Mẫu Hành Vi (Phần 1/2)",
+      "contentHash": "sha256:1383d67312331a1c",
+      "languageMix": "vi-en",
+      "preprocessedBy": "llm",
+      "preprocessingVersion": "v2.1",
+      "totalDurationMs": 280520,
+      "partCount": 1,
+      "parts": [
+        {
+          "partIndex": 0,
+          "title": "⚙️ Behavioral Patterns — Các Mẫu Hành Vi (Phần 1/2)",
+          "h2Range": {
+            "startSlug": null,
+            "endSlug": "6-memento"
+          },
+          "hasIntroDialogue": true,
+          "audioUrl": "design-patterns/03a-behavioral-patterns-part1/part-00.opus",
+          "seekIndexUrl": "design-patterns/03a-behavioral-patterns-part1/part-00.seek.json",
+          "timestampsUrl": "design-patterns/03a-behavioral-patterns-part1/part-00.timestamps.json",
+          "durationMs": 280520,
+          "bytes": 786751,
+          "sha256": "sha256:1333232884db2da9239d72d4"
+        }
+      ]
+    },
+    "design-patterns/03b-behavioral-patterns-part2": {
+      "title": "⚙️ Behavioral Patterns — Các Mẫu Hành Vi (Phần 2/2)",
+      "contentHash": "sha256:2fa96fe3e45fed74",
+      "languageMix": "vi-en",
+      "preprocessedBy": "llm",
+      "preprocessingVersion": "v2.1",
+      "totalDurationMs": 298180,
+      "partCount": 1,
+      "parts": [
+        {
+          "partIndex": 0,
+          "title": "⚙️ Behavioral Patterns — Các Mẫu Hành Vi (Phần 2/2)",
+          "h2Range": {
+            "startSlug": null,
+            "endSlug": "ma-tran-so-sanh-behavioral-patterns"
+          },
+          "hasIntroDialogue": true,
+          "audioUrl": "design-patterns/03b-behavioral-patterns-part2/part-00.opus",
+          "seekIndexUrl": "design-patterns/03b-behavioral-patterns-part2/part-00.seek.json",
+          "timestampsUrl": "design-patterns/03b-behavioral-patterns-part2/part-00.timestamps.json",
+          "durationMs": 298180,
+          "bytes": 846298,
+          "sha256": "sha256:3992dae47d05cbd1166dba60"
+        }
+      ]
+    },
+    "design-patterns/04-pattern-comparison": {
+      "title": "🔍 So Sánh & Phân Biệt Chuyên Sâu Giữa Các Design Patterns",
+      "contentHash": "sha256:1b0662225e937a66",
+      "languageMix": "vi-en",
+      "preprocessedBy": "llm",
+      "preprocessingVersion": "v2.1",
+      "totalDurationMs": 282240,
+      "partCount": 1,
+      "parts": [
+        {
+          "partIndex": 0,
+          "title": "🔍 So Sánh & Phân Biệt Chuyên Sâu Giữa Các Design Patterns",
+          "h2Range": {
+            "startSlug": null,
+            "endSlug": "so-do-quyet-dinh-tong-hop"
+          },
+          "hasIntroDialogue": true,
+          "audioUrl": "design-patterns/04-pattern-comparison/part-00.opus",
+          "seekIndexUrl": "design-patterns/04-pattern-comparison/part-00.seek.json",
+          "timestampsUrl": "design-patterns/04-pattern-comparison/part-00.timestamps.json",
+          "durationMs": 282240,
+          "bytes": 820388,
+          "sha256": "sha256:bd8955ca7f7a6debd0bf3fca"
+        }
+      ]
+    },
+    "design-patterns/05-pattern-combinations": {
+      "title": "🔗 Chiến Lược Kết Hợp Design Patterns",
+      "contentHash": "sha256:4c0d42c090a76476",
+      "languageMix": "vi-en",
+      "preprocessedBy": "llm",
+      "preprocessingVersion": "v2.1",
+      "totalDurationMs": 273359,
+      "partCount": 1,
+      "parts": [
+        {
+          "partIndex": 0,
+          "title": "🔗 Chiến Lược Kết Hợp Design Patterns",
+          "h2Range": {
+            "startSlug": null,
+            "endSlug": "ma-tran-tuong-thich-ket-hop"
+          },
+          "hasIntroDialogue": true,
+          "audioUrl": "design-patterns/05-pattern-combinations/part-00.opus",
+          "seekIndexUrl": "design-patterns/05-pattern-combinations/part-00.seek.json",
+          "timestampsUrl": "design-patterns/05-pattern-combinations/part-00.timestamps.json",
+          "durationMs": 273359,
+          "bytes": 789381,
+          "sha256": "sha256:6c37cce80d75bf75646ede50"
+        }
+      ]
+    },
+    "design-patterns": {
+      "title": "🏛️ Gang of Four — 23 Design Patterns: Nghiên Cứu Chuyên Sâu",
+      "contentHash": "sha256:ce335029e69ae30f",
+      "languageMix": "vi-en",
+      "preprocessedBy": "llm",
+      "preprocessingVersion": "v2.1",
+      "totalDurationMs": 95080,
+      "partCount": 1,
+      "parts": [
+        {
+          "partIndex": 0,
+          "title": "🏛️ Gang of Four — 23 Design Patterns: Nghiên Cứu Chuyên Sâu",
+          "h2Range": {
+            "startSlug": null,
+            "endSlug": "moi-quan-he-giua-cac-mau"
+          },
+          "hasIntroDialogue": true,
+          "audioUrl": "design-patterns/part-00.opus",
+          "seekIndexUrl": "design-patterns/part-00.seek.json",
+          "timestampsUrl": "design-patterns/part-00.timestamps.json",
+          "durationMs": 95080,
+          "bytes": 278799,
+          "sha256": "sha256:2310dd08a9db1a372397c5ff"
+        }
+      ]
+    },
+    "guides": {
+      "title": "🧭 Cẩm Nang & Hướng Dẫn Kỹ Thuật Thực Chiến (Engineering Guides)",
+      "contentHash": "sha256:e1aee32422f01858",
+      "languageMix": "vi-en",
+      "preprocessedBy": "llm",
+      "preprocessingVersion": "v2.1",
+      "totalDurationMs": 157090,
+      "partCount": 1,
+      "parts": [
+        {
+          "partIndex": 0,
+          "title": "🧭 Cẩm Nang & Hướng Dẫn Kỹ Thuật Thực Chiến (Engineering Guides)",
+          "h2Range": {
+            "startSlug": null,
+            "endSlug": "6-chuyen-doi-so-doanh-nghiep-reverse-engineering-ai-rea"
+          },
+          "hasIntroDialogue": true,
+          "audioUrl": "guides/part-00.opus",
+          "seekIndexUrl": "guides/part-00.seek.json",
+          "timestampsUrl": "guides/part-00.timestamps.json",
+          "durationMs": 157090,
+          "bytes": 464880,
+          "sha256": "sha256:fa0a9f304a88269786d5a3dc"
+        }
+      ]
+    },
+    "guides/ai-research/ai_agent_frameworks_deep_dive": {
+      "title": "AI Agent Frameworks — Research Summary",
+      "contentHash": "sha256:198165658179735f",
+      "languageMix": "vi-en",
+      "preprocessedBy": "llm",
+      "preprocessingVersion": "v2.1",
+      "totalDurationMs": 911806,
+      "partCount": 1,
+      "parts": [
+        {
+          "partIndex": 0,
+          "title": "AI Agent Frameworks — Research Summary",
+          "h2Range": {
+            "startSlug": null,
+            "endSlug": "production-rules"
+          },
+          "hasIntroDialogue": true,
+          "audioUrl": "guides/ai-research/ai_agent_frameworks_deep_dive/part-00.opus",
+          "seekIndexUrl": "guides/ai-research/ai_agent_frameworks_deep_dive/part-00.seek.json",
+          "timestampsUrl": "guides/ai-research/ai_agent_frameworks_deep_dive/part-00.timestamps.json",
+          "durationMs": 911806,
+          "bytes": 2633329,
+          "sha256": "sha256:a623cc76085a4c58f15791e1"
+        }
+      ]
+    },
+    "guides/ai-research/ecosystem_integration_profile_analysis": {
+      "title": "Ecosystem Integration & Profile Analysis — Summary",
+      "contentHash": "sha256:9fa9b560fcbc3b30",
+      "languageMix": "vi-en",
+      "preprocessedBy": "llm",
+      "preprocessingVersion": "v2.1",
+      "totalDurationMs": 581462,
+      "partCount": 1,
+      "parts": [
+        {
+          "partIndex": 0,
+          "title": "Ecosystem Integration & Profile Analysis — Summary",
+          "h2Range": {
+            "startSlug": null,
+            "endSlug": "3-profile-analysis-system-architecture"
+          },
+          "hasIntroDialogue": true,
+          "audioUrl": "guides/ai-research/ecosystem_integration_profile_analysis/part-00.opus",
+          "seekIndexUrl": "guides/ai-research/ecosystem_integration_profile_analysis/part-00.seek.json",
+          "timestampsUrl": "guides/ai-research/ecosystem_integration_profile_analysis/part-00.timestamps.json",
+          "durationMs": 581462,
+          "bytes": 1688350,
+          "sha256": "sha256:fb4f0a34faa0dbb42bd524b7"
+        }
+      ]
+    },
+    "guides/ai-research/face_analysis_deep_dive": {
+      "title": "👤 Face Analysis Deep Dive — Zero to Hero",
+      "contentHash": "sha256:2013d260f5068a0f",
+      "languageMix": "vi-en",
+      "preprocessedBy": "llm",
+      "preprocessingVersion": "v2.1",
+      "totalDurationMs": 484182,
+      "partCount": 1,
+      "parts": [
+        {
+          "partIndex": 0,
+          "title": "👤 Face Analysis Deep Dive — Zero to Hero",
+          "h2Range": {
+            "startSlug": null,
+            "endSlug": "tai-nguyen-tham-khao"
+          },
+          "hasIntroDialogue": true,
+          "audioUrl": "guides/ai-research/face_analysis_deep_dive/part-00.opus",
+          "seekIndexUrl": "guides/ai-research/face_analysis_deep_dive/part-00.seek.json",
+          "timestampsUrl": "guides/ai-research/face_analysis_deep_dive/part-00.timestamps.json",
+          "durationMs": 484182,
+          "bytes": 1387236,
+          "sha256": "sha256:b73573e4007ba8db8ea6a397"
         }
       ]
     }
