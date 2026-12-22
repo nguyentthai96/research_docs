@@ -18,7 +18,9 @@ import { loadAudioManifest, normalizePageSlug } from '../../tts/streaming/range-
 import { PrebakedStreamController } from '../../tts/streaming/worklet-player';
 import type {
   ArticleAudioEntry,
+  AudioPartEntry,
   PlaybackState,
+  SpeakerRole,
   TextSegment,
   TimestampCue,
   TTSVoice,
@@ -38,6 +40,7 @@ const totalSegments = ref(0);
 const cacheStats = ref({ count: 0, totalSizeMB: 0 });
 const isMinimized = ref(false);
 const audioCurrentTime = ref(0);
+const audioCurrentTimeMs = ref(0);
 const audioDuration = ref(0);
 
 // === Pre-baked Streaming State (Schema v2.1) ===
@@ -48,6 +51,7 @@ const selectedPartIndex = ref(0);
 const activeCue = ref<TimestampCue | null>(null);
 let streamController: PrebakedStreamController | null = null;
 let lastHighlightedBlockId: string | null = null;
+let pendingSkipTargetMs: number | null = null;
 
 // === VitePress ===
 const { page, isDark } = useData();
@@ -189,6 +193,65 @@ function formatClock(totalSec: number): string {
   return `${m}:${String(rem).padStart(2, '0')}`;
 }
 
+function formatSpeakerLabel(cue: TimestampCue | null): string {
+  if (!cue) return 'Đang phát';
+  if (cue.type === 'toc') return '📑 Mục Lục (lướt nhanh)';
+  const speakerLabels: Record<SpeakerRole, string> = {
+    male_host: 'Nam · Heading/Tóm tắt',
+    female_narrator: 'Nữ · Nội dung',
+    en_coach: '🇺🇸 EN Coach · Kokoro am_adam',
+  };
+  return speakerLabels[cue.speaker] || 'Đang phát';
+}
+
+function formatIpaDisplay(ipa?: string | null): string {
+  if (!ipa) return '';
+  const trimmed = ipa.trim();
+  if (!trimmed) return '';
+  return trimmed.startsWith('/') && trimmed.endsWith('/') ? trimmed : `/${trimmed}/`;
+}
+
+function formatPartOptionLabel(part: AudioPartEntry, partCount: number): string {
+  const base = `Phần ${part.partIndex + 1}/${partCount}`;
+  return part.hasVocabGlossary ? `${base} · 📚 Từ vựng` : base;
+}
+
+type VocabPhaseKey = 'en1' | 'gap1' | 'en2' | 'shadow' | 'vi';
+
+const activeVocab = computed(() => {
+  if (!prebakedMode.value || activeCue.value?.type !== 'vocab_glossary') return null;
+  return activeCue.value.vocab ?? null;
+});
+
+const vocabPhase = computed<{ key: VocabPhaseKey; label: string } | null>(() => {
+  const vocab = activeVocab.value;
+  if (!vocab) return null;
+  const currentTimeMs = audioCurrentTimeMs.value;
+  if (currentTimeMs < vocab.enPass1EndMs) return { key: 'en1', label: '🔊 Lần 1 (1.00x)' };
+  if (currentTimeMs < vocab.enPass2StartMs) return { key: 'gap1', label: '⏸️ Chuẩn bị' };
+  if (currentTimeMs < vocab.enPass2EndMs) return { key: 'en2', label: '🐢 Lần 2 (0.95x)' };
+  if (currentTimeMs < vocab.viStartMs) return { key: 'shadow', label: '🗣️ Nghe & Nhại lại' };
+  return { key: 'vi', label: '🇻🇳 Giải thích' };
+});
+
+const activeRolePill = computed<{ label: string; variant: 'intro' | 'vocab' | 'coach' } | null>(() => {
+  if (!prebakedMode.value || !activeCue.value) return null;
+  if (activeCue.value.type === 'intro_dialogue') {
+    return { label: '🎙️ Intro Podcast', variant: 'intro' };
+  }
+  if (activeCue.value.type === 'vocab_glossary') {
+    if (activeCue.value.speaker === 'en_coach') {
+      const voiceTag = activeCue.value.voiceName || 'Kokoro am_adam';
+      return { label: `🇺🇸 EN Coach · ${voiceTag}`, variant: 'coach' };
+    }
+    return { label: '📚 Vocab Shadowing', variant: 'vocab' };
+  }
+  if (activeCue.value.speaker === 'en_coach') {
+    return { label: '🇺🇸 EN Coach', variant: 'coach' };
+  }
+  return null;
+});
+
 const progressLabel = computed(() => {
   if (prebakedMode.value && prebakedArticle.value) {
     if (state.value === 'idle') {
@@ -197,15 +260,17 @@ const progressLabel = computed(() => {
     }
     if (state.value === 'loading') return '⏳ Đang tải stream Opus...';
     if (state.value === 'error') return `❌ ${error.value}`;
-    if (activeCue.value?.type === 'intro_dialogue' || activeCue.value?.blockId === null) {
+    if (activeCue.value?.type === 'intro_dialogue') {
       return '🎙️ Giới thiệu Podcast (2 giọng · Anh Khôi & Mai Anh)';
     }
-    const spLabel =
-      activeCue.value?.type === 'toc'
-        ? '📑 Mục Lục (lướt nhanh)'
-        : activeCue.value?.speaker === 'male_host'
-          ? 'Nam · Heading/Tóm tắt'
-          : 'Nữ · Nội dung';
+    if (activeCue.value?.type === 'vocab_glossary') {
+      if (activeCue.value.vocab) {
+        const { term, partOfSpeech } = activeCue.value.vocab;
+        return '📚 Từ vựng: ' + term + (partOfSpeech ? ' (' + partOfSpeech + ')' : '');
+      }
+      return '📚 Phụ lục Từ vựng Tiếng Anh (Kokoro US · am_adam & Mai Anh)';
+    }
+    const spLabel = formatSpeakerLabel(activeCue.value);
     return `🎧 ${spLabel} (${formatClock(audioCurrentTime.value)} / ${formatClock(audioDuration.value)})`;
   }
   if (state.value === 'idle') return '🔊 Nhấn Play để nghe bài viết';
@@ -256,15 +321,23 @@ async function startPrebakedPart(partIndex: number, startMs = 0) {
   error.value = '';
   currentEngine.value = 'prebaked-opus';
   audioDuration.value = part.durationMs / 1000;
+  audioCurrentTimeMs.value = startMs;
   audioCurrentTime.value = startMs / 1000;
   activeCue.value = null;
+  lastHighlightedBlockId = null;
+  pendingSkipTargetMs = null;
+  unhighlightAll();
 
   streamController = new PrebakedStreamController(manifestBaseUrl.value, part, cache, {
     onBuffering: (loading) => {
       if (loading && state.value === 'idle') state.value = 'loading';
     },
     onTimeUpdate: (timeMs, cue) => {
+      audioCurrentTimeMs.value = timeMs;
       audioCurrentTime.value = timeMs / 1000;
+      if (pendingSkipTargetMs !== null && timeMs >= pendingSkipTargetMs) {
+        pendingSkipTargetMs = null;
+      }
       activeCue.value = cue;
       syncPrebakedHighlight(cue);
     },
@@ -294,7 +367,7 @@ function syncPrebakedHighlight(cue: TimestampCue | null) {
   if (nextId === lastHighlightedBlockId) return;
   lastHighlightedBlockId = nextId;
   unhighlightAll();
-  if (!nextId) return; // intro_dialogue (`blockId: null`) never highlights or scrolls DOM
+  if (!nextId) return; // intro_dialogue and vocab_glossary (`blockId: null`) never highlight or scroll DOM
   const el = document.querySelector(`.vp-doc [data-tts-block="${nextId}"]`) as HTMLElement | null;
   if (el) {
     el.classList.add('tts-reading');
@@ -542,6 +615,8 @@ function stop() {
   }
   activeCue.value = null;
   lastHighlightedBlockId = null;
+  pendingSkipTargetMs = null;
+  audioCurrentTimeMs.value = 0;
   audioCurrentTime.value = 0;
 
   if (audioElement) {
@@ -560,9 +635,13 @@ function stop() {
 function skipForward() {
   if (prebakedMode.value && streamController?.partTimestamps) {
     const cues = streamController.partTimestamps.cues;
-    const nowMs = audioCurrentTime.value * 1000;
-    const nextCue = cues.find((c) => c.startMs > nowMs + 300);
-    if (nextCue) void streamController.seek(nextCue.startMs);
+    const nowMs = audioCurrentTimeMs.value;
+    const cursorMs = Math.max(nowMs, pendingSkipTargetMs ?? 0);
+    const nextCue = cues.find((c) => c.startMs > cursorMs + 300);
+    if (nextCue) {
+      pendingSkipTargetMs = nextCue.startMs;
+      void streamController.seek(nextCue.startMs);
+    }
     return;
   }
   if (currentSegmentIndex.value < totalSegments.value - 1) {
@@ -577,8 +656,9 @@ function skipForward() {
 
 function skipBackward() {
   if (prebakedMode.value && streamController?.partTimestamps) {
+    pendingSkipTargetMs = null;
     const cues = streamController.partTimestamps.cues;
-    const nowMs = audioCurrentTime.value * 1000;
+    const nowMs = audioCurrentTimeMs.value;
     const prevCue = [...cues].reverse().find((c) => c.startMs < nowMs - 1500);
     void streamController.seek(prevCue ? prevCue.startMs : 0);
     return;
@@ -595,6 +675,7 @@ function skipBackward() {
 
 function onProgressBarClick(e: MouseEvent) {
   if (!prebakedMode.value || !streamController || audioDuration.value <= 0) return;
+  pendingSkipTargetMs = null;
   const bar = e.currentTarget as HTMLElement;
   const rect = bar.getBoundingClientRect();
   const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / Math.max(1, rect.width)));
@@ -698,6 +779,31 @@ const SPEED_OPTIONS = [0.5, 0.75, 1.0, 1.25, 1.5, 2.0];
       <!-- Waveform animation bar (top accent) -->
       <div class="tts-waveform" v-if="state === 'playing'">
         <span v-for="i in 12" :key="i" class="tts-wave-bar" :style="{ animationDelay: `${i * 0.08}s` }" />
+      </div>
+
+      <!-- Real-time Vocab Shadowing Spotlight Card -->
+      <div
+        v-if="activeVocab && !isMinimized"
+        class="tts-vocab-spotlight"
+        role="region"
+        aria-label="Phụ lục Từ vựng Tiếng Anh"
+      >
+        <div class="tts-vocab-header">
+          <span class="tts-vocab-pill">📚 Vocab Shadowing</span>
+          <span
+            v-if="vocabPhase"
+            class="tts-vocab-phase"
+            :class="`tts-phase-${vocabPhase.key}`"
+          >
+            {{ vocabPhase.label }}
+          </span>
+        </div>
+        <div class="tts-vocab-body">
+          <span class="tts-vocab-term">{{ activeVocab.term }}</span>
+          <span v-if="activeVocab.partOfSpeech" class="tts-vocab-pos">({{ activeVocab.partOfSpeech }})</span>
+          <code v-if="formatIpaDisplay(activeVocab.ipa)" class="tts-vocab-ipa">{{ formatIpaDisplay(activeVocab.ipa) }}</code>
+          <span class="tts-vocab-meaning">{{ activeVocab.meaningVi }}</span>
+        </div>
       </div>
 
       <!-- Main Controls -->
@@ -822,10 +928,20 @@ const SPEED_OPTIONS = [0.5, 0.75, 1.0, 1.25, 1.5, 2.0];
               {{ engineBadge.label }}
             </span>
             <span
-              v-if="prebakedMode && activeCue?.type === 'intro_dialogue'"
-              class="tts-intro-pill"
+              v-if="activeRolePill"
+              :class="{
+                'tts-intro-pill': activeRolePill.variant === 'intro',
+                'tts-vocab-pill': activeRolePill.variant === 'vocab',
+                'tts-coach-pill': activeRolePill.variant === 'coach',
+              }"
             >
-              🎙️ Intro Podcast
+              {{ activeRolePill.label }}
+            </span>
+            <span
+              v-else-if="prebakedMode && state === 'idle' && prebakedArticle?.vocabTermCount"
+              class="tts-vocab-pill"
+            >
+              📚 {{ prebakedArticle.vocabTermCount }} từ vựng EN-US
             </span>
           </div>
         </div>
@@ -841,7 +957,7 @@ const SPEED_OPTIONS = [0.5, 0.75, 1.0, 1.25, 1.5, 2.0];
             aria-label="Chọn phần audio"
           >
             <option v-for="p in prebakedArticle.parts" :key="p.partIndex" :value="p.partIndex">
-              Phần {{ p.partIndex + 1 }}/{{ prebakedArticle.partCount }}
+              {{ formatPartOptionLabel(p, prebakedArticle.partCount) }}
             </option>
           </select>
 
@@ -1133,6 +1249,141 @@ const SPEED_OPTIONS = [0.5, 0.75, 1.0, 1.25, 1.5, 2.0];
   background: #FD9615;
 }
 
+.tts-vocab-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--vp-c-bg);
+  background: var(--vp-c-brand-1);
+  white-space: nowrap;
+}
+
+.tts-coach-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft, rgba(100, 108, 255, 0.14));
+  border: 1px solid rgba(var(--vp-c-brand-1-rgb, 100, 108, 255), 0.25);
+  white-space: nowrap;
+}
+
+/* === Vocab Shadowing Spotlight Card === */
+.tts-vocab-spotlight {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-divider);
+  border-left: 3px solid var(--vp-c-brand-1);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  overflow: hidden;
+}
+
+.tts-vocab-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.tts-vocab-phase {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.tts-phase-en1,
+.tts-phase-en2 {
+  color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft, rgba(100, 108, 255, 0.14));
+}
+
+.tts-phase-en2 {
+  box-shadow: inset 0 0 0 1px var(--vp-c-brand-1);
+}
+
+.tts-phase-gap1 {
+  color: var(--vp-c-text-2);
+  background: var(--vp-c-default-soft);
+}
+
+.tts-phase-shadow {
+  color: #b45309;
+  background: rgba(253, 150, 21, 0.18);
+}
+
+.dark .tts-phase-shadow {
+  color: #fdba74;
+  background: rgba(253, 150, 21, 0.22);
+}
+
+.tts-phase-vi {
+  color: #047857;
+  background: rgba(16, 185, 129, 0.14);
+}
+
+.dark .tts-phase-vi {
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.2);
+}
+
+.tts-vocab-body {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  min-width: 0;
+  line-height: 1.45;
+}
+
+.tts-vocab-term {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--vp-c-text-1);
+  overflow-wrap: anywhere;
+}
+
+.tts-vocab-pos {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--vp-c-text-2);
+}
+
+.tts-vocab-ipa {
+  font-family: var(--vp-font-family-mono);
+  font-size: 12px;
+  color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft, rgba(100, 108, 255, 0.12));
+  padding: 1px 6px;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+
+.tts-vocab-meaning {
+  font-size: 13px;
+  color: var(--vp-c-text-2);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
 .tts-part-select {
   background: var(--vp-c-bg-soft);
   color: var(--vp-c-text-1);
@@ -1141,6 +1392,7 @@ const SPEED_OPTIONS = [0.5, 0.75, 1.0, 1.25, 1.5, 2.0];
   padding: 5px 8px;
   font-size: 12px;
   font-weight: 600;
+  max-width: 100%;
   cursor: pointer;
 }
 
@@ -1350,6 +1602,30 @@ const SPEED_OPTIONS = [0.5, 0.75, 1.0, 1.25, 1.5, 2.0];
   .tts-info {
     order: 3;
     flex-basis: 100%;
+  }
+
+  .tts-extra {
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .tts-part-select {
+    max-width: 165px;
+    text-overflow: ellipsis;
+  }
+
+  .tts-vocab-spotlight {
+    padding: 7px 10px;
+    margin-bottom: 6px;
+  }
+
+  .tts-vocab-term {
+    font-size: 13px;
+  }
+
+  .tts-vocab-meaning {
+    font-size: 12px;
   }
 
   .tts-engine-badge {

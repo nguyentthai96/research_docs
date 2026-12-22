@@ -244,3 +244,203 @@ def test_toc_audio_stitcher_speedup_and_hierarchical_pauses(tmp_path: Path) -> N
     toc_dur = segs[1].end_ms - segs[1].start_ms
     assert 780 <= toc_dur <= 980
     assert total_ms > 0
+
+
+def test_vocab_extractor_normalization_dedup_and_offline_fallback(tmp_path: Path) -> None:
+    from audio_pipeline.models import ArticleBlock
+    from audio_pipeline.vocab_extractor import VocabExtractor, normalize_term_tts, resolve_ipa_override
+
+    g = load_glossary()
+    assert g.english_ipa_overrides.get("Jaccard") == "dʒəkˈɑːɹd"
+    assert normalize_term_tts("Recall@K", g) == "Recall at K"
+    assert normalize_term_tts("NDCG@K", g) == "N D C G at K"
+    assert normalize_term_tts("MRR (Mean Reciprocal Rank)", g) == "M R R"
+    assert resolve_ipa_override("Jaccard", "Jaccard", g) == "dʒəkˈɑːɹd"
+    assert resolve_ipa_override("Jaccard Similarity", "Jaccard Similarity", g) is None
+
+    # Offline fallback on guides/rag_kag_evaluation_guide.md + deduplication
+    cfg_off = PreprocessConfig(
+        base_url="http://127.0.0.1:19999/v1",
+        api_key="test-key",
+        model="none",
+        cache_dir=tmp_path / "llm_off",
+        use_llm=False,
+    )
+    ex_off = VocabExtractor(cfg_off, g, cache_dir=tmp_path / "vocab_off")
+    title, h, blocks = parse_markdown_file(REPO_ROOT / "guides" / "rag_kag_evaluation_guide.md")
+    entries, method = ex_off.extract_vocab(title, "guides/rag_kag_evaluation_guide", blocks, h, "vi-en")
+    assert method == "ast_fallback"
+    assert 10 <= len(entries) <= 25
+    terms = [e.term for e in entries]
+    assert any(e.term_tts == "Recall at K" for e in entries)
+    for e in entries:
+        assert "<en>" not in e.meaning_vi
+        assert e.meaning_vi_tts
+
+    # Explicit dedup check for plural/singular + acronym/expansion
+    sample_blocks = [
+        ArticleBlock("b-1", "h2", "heading", "male_host", "MRR (Mean Reciprocal Rank)", "mrr"),
+        ArticleBlock("b-2", "p", "body", "female_narrator", "Mean Reciprocal Rank đo thứ hạng. Chunks và Chunk.", "mrr"),
+    ]
+    raw_entries = ex_off._normalize_and_dedup(
+        [
+            ex_off._fallback_extract("Test", sample_blocks, 1, 10)[0].__class__(
+                term="MRR (Mean Reciprocal Rank)",
+                term_tts="M R R",
+                meaning_vi="Thứ hạng nghịch đảo trung bình.",
+            ),
+            ex_off._fallback_extract("Test", sample_blocks, 1, 10)[0].__class__(
+                term="Mean Reciprocal Rank",
+                term_tts="Mean Reciprocal Rank",
+                meaning_vi="Trùng lặp cần gộp.",
+            ),
+            ex_off._fallback_extract("Test", sample_blocks, 1, 10)[0].__class__(
+                term="Chunks",
+                term_tts="Chunks",
+                meaning_vi="Đoạn văn bản chia nhỏ.",
+            ),
+            ex_off._fallback_extract("Test", sample_blocks, 1, 10)[0].__class__(
+                term="chunk",
+                term_tts="chunk",
+                meaning_vi="Trùng số ít.",
+            ),
+        ],
+        max_items=10,
+    )
+    assert len(raw_entries) == 2
+
+    # Unreachable LLM proxy must trip circuit breaker without polluting cache
+    cfg_bad = PreprocessConfig(
+        base_url="http://127.0.0.1:19999/v1",
+        api_key="test-key",
+        model="gemini-4-hydrogen-xhigh",
+        cache_dir=tmp_path / "llm_bad",
+        use_llm=True,
+        timeout_s=1.0,
+        max_retries=0,
+    )
+    ex_bad = VocabExtractor(cfg_bad, g, cache_dir=tmp_path / "vocab_bad")
+    _, m_bad = ex_bad.extract_vocab(title, "guides/rag_kag_evaluation_guide", blocks, h, "vi-en")
+    assert m_bad == "ast_fallback"
+    assert ex_bad._circuit_open is True
+    assert list((tmp_path / "vocab_bad").glob("*.json")) == []
+
+
+def test_vocab_audio_stitcher_gaps_and_short_clip_loudness(tmp_path: Path) -> None:
+    from audio_pipeline.audio_stitcher import _active_rms, pause_ms_between, stitch_part_audio, stitch_vocab_item
+    from audio_pipeline.models import TimestampCue, VocabEntry
+
+    assert pause_ms_between("body", "female_narrator", "vocab_glossary", "male_host") == 1100
+    assert pause_ms_between("vocab_glossary", "male_host", "vocab_glossary", "en_coach") == 750
+    assert pause_ms_between("vocab_glossary", "en_coach", "vocab_glossary", "en_coach") == 850
+
+    sr = 48_000
+    t_short = np.linspace(0, 0.45, int(0.45 * sr), endpoint=False, dtype=np.float32)
+    t_long = np.linspace(0, 1.80, int(1.80 * sr), endpoint=False, dtype=np.float32)
+    en1 = 0.08 * np.sin(2.0 * np.pi * 220.0 * t_short).astype(np.float32)
+    en2 = 0.08 * np.sin(2.0 * np.pi * 220.0 * t_short).astype(np.float32)
+    vi = 0.25 * np.sin(2.0 * np.pi * 200.0 * t_long).astype(np.float32)
+
+    combined, en1_end, en2_start, en2_end, vi_start = stitch_vocab_item(en1, en2, vi, sr=sr)
+    assert en2_start - en1_end == 400
+    assert vi_start - en2_end == 1050
+    assert combined.size > 0
+
+    # Short <1.0s clip normalized close to -16 LUFS target (not left quiet)
+    en_rms_db = 20.0 * np.log10(max(1e-6, _active_rms(combined[: int(en1_end * sr / 1000)], sr)))
+    vi_rms_db = 20.0 * np.log10(max(1e-6, _active_rms(combined[int(vi_start * sr / 1000) :], sr)))
+    assert abs(en_rms_db - vi_rms_db) <= 3.0
+
+    entry = VocabEntry(
+        term="Facade",
+        term_tts="Facade",
+        ipa="fəˈsɑːd",
+        part_of_speech="noun",
+        meaning_vi="Mẫu thiết kế cung cấp giao diện đơn giản hóa.",
+        meaning_vi_tts="Mẫu thiết kế cung cấp giao diện đơn giản hóa.",
+    )
+    segs, total_ms = stitch_part_audio(
+        [
+            ("cue-0001", "b-1", "body", "female_narrator", "Mai Anh", "Body text", "Body text", vi),
+            ("cue-0002", None, "vocab_glossary", "male_host", "Anh Khôi", "Intro vocab", "Intro vocab", vi),
+            ("cue-0003", None, "vocab_glossary", "en_coach", "Kokoro am_adam + Mai Anh", "Facade", entry.meaning_vi_tts, np.zeros(0, dtype=np.float32)),
+        ],
+        tmp_path / "vocab_part.wav",
+        vocab_subclips={"cue-0003": (entry, en1, en2, vi)},
+    )
+    assert total_ms > 0
+    assert segs[1].start_ms - segs[0].end_ms == 1100
+    assert segs[2].start_ms - segs[1].end_ms == 750
+    meta = segs[2].vocab_meta
+    assert meta is not None
+    assert meta.en_pass1_end_ms > segs[2].start_ms
+    assert meta.en_pass2_start_ms - meta.en_pass1_end_ms == 400
+    assert meta.vi_start_ms - meta.en_pass2_end_ms == 1050
+
+    cue_json = TimestampCue(
+        cue_id=segs[2].cue_id,
+        block_id=None,
+        cue_type="vocab_glossary",
+        speaker="en_coach",
+        voice_name=segs[2].voice_name,
+        start_ms=segs[2].start_ms,
+        end_ms=segs[2].end_ms,
+        text_preview=segs[2].text_preview,
+        vocab=meta,
+    ).to_dict()
+    assert cue_json["vocab"]["term"] == "Facade"
+    assert cue_json["vocab"]["enPass2StartMs"] == meta.en_pass2_start_ms
+
+
+def test_vocab_overflow_part_placement_and_manifest_serialization() -> None:
+    from audio_pipeline.cli import apply_vocab_part_placement
+    from audio_pipeline.models import ArticleManifestEntry, AudioPartMeta
+
+    # Case 1: single short guide attaches to parts[-1]
+    t1, _, b1 = parse_markdown_file(REPO_ROOT / "guides" / "rag_kag_evaluation_guide.md")
+    p1 = split_blocks_into_parts(t1, b1)
+    u1, v_idx1 = apply_vocab_part_placement(p1, vocab_count=15)
+    assert len(u1) == 1
+    assert v_idx1 == 0
+    assert u1[0].estimated_minutes <= 28.5
+
+    # Case 2: 20k-word paper with 26.96m tail overflows 28.5m and splits into dedicated Part 7
+    t2, _, b2 = parse_markdown_file(REPO_ROOT / "papers" / "06_cluster_aware_anomaly.md")
+    p2 = split_blocks_into_parts(t2, b2)
+    assert len(p2) == 6
+    u2, v_idx2 = apply_vocab_part_placement(p2, vocab_count=20)
+    assert len(u2) == 7
+    assert v_idx2 == 6
+    assert u2[-1].title == "Phần 7 · Từ vựng Tiếng Anh"
+    assert u2[-1].start_h2_slug is None
+    assert u2[-1].end_h2_slug is None
+    assert u2[-1].blocks == []
+
+    part_meta = AudioPartMeta(
+        part_index=6,
+        title=u2[-1].title,
+        h2_start_slug=None,
+        h2_end_slug=None,
+        has_intro_dialogue=False,
+        audio_url="papers/06_cluster_aware_anomaly/part-06.opus",
+        seek_index_url="papers/06_cluster_aware_anomaly/part-06.seek.json",
+        timestamps_url="papers/06_cluster_aware_anomaly/part-06.timestamps.json",
+        duration_ms=260_000,
+        bytes=780_000,
+        sha256="sha256:test",
+        has_vocab_glossary=True,
+    ).to_dict()
+    assert part_meta["hasVocabGlossary"] is True
+
+    art_meta = ArticleManifestEntry(
+        slug="papers/06_cluster_aware_anomaly",
+        title=t2,
+        content_hash="sha256:8117207a415308e9",
+        language_mix="en",
+        total_duration_ms=1_000_000,
+        parts=[],
+        preprocessed_by="llm",
+        vocab_term_count=20,
+    ).to_dict()
+    assert art_meta["preprocessingVersion"] == "v2.2"
+    assert art_meta["vocabTermCount"] == 20

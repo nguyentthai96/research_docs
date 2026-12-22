@@ -8,9 +8,13 @@ import subprocess
 import tempfile
 from dataclasses import dataclass
 from pathlib import Path
+from typing import TYPE_CHECKING, Any, Optional
 
 import numpy as np
 import soundfile as sf
+
+if TYPE_CHECKING:
+    from .models import VocabCueMeta
 
 SAMPLE_RATE = 48_000
 
@@ -29,50 +33,91 @@ class StitchedSegment:
     spoken_text: str
     text_preview: str
     raw_audio_48k: np.ndarray
+    vocab_meta: Optional[VocabCueMeta] = None
+
+
+def fade_edges(wav: np.ndarray, sr: int = SAMPLE_RATE, ms: float = 5.0) -> np.ndarray:
+    """Apply micro linear fade-in/out to eliminate DC clicks at clip boundaries."""
+    wav = np.asarray(wav, dtype=np.float32).flatten()
+    if wav.size <= 4 or ms <= 0.0:
+        return wav
+    n = min(wav.size // 4, int(round(ms * sr / 1000.0)))
+    if n <= 1:
+        return wav
+    out = wav.copy()
+    ramp = np.linspace(0.0, 1.0, n, dtype=np.float32)
+    out[:n] *= ramp
+    out[-n:] *= ramp[::-1]
+    return out
+
+
+def _active_rms(wav: np.ndarray, sr: int, thresh: float = 0.008) -> float:
+    """Estimate active speech RMS across 10ms frames, falling back to full-clip RMS."""
+    win = max(1, int(0.01 * sr))
+    if wav.size <= win:
+        return float(np.sqrt(np.mean(wav**2)))
+    frames = [
+        float(np.sqrt(np.mean(wav[i : i + win] ** 2)))
+        for i in range(0, wav.size - win + 1, win)
+    ]
+    active = [r for r in frames if r > thresh]
+    if active:
+        return float(np.sqrt(np.mean(np.square(active))))
+    return float(np.sqrt(np.mean(wav**2)))
 
 
 def normalize_utterance_two_pass(wav: np.ndarray, sr: int = SAMPLE_RATE, target_lufs: float = -16.0) -> np.ndarray:
-    """Normalize mono utterance to target LUFS (TP=-1.5 dBFS) via two-pass ffmpeg loudnorm."""
+    """Normalize mono utterance to target LUFS (TP=-1.5 dBFS) via pre-conditioned two-pass ffmpeg loudnorm."""
     wav = np.asarray(wav, dtype=np.float32).flatten()
     if wav.size == 0 or float(np.max(np.abs(wav))) < 1e-6:
         return wav
 
-    # Very short clips (<0.55s) cannot feed loudnorm integrated EBU R128 gating reliably; peak-limit cleanly
-    if wav.size < int(0.55 * sr):
-        peak = float(np.max(np.abs(wav)))
-        target_peak = 10.0 ** (-3.0 / 20.0)
-        return (wav * min(2.0, target_peak / peak)).astype(np.float32)
+    # Pre-scale high-crest speech toward target RMS so alimiter softly controls peaks instead of starving loudnorm gain
+    work = wav
+    rms = _active_rms(work, sr)
+    if rms > 1e-6:
+        target_rms = 10.0 ** (target_lufs / 20.0)
+        work = (work * min(12.0, target_rms / rms)).astype(np.float32)
+
+    orig_len = work.size
+    short_pad = orig_len < int(1.0 * sr)
+    pad_n = int(0.65 * sr) if short_pad else 0
+    if short_pad:
+        pad_zeros = np.zeros(pad_n, dtype=np.float32)
+        work = np.concatenate([pad_zeros, work, pad_zeros])
+
+    pre_af = "alimiter=limit=0.84:attack=3:release=40:level=disabled"
 
     with tempfile.TemporaryDirectory(prefix="loudnorm_") as tmp:
         in_wav = Path(tmp) / "in.wav"
         out_wav = Path(tmp) / "out.wav"
-        sf.write(str(in_wav), wav, sr, subtype="FLOAT")
+        sf.write(str(in_wav), work, sr, subtype="FLOAT")
 
-        # Pass 1: measure true integrated loudness & peak
+        # Pass 1: measure true integrated loudness & peak after transparent peak limiting
         p1 = subprocess.run(
             [
                 "ffmpeg", "-y", "-hide_banner", "-i", str(in_wav),
-                "-af", f"loudnorm=I={target_lufs}:TP=-1.5:LRA=11:print_format=json",
+                "-af", f"{pre_af},loudnorm=I={target_lufs}:TP=-1.5:LRA=11:print_format=json",
                 "-f", "null", "-",
             ],
             capture_output=True,
             text=True,
         )
         m = re.search(r"\{[\s\S]*\"input_i\"[\s\S]*?\}", p1.stderr)
-        if m:
-            stats = json.loads(m.group(0))
-            in_i = stats.get("input_i", "-24.0")
-            in_tp = stats.get("input_tp", "-2.0")
+        stats: dict[str, Any] = json.loads(m.group(0)) if m else {}
+        in_i = str(stats.get("input_i", "-inf"))
+        in_tp = str(stats.get("input_tp", "-inf"))
+        if stats and in_i != "-inf" and in_tp != "-inf":
             in_lra = stats.get("input_lra", "7.0")
             in_thresh = stats.get("input_thresh", "-34.0")
             offset = stats.get("target_offset", "0.0")
             af_pass2 = (
-                f"loudnorm=I={target_lufs}:TP=-1.5:LRA=11:linear=true:"
+                f"{pre_af},loudnorm=I={target_lufs}:TP=-1.5:LRA=11:linear=true:"
                 f"measured_I={in_i}:measured_TP={in_tp}:measured_LRA={in_lra}:"
                 f"measured_thresh={in_thresh}:offset={offset}"
             )
         else:
-            af_pass2 = f"loudnorm=I={target_lufs}:TP=-1.5:LRA=11"
+            af_pass2 = f"{pre_af},loudnorm=I={target_lufs}:TP=-1.5:LRA=11"
 
         p2 = subprocess.run(
             [
@@ -87,12 +132,19 @@ def normalize_utterance_two_pass(wav: np.ndarray, sr: int = SAMPLE_RATE, target_
         )
         if p2.returncode == 0 and out_wav.exists():
             norm_wav, _ = sf.read(str(out_wav), dtype="float32")
-            return np.asarray(norm_wav, dtype=np.float32).flatten()
+            out_arr = np.asarray(norm_wav, dtype=np.float32).flatten()
+            if short_pad and out_arr.size >= pad_n + orig_len:
+                out_arr = out_arr[pad_n : pad_n + orig_len]
+            elif short_pad and out_arr.size > orig_len:
+                trim_left = (out_arr.size - orig_len) // 2
+                out_arr = out_arr[trim_left : trim_left + orig_len]
+            return fade_edges(out_arr, sr=sr, ms=5.0)
 
     # Fallback safe peak clamp (-1.5 dBFS) if ffmpeg loudnorm errored unexpectedly
     peak = float(np.max(np.abs(wav)))
     ceil_amp = 10.0 ** (-1.5 / 20.0)
-    return np.clip(wav * min(1.5, ceil_amp / peak), -ceil_amp, ceil_amp).astype(np.float32)
+    clamped = np.clip(wav * min(1.5, ceil_amp / peak), -ceil_amp, ceil_amp).astype(np.float32)
+    return fade_edges(clamped, sr=sr, ms=5.0)
 
 
 def trim_utterance_silence(
@@ -154,9 +206,17 @@ def pause_ms_between(
     next_speaker: str,
     next_toc_depth: int | None = None,
 ) -> int:
-    """Compute structural pause duration matching natural podcast / section / TOC pacing."""
+    """Compute structural pause duration matching natural podcast / section / TOC / vocab pacing."""
     if prev_speaker is None:
         return 0
+    if prev_type != "vocab_glossary" and next_type == "vocab_glossary":
+        return 1100
+    if prev_type == "vocab_glossary" and next_type == "vocab_glossary":
+        if prev_speaker == "male_host" and next_speaker == "en_coach":
+            return 750
+        return 850
+    if prev_type == "vocab_glossary" and next_type != "vocab_glossary":
+        return 850
     if prev_type == "intro_dialogue" and next_type != "intro_dialogue":
         return 850
     if prev_type == "intro_dialogue" and next_type == "intro_dialogue":
@@ -174,20 +234,96 @@ def pause_ms_between(
     return 450
 
 
+def stitch_vocab_item(
+    wav_en_1: np.ndarray,
+    wav_en_2: np.ndarray,
+    wav_vi: np.ndarray,
+    sr: int = SAMPLE_RATE,
+) -> tuple[np.ndarray, int, int, int, int]:
+    """Normalize, trim, and stitch Track B shadowing cycle `[EN 1.00x -> 400ms -> EN 0.95x -> 1050ms -> VI]`."""
+    n_en1 = normalize_utterance_two_pass(trim_utterance_silence(wav_en_1, sr=sr, pad_ms=25.0), sr=sr)
+    n_en2 = normalize_utterance_two_pass(trim_utterance_silence(wav_en_2, sr=sr, pad_ms=25.0), sr=sr)
+    n_vi = normalize_utterance_two_pass(trim_utterance_silence(wav_vi, sr=sr, pad_ms=25.0), sr=sr)
+
+    gap_12_samples = int(round(0.400 * sr))
+    gap_2v_samples = int(round(1.050 * sr))
+    gap_12 = np.zeros(gap_12_samples, dtype=np.float32)
+    gap_2v = np.zeros(gap_2v_samples, dtype=np.float32)
+
+    combined = np.concatenate([n_en1, gap_12, n_en2, gap_2v, n_vi]).astype(np.float32)
+
+    en1_end_samples = n_en1.size
+    en2_start_samples = en1_end_samples + gap_12_samples
+    en2_end_samples = en2_start_samples + n_en2.size
+    vi_start_samples = en2_end_samples + gap_2v_samples
+
+    return (
+        combined,
+        int(round(en1_end_samples * 1000.0 / sr)),
+        int(round(en2_start_samples * 1000.0 / sr)),
+        int(round(en2_end_samples * 1000.0 / sr)),
+        int(round(vi_start_samples * 1000.0 / sr)),
+    )
+
+
+def _build_vocab_cue_meta(
+    vocab_entry: Any,
+    start_ms: int,
+    rel_en1_end_ms: int,
+    rel_en2_start_ms: int,
+    rel_en2_end_ms: int,
+    rel_vi_start_ms: int,
+) -> Any:
+    """Build VocabCueMeta with absolute part timestamps from a VocabEntry or mapping."""
+    if isinstance(vocab_entry, dict):
+        term = str(vocab_entry.get("term", ""))
+        term_tts = str(vocab_entry.get("term_tts") or vocab_entry.get("termTts") or term)
+        ipa = vocab_entry.get("ipa")
+        pos = str(vocab_entry.get("part_of_speech") or vocab_entry.get("partOfSpeech") or "")
+        meaning_vi = str(vocab_entry.get("meaning_vi") or vocab_entry.get("meaningVi") or "")
+    else:
+        term = str(getattr(vocab_entry, "term", ""))
+        term_tts = str(getattr(vocab_entry, "term_tts", term))
+        ipa = getattr(vocab_entry, "ipa", None)
+        pos = str(getattr(vocab_entry, "part_of_speech", ""))
+        meaning_vi = str(getattr(vocab_entry, "meaning_vi", ""))
+
+    kwargs = {
+        "term": term,
+        "term_tts": term_tts,
+        "ipa": ipa,
+        "part_of_speech": pos,
+        "meaning_vi": meaning_vi,
+        "en_pass1_end_ms": start_ms + rel_en1_end_ms,
+        "en_pass2_start_ms": start_ms + rel_en2_start_ms,
+        "en_pass2_end_ms": start_ms + rel_en2_end_ms,
+        "vi_start_ms": start_ms + rel_vi_start_ms,
+    }
+    try:
+        from .models import VocabCueMeta  # type: ignore[attr-defined]
+
+        return VocabCueMeta(**kwargs)
+    except (ImportError, AttributeError):
+        # Graceful fallback if models.py is updated concurrently in parallel workflow
+        return kwargs
+
+
 def stitch_part_audio(
     utterances: list[tuple[str, str | None, str, str, str, str, str, np.ndarray]],
     out_wav_path: Path,
     sr: int = SAMPLE_RATE,
     toc_depths: dict[str, int] | None = None,
     toc_rate: float = 1.20,
+    vocab_subclips: dict[str, tuple[Any, np.ndarray, np.ndarray, np.ndarray]] | None = None,
 ) -> tuple[list[StitchedSegment], int]:
-    """Normalize, apply TOC smart-speed/trim when applicable, and concatenate into 48kHz WAV."""
+    """Normalize, apply TOC smart-speed or Track B vocab shadowing stitch, and write 48kHz WAV."""
     chunks: list[np.ndarray] = []
     segments: list[StitchedSegment] = []
     cursor_samples = 0
     prev_type: str | None = None
     prev_speaker: str | None = None
     toc_depth_map = toc_depths or {}
+    vocab_map = vocab_subclips or {}
 
     for cue_id, block_id, cue_type, speaker, voice_name, raw_text, tts_text, raw_wav in utterances:
         gap_ms = pause_ms_between(
@@ -202,14 +338,31 @@ def stitch_part_audio(
             chunks.append(np.zeros(gap_samples, dtype=np.float32))
             cursor_samples += gap_samples
 
-        norm_wav = normalize_utterance_two_pass(raw_wav, sr=sr)
-        if cue_type == "toc":
-            norm_wav = trim_utterance_silence(norm_wav, sr=sr, pad_ms=22.0)
-            norm_wav = tempo_scale_wav(norm_wav, sr=sr, rate=toc_rate)
-        elif cue_type == "intro_dialogue":
-            norm_wav = trim_utterance_silence(norm_wav, sr=sr, pad_ms=30.0)
-
         start_ms = int(round(cursor_samples * 1000.0 / sr))
+        vocab_meta: Optional[VocabCueMeta] = None
+
+        if cue_id in vocab_map:
+            vocab_entry, wav_en_1, wav_en_2, wav_vi = vocab_map[cue_id]
+            norm_wav, r_en1_end, r_en2_start, r_en2_end, r_vi_start = stitch_vocab_item(
+                wav_en_1,
+                wav_en_2,
+                wav_vi,
+                sr=sr,
+            )
+            vocab_meta = _build_vocab_cue_meta(
+                vocab_entry,
+                start_ms,
+                r_en1_end,
+                r_en2_start,
+                r_en2_end,
+                r_vi_start,
+            )
+        else:
+            trimmed = trim_utterance_silence(raw_wav, sr=sr, pad_ms=25.0) if cue_type in {"toc", "intro_dialogue", "vocab_glossary"} else raw_wav
+            norm_wav = normalize_utterance_two_pass(trimmed, sr=sr)
+            if cue_type == "toc":
+                norm_wav = tempo_scale_wav(norm_wav, sr=sr, rate=toc_rate)
+
         chunks.append(norm_wav)
         cursor_samples += len(norm_wav)
         end_ms = int(round(cursor_samples * 1000.0 / sr))
@@ -227,6 +380,7 @@ def stitch_part_audio(
                 spoken_text=tts_text,
                 text_preview=preview,
                 raw_audio_48k=norm_wav,
+                vocab_meta=vocab_meta,
             )
         )
         prev_type = cue_type

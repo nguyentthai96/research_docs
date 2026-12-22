@@ -87,8 +87,11 @@ export interface ArticleAudioEntry {
   languageMix: 'vi-en' | 'en' | 'vi';
   totalDurationMs: number;
   partCount: number;
+  vocabTermCount?: number;
   parts: AudioPartEntry[];
 }
+
+export type AudioArticleEntry = ArticleAudioEntry;
 
 export interface AudioPartEntry {
   partIndex: number;
@@ -98,6 +101,7 @@ export interface AudioPartEntry {
     endSlug: string | null;
   };
   hasIntroDialogue: boolean;
+  hasVocabGlossary?: boolean;
   audioUrl: string;
   seekIndexUrl: string;
   timestampsUrl: string;
@@ -132,8 +136,24 @@ export interface AlignedWord {
   score?: number;
 }
 
-export type CueType = 'intro_dialogue' | 'heading' | 'callout' | 'toc' | 'body';
-export type SpeakerRole = 'male_host' | 'female_narrator';
+export type CueType = 'intro_dialogue' | 'heading' | 'callout' | 'toc' | 'body' | 'vocab_glossary';
+export type SpeakerRole = 'male_host' | 'female_narrator' | 'en_coach';
+
+export interface VocabCueMeta {
+  term: string;
+  termTts: string;
+  ipa?: string | null;
+  partOfSpeech?: string;
+  meaningVi: string;
+  /** Absolute end timestamp (ms) in the current audio part for EN Pass 1 (1.00x). */
+  enPass1EndMs: number;
+  /** Absolute start timestamp (ms) in the current audio part for EN Pass 2 (0.95x). */
+  enPass2StartMs: number;
+  /** Absolute end timestamp (ms) in the current audio part for EN Pass 2 (0.95x). */
+  enPass2EndMs: number;
+  /** Absolute start timestamp (ms) in the current audio part for Vietnamese explanation. */
+  viStartMs: number;
+}
 
 export interface TimestampCue {
   cueId: string;
@@ -145,6 +165,7 @@ export interface TimestampCue {
   endMs: number;
   textPreview: string;
   words?: AlignedWord[];
+  vocab?: VocabCueMeta;
 }
 
 export interface TimestampsDocument {

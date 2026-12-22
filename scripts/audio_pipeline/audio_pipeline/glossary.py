@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -18,6 +18,7 @@ class GlossaryBundle:
     english_words: set[str]
     contextual_rules: list[dict[str, Any]]
     glossary_hash: str
+    english_ipa_overrides: dict[str, str] = field(default_factory=dict)
 
 
 def default_glossary_path() -> Path:
@@ -36,6 +37,9 @@ def load_glossary(path: Path | None = None) -> GlossaryBundle:
     eng_map: dict[str, str] = data.get("english_pronunciation", {})
     eng_words = {k.lower() for k in eng_map.keys() if " " not in k and "-" not in k}
     rules: list[dict[str, Any]] = data.get("contextual_rules", [])
+    ipa_ov: dict[str, str] = {
+        str(k): str(v) for k, v in (data.get("english_ipa_overrides") or {}).items()
+    }
     g_hash = hashlib.sha256(raw.encode("utf-8")).hexdigest()[:12]
     return GlossaryBundle(
         tech_dictionary=tech_dict,
@@ -43,4 +47,5 @@ def load_glossary(path: Path | None = None) -> GlossaryBundle:
         english_words=eng_words,
         contextual_rules=rules,
         glossary_hash=g_hash,
+        english_ipa_overrides=ipa_ov,
     )

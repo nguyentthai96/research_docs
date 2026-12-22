@@ -65,7 +65,17 @@
     "KB": "ki lô bai",
     "TB": "te ra bai",
     "ms": "mi li giây",
-    "Vietnamese-Specific": "<en>Vietnamese Specific</en>"
+    "Vietnamese-Specific": "<en>Vietnamese Specific</en>",
+    "RAG": "<en>RAG</en>",
+    "KAG": "<en>KAG</en>",
+    "RAGAS": "<en>RAGAS</en>",
+    "MRR": "<en>M R R</en>",
+    "NDCG": "<en>N D C G</en>",
+    "AUROC": "<en>A U R O C</en>",
+    "AUPRC": "<en>A U P R C</en>",
+    "Recall@K": "<en>Recall at K</en>",
+    "Precision@K": "<en>Precision at K</en>",
+    "NDCG@K": "<en>N D C G at K</en>"
   },
   "tech_dictionary": {
     "SRP": "Single Responsibility Principle",
@@ -235,7 +245,15 @@
     "CR": "xê-arr",
     "DX": "đê-ét",
     "UX": "u-ét",
-    "UI": "u-ai"
+    "UI": "u-ai",
+    "RAGAS": "RAG Assessment",
+    "MRR": "Mean Reciprocal Rank",
+    "NDCG": "Normalized Discounted Cumulative Gain",
+    "AUROC": "Area Under the Receiver Operating Characteristic Curve",
+    "AUPRC": "Area Under the Precision-Recall Curve",
+    "Recall@K": "Recall at K",
+    "Precision@K": "Precision at K",
+    "NDCG@K": "Normalized Discounted Cumulative Gain at K"
   },
   "english_pronunciation": {
     "Throughput": "thru-pút",
@@ -679,5 +697,13 @@
       "pattern": "\\bP(50|75|90|95|99(?:\\.9)?)\\b",
       "description": "Read latency percentiles cleanly (e.g., P95 -> P chín mươi lăm / <en>P</en> chín mươi lăm)"
     }
-  ]
+  ],
+  "english_ipa_overrides": {
+    "Jaccard": "dʒəkˈɑːɹd",
+    "AUROC": "ˈeɪ jˈuː ˈɑːɹ ˈoʊ sˈiː",
+    "AUPRC": "ˈeɪ jˈuː pˈiː ˈɑːɹ sˈiː",
+    "RAGAS": "ɹˈæɡəs",
+    "Dijkstra": "dˈaɪkstɹə",
+    "Homophily": "hoʊmˈɑːfəli"
+  }
 }
