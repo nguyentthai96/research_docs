@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any, Optional
 
 from .glossary import GlossaryBundle
+from .io_and_llm import atomic_write_json, invoke_chat_json, strip_json_fences
 from .models import ArticleBlock, ContentBlock, VocabEntry
 from .nlp_fallback import (
     MATH_REPLACEMENTS,
@@ -400,49 +401,32 @@ class VocabExtractor:
 
     @staticmethod
     def _strip_json_fences(content: str) -> str:
-        text = content.strip()
-        if text.startswith("```"):
-            text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text, flags=re.DOTALL).strip()
-        return text
+        return strip_json_fences(content)
 
     def _invoke_chat_json(self, user_payload: str) -> Optional[dict[str, Any]]:
-        if self._client is None or self._circuit_open:
-            return None
-        from openai import APIConnectionError, APITimeoutError, AuthenticationError, PermissionDeniedError
+        def _set_err(msg: str) -> None:
+            self.llm_error_reason = msg
 
-        candidates = list(dict.fromkeys(m for m in (self.cfg.model, self.cfg.fallback_model, self.cfg.batch_model) if m))
-        for model_id in candidates:
-            for attempt in range(self.cfg.max_retries + 1):
-                try:
-                    resp = self._client.chat.completions.create(
-                        model=model_id,
-                        temperature=0.2,
-                        messages=[
-                            {"role": "system", "content": VOCAB_SYSTEM_PROMPT},
-                            {"role": "user", "content": user_payload},
-                        ],
-                    )
-                    content = self._strip_json_fences(resp.choices[0].message.content or "")
-                    parsed = json.loads(content)
-                    if isinstance(parsed, dict):
-                        return parsed
-                except APITimeoutError as timeout_err:
-                    # APITimeoutError subclasses APIConnectionError in openai SDK; advance cleanly to fallback model
-                    with self._lock:
-                        self.llm_error_reason = f"{type(timeout_err).__name__}: {timeout_err}"
-                    break
-                except (AuthenticationError, PermissionDeniedError, APIConnectionError) as fatal_err:
-                    with self._lock:
-                        self._circuit_open = True
-                        self.llm_error_reason = f"{type(fatal_err).__name__}: {fatal_err}"
-                    print(f"[VOCAB LLM CIRCUIT OPEN] {self.llm_error_reason} -> falling back cleanly")
-                    return None
-                except Exception as err:
-                    with self._lock:
-                        self.llm_error_reason = f"{type(err).__name__}: {err}"
-                    if attempt < self.cfg.max_retries:
-                        time.sleep(0.8 * (attempt + 1))
-        return None
+        def _set_open(msg: str) -> None:
+            self._circuit_open = True
+            self.llm_error_reason = msg
+
+        parsed = invoke_chat_json(
+            self._client,
+            system_prompt=VOCAB_SYSTEM_PROMPT,
+            user_payload=user_payload,
+            models=[self.cfg.model, self.cfg.fallback_model, self.cfg.batch_model],
+            temperature=0.2,
+            max_retries=self.cfg.max_retries,
+            lock=self._lock,
+            is_circuit_open=lambda: self._circuit_open,
+            on_error=_set_err,
+            on_circuit_open=_set_open,
+            fatal_on_connection_error=True,
+            consecutive_failure_limit=0,
+            log_prefix="[VOCAB LLM CIRCUIT OPEN]",
+        )
+        return parsed if isinstance(parsed, dict) else None
 
     def _normalize_and_dedup(self, raw_items: list[VocabEntry], max_items: int) -> list[VocabEntry]:
         seen_keys: set[str] = set()
@@ -816,6 +800,6 @@ class VocabExtractor:
                 "model": self.cfg.model if generated_by == "llm" else "ast_fallback",
                 "terms": [e.to_dict() for e in entries],
             }
-            cpath.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            atomic_write_json(cpath, payload, scrub=True)
 
         return entries, generated_by

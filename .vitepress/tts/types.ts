@@ -136,8 +136,38 @@ export interface AlignedWord {
   score?: number;
 }
 
-export type CueType = 'intro_dialogue' | 'heading' | 'callout' | 'toc' | 'body' | 'vocab_glossary';
+export type RichCueType =
+  | 'table'
+  | 'chart'
+  | 'diagram'
+  | 'code_summary'
+  | 'script_narrative'
+  | 'script_cli'
+  | 'ascii_diagram'
+  | 'image'
+  | 'math';
+
+export type CueType =
+  | 'intro_dialogue'
+  | 'heading'
+  | 'callout'
+  | 'toc'
+  | 'body'
+  | 'vocab_glossary'
+  | RichCueType;
 export type SpeakerRole = 'male_host' | 'female_narrator' | 'en_coach';
+
+export interface RichCueMeta {
+  category: string;
+  action: 'SKIP_OR_COLLAPSE' | 'READ_VERBATIM_CLEAN' | 'VERBALIZE_STRUCTURED' | 'SUMMARIZE_GIST' | 'CONTEXTUAL_NARRATE';
+  complexityTier: number;
+  complexityScore: number;
+  titleOrLabel?: string;
+  subCueIndex?: number;
+  subCueTotal?: number;
+  sourceMethod?: string;
+  fallbackUsed?: boolean;
+}
 
 export interface VocabCueMeta {
   term: string;
@@ -166,6 +196,9 @@ export interface TimestampCue {
   textPreview: string;
   words?: AlignedWord[];
   vocab?: VocabCueMeta;
+  subCueIndex?: number;
+  subCueTotal?: number;
+  richMeta?: RichCueMeta;
 }
 
 export interface TimestampsDocument {

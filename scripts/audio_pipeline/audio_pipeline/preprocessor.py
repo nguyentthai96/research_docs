@@ -16,6 +16,7 @@ from typing import Any, Optional
 from dotenv import load_dotenv
 
 from .glossary import GlossaryBundle
+from .io_and_llm import atomic_write_json, invoke_chat_json, strip_json_fences
 from .nlp_fallback import normalize_bilingual_fallback
 from .sanitizer import sanitize_vieneu_tts_text, strip_decorative_symbols
 
@@ -111,10 +112,7 @@ class BilingualPreprocessor:
 
     @staticmethod
     def _strip_json_fences(content: str) -> str:
-        text = content.strip()
-        if text.startswith("```"):
-            text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text, flags=re.DOTALL).strip()
-        return text
+        return strip_json_fences(content)
 
     @staticmethod
     def _is_valid_tts_text(raw_text: str, tts_text: str) -> bool:
@@ -130,43 +128,32 @@ class BilingualPreprocessor:
         timeout: Optional[float] = None,
     ) -> Optional[Any]:
         """Call OpenAI-compatible chat completion and parse JSON payload with circuit breaker."""
-        if self._client is None or self._circuit_open:
-            return None
-        from openai import APIConnectionError, AuthenticationError, PermissionDeniedError
-
         candidates = models if models is not None else [self.cfg.model, self.cfg.fallback_model]
-        models_to_try = list(dict.fromkeys(m for m in candidates if m))
-        for model_id in models_to_try:
-            for attempt in range(self.cfg.max_retries + 1):
-                try:
-                    kwargs: dict[str, Any] = {
-                        "model": model_id,
-                        "temperature": 0.1,
-                        "messages": [
-                            {"role": "system", "content": system_prompt},
-                            {"role": "user", "content": user_payload},
-                        ],
-                    }
-                    if max_tokens is not None:
-                        kwargs["max_tokens"] = max_tokens
-                    if timeout is not None:
-                        kwargs["timeout"] = timeout
-                    resp = self._client.chat.completions.create(**kwargs)
-                    content = self._strip_json_fences(resp.choices[0].message.content or "")
-                    return json.loads(content)
-                except (AuthenticationError, PermissionDeniedError, APIConnectionError) as fatal_err:
-                    # Do not retry or cache fallback when upstream proxy rejects API credentials or is offline
-                    with self._lock:
-                        self._circuit_open = True
-                        self.llm_error_reason = f"{type(fatal_err).__name__}: {fatal_err}"
-                    print(f"[LLM CIRCUIT OPEN] {self.llm_error_reason} -> falling back cleanly")
-                    return None
-                except Exception as err:
-                    with self._lock:
-                        self.llm_error_reason = f"{type(err).__name__}: {err}"
-                    if attempt < self.cfg.max_retries:
-                        time.sleep(0.8 * (attempt + 1))
-        return None
+
+        def _set_err(msg: str) -> None:
+            self.llm_error_reason = msg
+
+        def _set_open(msg: str) -> None:
+            self._circuit_open = True
+            self.llm_error_reason = msg
+
+        return invoke_chat_json(
+            self._client,
+            system_prompt=system_prompt,
+            user_payload=user_payload,
+            models=candidates,
+            temperature=0.1,
+            max_retries=self.cfg.max_retries,
+            max_tokens=max_tokens,
+            timeout=timeout,
+            lock=self._lock,
+            is_circuit_open=lambda: self._circuit_open,
+            on_error=_set_err,
+            on_circuit_open=_set_open,
+            fatal_on_connection_error=True,
+            consecutive_failure_limit=0,
+            log_prefix="[LLM CIRCUIT OPEN]",
+        )
 
     def _call_llm(self, raw_text: str, role: str) -> Optional[str]:
         clean_in = strip_decorative_symbols(raw_text) or raw_text
@@ -234,9 +221,12 @@ class BilingualPreprocessor:
         return None
 
     def _write_cache(self, cpath: Path, tts_text: str, method: str) -> None:
-        cpath.write_text(
-            json.dumps({"tts_text": tts_text, "method": method}, ensure_ascii=False),
-            encoding="utf-8",
+        atomic_write_json(
+            cpath,
+            {"tts_text": tts_text, "method": method},
+            scrub=False,
+            indent=None,
+            trailing_newline=False,
         )
 
     def process_blocks_batch(

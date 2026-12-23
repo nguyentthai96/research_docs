@@ -10,6 +10,7 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
+from .io_and_llm import atomic_write_json
 from .models import ArticleManifestEntry, SeekPoint, TimestampCue
 
 
@@ -30,7 +31,7 @@ def encode_wav_to_opus(wav_path: Path, opus_path: Path, bitrate_kbps: int = 24) 
     )
 
 
-def parse_ogg_opus_seek_index(opus_path: Path, bucket_seconds: float = 12.0) -> dict[str, Any]:
+def parse_ogg_opus_seek_index(opus_path: Path, bucket_seconds: float = 4.0) -> dict[str, Any]:
     """Parse Ogg Opus page framing directly to produce exact HTTP Range byte offsets."""
     data = opus_path.read_bytes()
     total_bytes = len(data)
@@ -120,8 +121,7 @@ def write_timestamps_json(out_path: Path, part_index: int, duration_ms: int, cue
         "durationMs": duration_ms,
         "cues": [c.to_dict() for c in cues],
     }
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    atomic_write_json(out_path, payload, scrub=False)
 
 
 def sha256_file(path: Path) -> str:
@@ -162,6 +162,4 @@ def update_audio_manifest(
     manifest["baseUrl"] = base_url
     manifest.setdefault("articles", {})[entry.slug] = entry.to_dict()
 
-    tmp_path = manifest_path.with_suffix(".json.tmp")
-    tmp_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    tmp_path.replace(manifest_path)
+    atomic_write_json(manifest_path, manifest, scrub=False)

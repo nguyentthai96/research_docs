@@ -10,7 +10,7 @@ export default withMermaid(
     lastUpdated: true,
     cleanUrls: true,
     ignoreDeadLinks: true,
-    srcExclude: ['docs/**', 'scripts/**', 'shared/**'],
+    srcExclude: ['docs/**', 'scripts/**', 'shared/**', 'openspec/**'],
 
     rewrites: {
       'guides/README.md': 'guides/index.md',
@@ -64,6 +64,7 @@ export default withMermaid(
 
     markdown: {
       math: true,
+      linkify: false,
       config: (md) => {
         md.use(ttsBlockIdsPlugin);
       },

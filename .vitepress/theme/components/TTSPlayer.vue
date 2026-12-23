@@ -14,11 +14,19 @@ import { expandAbbreviations } from '../../tts/preprocessing/tech-dictionary';
 import { handleBilingualText } from '../../tts/preprocessing/bilingual-handler';
 import { normalizeVietnamese } from '../../tts/preprocessing/normalizer';
 import { injectSSML, toPlainTextWithPauses } from '../../tts/preprocessing/ssml-injector';
-import { loadAudioManifest, normalizePageSlug } from '../../tts/streaming/range-streamer';
+import { loadAudioManifest, normalizePageSlug, RangeStreamer } from '../../tts/streaming/range-streamer';
 import { PrebakedStreamController } from '../../tts/streaming/worklet-player';
+import {
+  countPreviewWords,
+  formatRichBadge,
+  isValidBlockId,
+  resolveScrollBlockMode,
+  shouldIgnoreBlockClick,
+} from '../../tts/rich-ui-helpers';
 import type {
   ArticleAudioEntry,
   AudioPartEntry,
+  CueType,
   PlaybackState,
   SpeakerRole,
   TextSegment,
@@ -52,6 +60,7 @@ const activeCue = ref<TimestampCue | null>(null);
 let streamController: PrebakedStreamController | null = null;
 let lastHighlightedBlockId: string | null = null;
 let pendingSkipTargetMs: number | null = null;
+let preloadedNextPartIdx: number | null = null;
 
 // === VitePress ===
 const { page, isDark } = useData();
@@ -146,10 +155,12 @@ function handleDocBlockClick(e: MouseEvent) {
   if (!prebakedMode.value || !streamController) return;
   if (state.value !== 'playing' && state.value !== 'paused') return;
   const target = e.target as HTMLElement | null;
-  if (!target || target.closest('a, button, code, pre, summary, input, select')) return;
+  const hasInteractive = Boolean(target?.closest('a, button, .copy, input, select'));
+  const selectedTxt = typeof window !== 'undefined' ? window.getSelection()?.toString() : '';
+  if (!target || shouldIgnoreBlockClick(hasInteractive, selectedTxt)) return;
   const blockEl = target.closest('.vp-doc [data-tts-block]') as HTMLElement | null;
   const blockId = blockEl?.getAttribute('data-tts-block');
-  if (!blockId) return;
+  if (!isValidBlockId(blockId)) return;
   const cues = streamController.partTimestamps?.cues || [];
   const cue = cues.find((c) => c.blockId === blockId);
   if (cue) {
@@ -234,8 +245,16 @@ const vocabPhase = computed<{ key: VocabPhaseKey; label: string } | null>(() => 
   return { key: 'vi', label: '🇻🇳 Giải thích' };
 });
 
-const activeRolePill = computed<{ label: string; variant: 'intro' | 'vocab' | 'coach' } | null>(() => {
-  if (!prebakedMode.value || !activeCue.value) return null;
+const activeRichBadge = computed(() => {
+  if (!prebakedMode.value) return null;
+  return formatRichBadge(activeCue.value);
+});
+
+const activeRolePill = computed<{ label: string; variant: 'intro' | 'vocab' | 'coach' | 'live' } | null>(() => {
+  if (!prebakedMode.value) {
+    return state.value !== 'idle' ? { label: '🔊 Đọc trực tiếp (Live)', variant: 'live' } : null;
+  }
+  if (!activeCue.value) return null;
   if (activeCue.value.type === 'intro_dialogue') {
     return { label: '🎙️ Intro Podcast', variant: 'intro' };
   }
@@ -326,6 +345,7 @@ async function startPrebakedPart(partIndex: number, startMs = 0) {
   activeCue.value = null;
   lastHighlightedBlockId = null;
   pendingSkipTargetMs = null;
+  preloadedNextPartIdx = null;
   unhighlightAll();
 
   streamController = new PrebakedStreamController(manifestBaseUrl.value, part, cache, {
@@ -340,6 +360,14 @@ async function startPrebakedPart(partIndex: number, startMs = 0) {
       }
       activeCue.value = cue;
       syncPrebakedHighlight(cue);
+
+      // Preload next Part metadata & opening byte chunk when reaching 85% of current part
+      const nextPart = entry.parts[partIndex + 1];
+      if (nextPart && part.durationMs > 0 && timeMs >= part.durationMs * 0.85 && preloadedNextPartIdx !== nextPart.partIndex) {
+        preloadedNextPartIdx = nextPart.partIndex;
+        const nextStreamer = new RangeStreamer(manifestBaseUrl.value, nextPart, cache);
+        void nextStreamer.loadMetadata().then(() => Promise.all([nextStreamer.ensureHeader(), nextStreamer.fetchBucket(0)])).catch(() => {});
+      }
     },
     onEnded: () => {
       if (entry.parts[partIndex + 1]) {
@@ -367,11 +395,12 @@ function syncPrebakedHighlight(cue: TimestampCue | null) {
   if (nextId === lastHighlightedBlockId) return;
   lastHighlightedBlockId = nextId;
   unhighlightAll();
-  if (!nextId) return; // intro_dialogue and vocab_glossary (`blockId: null`) never highlight or scroll DOM
+  if (!isValidBlockId(nextId)) return; // intro_dialogue, vocab_glossary, or malformed IDs never touch DOM
   const el = document.querySelector(`.vp-doc [data-tts-block="${nextId}"]`) as HTMLElement | null;
   if (el) {
     el.classList.add('tts-reading');
-    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const blockMode = resolveScrollBlockMode(nextId, cue?.type as CueType | undefined, el.getBoundingClientRect().height);
+    el.scrollIntoView({ behavior: 'smooth', block: blockMode });
   }
 }
 
@@ -637,7 +666,17 @@ function skipForward() {
     const cues = streamController.partTimestamps.cues;
     const nowMs = audioCurrentTimeMs.value;
     const cursorMs = Math.max(nowMs, pendingSkipTargetMs ?? 0);
-    const nextCue = cues.find((c) => c.startMs > cursorMs + 300);
+    const cur = cues.find((c) => cursorMs >= c.startMs && cursorMs <= c.endMs) || null;
+    let nextCue = cues.find((c) => c.startMs > cursorMs + 300);
+    // Consolidated sub-cues <= 140w jump out in one skip step when sharing blockId
+    if (cur?.blockId && nextCue?.blockId === cur.blockId) {
+      const sameGroup = cues.filter((c) => c.blockId === cur.blockId);
+      const totalWords = sameGroup.reduce((s, c) => s + countPreviewWords(c.textPreview), 0);
+      if (totalWords <= 140) {
+        const afterGroup = cues.find((c) => c.startMs > sameGroup[sameGroup.length - 1].startMs + 50 && c.blockId !== cur.blockId);
+        if (afterGroup) nextCue = afterGroup;
+      }
+    }
     if (nextCue) {
       pendingSkipTargetMs = nextCue.startMs;
       void streamController.seek(nextCue.startMs);
@@ -928,11 +967,18 @@ const SPEED_OPTIONS = [0.5, 0.75, 1.0, 1.25, 1.5, 2.0];
               {{ engineBadge.label }}
             </span>
             <span
+              v-if="activeRichBadge"
+              class="tts-vocab-pill tts-rich-pill"
+            >
+              {{ activeRichBadge.label }}
+            </span>
+            <span
               v-if="activeRolePill"
               :class="{
                 'tts-intro-pill': activeRolePill.variant === 'intro',
                 'tts-vocab-pill': activeRolePill.variant === 'vocab',
                 'tts-coach-pill': activeRolePill.variant === 'coach',
+                'tts-live-pill': activeRolePill.variant === 'live',
               }"
             >
               {{ activeRolePill.label }}
@@ -1643,16 +1689,25 @@ const SPEED_OPTIONS = [0.5, 0.75, 1.0, 1.25, 1.5, 2.0];
   }
 }
 
-/* === Reading highlight (global, leaked on purpose) === */
+/* === Reading highlight (shift-free outline, global on purpose) === */
 :global(.tts-reading) {
   background: linear-gradient(90deg,
     rgba(var(--vp-c-brand-1-rgb, 100, 108, 255), 0.08),
     rgba(var(--vp-c-brand-1-rgb, 100, 108, 255), 0.04)
   ) !important;
-  border-left: 3px solid var(--vp-c-brand-1) !important;
-  padding-left: 12px !important;
-  border-radius: 4px;
-  transition: all 0.3s ease !important;
+  outline: 2px solid var(--vp-c-brand-1) !important;
+  outline-offset: 4px !important;
+  border-radius: 6px;
+  transition: outline-color 0.25s ease, background 0.3s ease !important;
+}
+
+.tts-live-pill {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+  color: #fff;
+  background: #d97706;
 }
 
 .dark :global(.tts-reading) {

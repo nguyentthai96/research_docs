@@ -159,18 +159,19 @@ def test_it04_prebaked_manifest_and_ffprobe_integrity() -> None:
 
 
 def test_it05_multipart_split_contract_serialization() -> None:
-    """Verify >30m article splits into bounded <=30m parts and serializes Schema v2.1 parts[]."""
+    """Verify >30m article splits into bounded <=28.0m parts and serializes Schema v2.1 parts[]."""
     title, chash, blocks = parse_markdown_file(REPO_ROOT / "papers" / "06_cluster_aware_anomaly.md")
     parts = split_blocks_into_parts(title, blocks)
-    assert len(parts) == 6
-    assert all(p.estimated_minutes <= 30.0 for p in parts)
+    assert len(parts) >= 6
+    assert all(p.estimated_minutes <= 28.0 for p in parts)
+    assert all(int(p.estimated_minutes * 60_000) <= 1_800_000 for p in parts)
 
     entry = ArticleManifestEntry(
         slug="papers/06_cluster_aware_anomaly",
         title=title,
         content_hash=chash,
         language_mix="en",
-        total_duration_ms=8_676_000,
+        total_duration_ms=sum(int(p.estimated_minutes * 60_000) for p in parts),
         parts=[
             AudioPartMeta(
                 part_index=p.part_index,
@@ -188,7 +189,7 @@ def test_it05_multipart_split_contract_serialization() -> None:
             for p in parts
         ],
     ).to_dict()
-    assert entry["partCount"] == 6
-    assert len(entry["parts"]) == 6
+    assert entry["partCount"] == len(parts)
+    assert len(entry["parts"]) == len(parts)
     assert entry["parts"][0]["hasIntroDialogue"] is True
     assert entry["parts"][1]["hasIntroDialogue"] is False

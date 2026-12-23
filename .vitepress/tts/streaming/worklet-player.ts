@@ -1,11 +1,65 @@
 /**
- * Browser-only Pre-baked Stream Controller orchestrating RangeStreamer,
- * OpusDecoderWorker, PcmRingBuffer AudioWorklet, and @soundtouchjs/audio-worklet.
+ * Pure Seek-Plan math & AudioWorklet Controller orchestrating RangeStreamer,
+ * OpusDecoderWorker, PcmRingBuffer AudioWorklet (4-pt cubic Hermite), Master GainNode
+ * de-click ramps, and speed-aware SoundTouch bypass / seek re-initialization.
+ * Backwards compatible with both legacy 12.0s and new 4.0s Ogg Opus seek indexes.
  */
 
 import type { AudioPartEntry, SeekIndex, TimestampCue, TimestampsDocument } from '../types';
 import { TTSCache } from '../cache/indexeddb-cache';
 import { RangeStreamer } from './range-streamer';
+
+export const RFC7845_PREROLL_SAMPLES = 3840; // 80 ms @ 48 kHz
+export const DECLICK_RAMP_MS = 15;
+
+export interface SeekPlan {
+  startBucketIdx: number;
+  anchorMs: number;
+  anchorSample: number;
+  targetSample: number;
+  trimLeadSamples: number;
+}
+
+/** Compute RFC 7845 >=80ms pre-roll decode start bucket and exact lead sample trim for 12s or 4s buckets. */
+export function computeSeekPlan(seekIndex: SeekIndex, targetMs: number, sampleRate = 48000): SeekPlan {
+  const pts = seekIndex?.points || [];
+  const clampedMs = Math.max(0, targetMs);
+  const targetSample = Math.round((clampedMs / 1000) * sampleRate);
+  if (pts.length === 0) {
+    return { startBucketIdx: 0, anchorMs: 0, anchorSample: 0, targetSample, trimLeadSamples: 0 };
+  }
+
+  let lo = 0;
+  let hi = pts.length - 1;
+  let bucketIdx = 0;
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1;
+    if (pts[mid].timeMs <= clampedMs) {
+      bucketIdx = mid;
+      lo = mid + 1;
+    } else {
+      hi = mid - 1;
+    }
+  }
+
+  let startBucketIdx = bucketIdx;
+  const ptSample = Math.round((pts[bucketIdx].timeMs / 1000) * sampleRate);
+  if (bucketIdx > 0 && targetSample - ptSample < RFC7845_PREROLL_SAMPLES) {
+    startBucketIdx = bucketIdx - 1;
+  }
+
+  const startPt = pts[startBucketIdx];
+  const anchorMs = startPt ? startPt.timeMs : 0;
+  const anchorSample = Math.round((anchorMs / 1000) * sampleRate);
+  const trimLeadSamples = Math.max(0, targetSample - anchorSample);
+  return {
+    startBucketIdx,
+    anchorMs,
+    anchorSample,
+    targetSample,
+    trimLeadSamples,
+  };
+}
 
 export interface StreamCallbacks {
   onTimeUpdate: (timeMs: number, cue: TimestampCue | null) => void;
@@ -22,7 +76,10 @@ export class PrebakedStreamController {
   private worker: Worker | null = null;
   private audioCtx: AudioContext | null = null;
   private ringNode: AudioWorkletNode | null = null;
+  private masterGain: GainNode | null = null;
+  private soundTouchCtor: any = null;
   private soundTouchNode: any = null;
+  private soundTouchConnected = false;
   private msgId = 0;
   private pendingDecodeQueue = new Map<number, (data: any) => void>();
   private nextBucketIdx = 0;
@@ -32,6 +89,7 @@ export class PrebakedStreamController {
   private isPlaying = false;
   private isDisposed = false;
   private lastCueId: string | null = null;
+  private pendingTrimSamples = 0;
 
   constructor(baseUrl: string, part: AudioPartEntry, cache: TTSCache, callbacks: StreamCallbacks) {
     this.streamer = new RangeStreamer(baseUrl, part, cache);
@@ -47,6 +105,38 @@ export class PrebakedStreamController {
     this.seekIndex = seekIndex;
     this.timestamps = timestamps;
     return timestamps;
+  }
+
+  private async rampGain(target: number, durationMs = DECLICK_RAMP_MS): Promise<void> {
+    if (!this.audioCtx || !this.masterGain) return;
+    const now = this.audioCtx.currentTime;
+    const tau = Math.max(0.001, durationMs / 1000 / 4.5);
+    this.masterGain.gain.cancelScheduledValues(now);
+    this.masterGain.gain.setTargetAtTime(target, now, tau);
+    if (target === 0) {
+      await new Promise((r) => setTimeout(r, durationMs));
+    }
+  }
+
+  private routeGraphForSpeed(): void {
+    if (!this.audioCtx || !this.ringNode || !this.masterGain) return;
+    const needsPitchStretch = Math.abs(this.speed - 1.0) > 1e-3 && this.soundTouchCtor !== null;
+
+    this.ringNode.disconnect();
+    this.soundTouchNode?.disconnect();
+    this.soundTouchConnected = false;
+
+    if (needsPitchStretch) {
+      this.soundTouchNode = new this.soundTouchCtor({ context: this.audioCtx, outputChannelCount: 1 });
+      this.soundTouchNode.playbackRate.value = this.speed;
+      this.soundTouchNode.pitch.value = 1.0;
+      this.ringNode.connect(this.soundTouchNode);
+      this.soundTouchNode.connect(this.masterGain);
+      this.soundTouchConnected = true;
+    } else {
+      this.soundTouchNode = null;
+      this.ringNode.connect(this.masterGain);
+    }
   }
 
   async play(startMs = 0, speed = 1.0): Promise<void> {
@@ -72,6 +162,7 @@ export class PrebakedStreamController {
 
   async pause(): Promise<void> {
     this.isPlaying = false;
+    await this.rampGain(0.0, DECLICK_RAMP_MS);
     if (this.audioCtx && this.audioCtx.state === 'running') {
       await this.audioCtx.suspend();
     }
@@ -81,6 +172,7 @@ export class PrebakedStreamController {
     if (!this.audioCtx) return;
     this.isPlaying = true;
     await this.audioCtx.resume();
+    await this.rampGain(1.0, DECLICK_RAMP_MS);
   }
 
   async seek(timeMs: number): Promise<void> {
@@ -94,9 +186,17 @@ export class PrebakedStreamController {
   }
 
   setSpeed(newSpeed: number): void {
-    this.speed = Math.min(2.0, Math.max(0.75, newSpeed));
+    const prevWasUnit = Math.abs(this.speed - 1.0) <= 1e-3;
+    this.speed = Math.min(2.0, Math.max(0.5, newSpeed));
+    const nextIsUnit = Math.abs(this.speed - 1.0) <= 1e-3;
     this.ringNode?.port.postMessage({ type: 'speed', value: this.speed });
-    if (this.soundTouchNode) {
+
+    if (prevWasUnit !== nextIsUnit) {
+      void this.rampGain(0.0, 8).then(() => {
+        this.routeGraphForSpeed();
+        void this.rampGain(1.0, DECLICK_RAMP_MS);
+      });
+    } else if (this.soundTouchConnected && this.soundTouchNode) {
       this.soundTouchNode.playbackRate.value = this.speed;
       this.soundTouchNode.pitch.value = 1.0;
     }
@@ -113,6 +213,7 @@ export class PrebakedStreamController {
     }
     this.ringNode?.disconnect();
     this.soundTouchNode?.disconnect();
+    this.masterGain?.disconnect();
     if (this.audioCtx) {
       this.audioCtx.close().catch(() => {});
       this.audioCtx = null;
@@ -124,6 +225,10 @@ export class PrebakedStreamController {
     if (this.audioCtx && this.ringNode) return;
 
     this.audioCtx = new AudioContext({ sampleRate: 48000 });
+    this.masterGain = this.audioCtx.createGain();
+    this.masterGain.gain.value = 0.0;
+    this.masterGain.connect(this.audioCtx.destination);
+
     const ringMod = await import('./ring-buffer-processor.js?url');
     await this.audioCtx.audioWorklet.addModule(ringMod.default);
 
@@ -140,28 +245,26 @@ export class PrebakedStreamController {
         this.currentMs = Math.round((Number(m.sourceSample || 0) * 1000) / 48000);
         this.emitCueIfChanged(this.currentMs);
         void this.maybePrefetchNext();
+      } else if (m.type === 'underrun') {
+        void this.rampGain(0.0, 10);
       } else if (m.type === 'ended') {
         this.isPlaying = false;
         this.callbacks.onEnded();
       }
     };
 
-    // Connect downstream SoundTouch AudioWorklet for pitch-preserving speed scaling
+    // Load SoundTouch Worklet processor once, bypassing at 1.0x
     try {
       const [{ SoundTouchNode }, procMod] = await Promise.all([
         import('@soundtouchjs/audio-worklet'),
         import('@soundtouchjs/audio-worklet/processor?url'),
       ]);
       await SoundTouchNode.register(this.audioCtx, procMod.default);
-      this.soundTouchNode = new SoundTouchNode({ context: this.audioCtx, outputChannelCount: 1 });
-      this.soundTouchNode.playbackRate.value = this.speed;
-      this.soundTouchNode.pitch.value = 1.0;
-      this.ringNode.connect(this.soundTouchNode);
-      this.soundTouchNode.connect(this.audioCtx.destination);
+      this.soundTouchCtor = SoundTouchNode;
     } catch {
-      // Safe fallback to direct ringNode -> destination if SoundTouch registration fails
-      this.ringNode.connect(this.audioCtx.destination);
+      this.soundTouchCtor = null;
     }
+    this.routeGraphForSpeed();
 
     if (!this.worker) {
       this.worker = new Worker(new URL('./opus-worker.ts', import.meta.url), { type: 'module' });
@@ -193,25 +296,33 @@ export class PrebakedStreamController {
 
   private async seekAndStream(targetMs: number): Promise<void> {
     if (!this.seekIndex || !this.ringNode) return;
+    await this.rampGain(0.0, DECLICK_RAMP_MS);
     this.streamer.abortPending();
-    const bucketIdx = this.streamer.findBucketIndex(targetMs);
-    const pt = this.seekIndex.points[bucketIdx];
-    const anchorMs = pt ? pt.timeMs : 0;
-    const anchorSample = Math.round((anchorMs / 1000) * 48000);
 
-    this.ringNode.port.postMessage({ type: 'clear', anchorSample });
+    const plan = computeSeekPlan(this.seekIndex, targetMs, 48000);
+    // Re-initialize SoundTouchNode when speed != 1.0 so stale time-stretch overlap buffers drop cleanly
+    this.routeGraphForSpeed();
+    this.ringNode.port.postMessage({ type: 'clear', anchorSample: plan.targetSample });
+    this.pendingTrimSamples = plan.trimLeadSamples;
     this.queuedSamples = 0;
-    this.currentMs = anchorMs;
-    this.emitCueIfChanged(anchorMs);
+    this.currentMs = Math.round((plan.targetSample * 1000) / 48000);
+    this.emitCueIfChanged(this.currentMs);
 
     const header = await this.streamer.ensureHeader();
     await this.sendWorker({ type: 'reset', headerBytes: header.slice().buffer });
-    this.nextBucketIdx = bucketIdx;
+    this.nextBucketIdx = plan.startBucketIdx;
 
-    // Fetch & decode initial bucket + 1 lookahead bucket before reporting ready
+    // Decode pre-roll + exact target frame + lookahead bucket before un-muting GainNode
     await this.pullAndPushBucket();
-    if (this.queuedSamples < 48000 * 12) {
+    const minLeadTarget = 48000 * (this.seekIndex.chunkSeconds || 12);
+    let safety = 0;
+    while ((this.pendingTrimSamples > 0 || this.queuedSamples < minLeadTarget) && safety < 4) {
+      if (this.nextBucketIdx >= this.seekIndex.points.length) break;
       await this.pullAndPushBucket();
+      safety++;
+    }
+    if (this.isPlaying) {
+      await this.rampGain(1.0, DECLICK_RAMP_MS);
     }
   }
 
@@ -219,9 +330,9 @@ export class PrebakedStreamController {
 
   private async maybePrefetchNext(): Promise<void> {
     if (this.isDisposed || !this.isPlaying || this.prefetchInFlight) return;
+    const minBufferSec = Math.max(4.0, (this.seekIndex?.chunkSeconds || 12.0) * 0.85);
     const bufferedSeconds = this.queuedSamples / 48000;
-    // Keep >= 10s of decoded audio ahead in RingBuffer
-    if (bufferedSeconds < 10.0) {
+    if (bufferedSeconds < minBufferSec) {
       this.prefetchInFlight = true;
       try {
         await this.pullAndPushBucket();
@@ -236,7 +347,7 @@ export class PrebakedStreamController {
     if (this.nextBucketIdx >= this.seekIndex.points.length) {
       const flushed = await this.sendWorker({ type: 'flush' });
       if (flushed?.pcm && flushed.pcm.byteLength > 0) {
-        this.ringNode.port.postMessage({ type: 'push', pcm: flushed.pcm }, [flushed.pcm]);
+        this.pushPcmWithTrim(new Float32Array(flushed.pcm));
       }
       this.ringNode.port.postMessage({ type: 'eof' });
       return;
@@ -247,8 +358,28 @@ export class PrebakedStreamController {
     if (!bucket || this.isDisposed) return;
     const res = await this.sendWorker({ type: 'decode', chunkBytes: bucket.bytes.slice().buffer });
     if (res?.pcm && res.pcm.byteLength > 0 && this.ringNode && !this.isDisposed) {
-      this.queuedSamples += Number(res.samplesDecoded || 0);
-      this.ringNode.port.postMessage({ type: 'push', pcm: res.pcm }, [res.pcm]);
+      this.pushPcmWithTrim(new Float32Array(res.pcm));
+    }
+  }
+
+  private pushPcmWithTrim(pcm: Float32Array): void {
+    if (!this.ringNode || pcm.length === 0) return;
+    let slice = pcm;
+    if (this.pendingTrimSamples > 0) {
+      if (this.pendingTrimSamples >= pcm.length) {
+        this.pendingTrimSamples -= pcm.length;
+        return;
+      }
+      slice = pcm.subarray(this.pendingTrimSamples);
+      this.pendingTrimSamples = 0;
+    }
+    if (slice.length > 0) {
+      const copy = new Float32Array(slice);
+      this.queuedSamples += copy.length;
+      this.ringNode.port.postMessage({ type: 'push', pcm: copy.buffer }, [copy.buffer]);
+      if (this.isPlaying && this.masterGain && this.masterGain.gain.value < 0.05) {
+        void this.rampGain(1.0, DECLICK_RAMP_MS);
+      }
     }
   }
 

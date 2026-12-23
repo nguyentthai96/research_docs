@@ -6,16 +6,64 @@ from dataclasses import asdict, dataclass, field
 from typing import Any, Literal, Optional
 
 SpeakerRole = Literal["male_host", "female_narrator", "en_coach"]
-BlockRole = Literal["heading", "callout_warning", "callout_tip", "summary", "body", "table"]
-CueType = Literal["intro_dialogue", "heading", "callout", "toc", "body", "vocab_glossary"]
+RichCueType = Literal[
+    "table",
+    "chart",
+    "diagram",
+    "code_summary",
+    "script_narrative",
+    "script_cli",
+    "ascii_diagram",
+    "image",
+    "math",
+]
+RichAction = Literal[
+    "SKIP_OR_COLLAPSE",
+    "READ_VERBATIM_CLEAN",
+    "VERBALIZE_STRUCTURED",
+    "SUMMARIZE_GIST",
+    "CONTEXTUAL_NARRATE",
+]
+RichDepthMode = Literal["balanced", "exhaustive"]
+BlockRole = Literal[
+    "heading",
+    "callout_warning",
+    "callout_tip",
+    "summary",
+    "body",
+    "table",
+    "rich_verbatim",
+    "rich_structured",
+    "rich_summary",
+    "rich_narrative",
+    "math",
+    "image",
+]
+CueType = Literal[
+    "intro_dialogue",
+    "heading",
+    "callout",
+    "toc",
+    "body",
+    "vocab_glossary",
+    "table",
+    "chart",
+    "diagram",
+    "code_summary",
+    "script_narrative",
+    "script_cli",
+    "ascii_diagram",
+    "image",
+    "math",
+]
 
 
 @dataclass
 class ArticleBlock:
-    """Single readable prose block extracted from Markdown AST."""
+    """Single readable prose or rich block extracted from Markdown AST."""
 
     block_id: str
-    block_type: str  # h1, h2, h3, h4, p, callout, table
+    block_type: str  # h1..h6, p, callout, table, fence, code_block, html_block, math_block, image_group, custom_block_title
     role: BlockRole
     speaker: SpeakerRole
     raw_text: str
@@ -25,6 +73,14 @@ class ArticleBlock:
     estimated_words: int = 0
     is_toc: bool = False
     toc_depth: Optional[int] = None
+    is_rich: bool = False
+    rich_category: Optional[str] = None
+    raw_text_for_tts: Optional[str] = None
+    raw_source: Optional[str] = None
+    repaired_table_markdown: Optional[str] = None
+    preceding_heading: Optional[str] = None
+    surrounding_context: Optional[str] = None
+    mid_sentence_continuation: bool = False
 
 
 ContentBlock = ArticleBlock
@@ -112,6 +168,34 @@ class PartPlan:
 
 
 @dataclass
+class RichCueMeta:
+    """Optional Schema v2.1 rich narration metadata for non-prose cues."""
+
+    category: str
+    action: RichAction
+    complexity_tier: int = 1
+    complexity_score: int = 0
+    title_or_label: str = ""
+    sub_cue_index: int = 0
+    sub_cue_total: int = 1
+    source_method: str = "deterministic"
+    fallback_used: bool = False
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "category": self.category,
+            "action": self.action,
+            "complexityTier": self.complexity_tier,
+            "complexityScore": self.complexity_score,
+            "titleOrLabel": self.title_or_label,
+            "subCueIndex": self.sub_cue_index,
+            "subCueTotal": self.sub_cue_total,
+            "sourceMethod": self.source_method,
+            "fallbackUsed": self.fallback_used,
+        }
+
+
+@dataclass
 class UtteranceSpec:
     """Normalized synthesis unit ready for VieNeu-TTS-v3-Turbo."""
 
@@ -122,9 +206,12 @@ class UtteranceSpec:
     voice_name: str
     raw_text: str
     tts_text: str
-    preprocessed_by: str  # llm | nlp_fallback | glossary_rule
+    preprocessed_by: str  # llm | nlp_fallback | glossary_rule | deterministic | verbatim_clean
     toc_depth: Optional[int] = None
     vocab_entry: Optional[VocabEntry] = None
+    rich_meta: Optional[RichCueMeta] = None
+    is_section_transition: bool = False
+    is_sub_cue_continuation: bool = False
 
 
 @dataclass
@@ -161,6 +248,9 @@ class TimestampCue:
     text_preview: str
     words: list[AlignedWord] = field(default_factory=list)
     vocab: Optional[VocabCueMeta] = None
+    sub_cue_index: Optional[int] = None
+    sub_cue_total: Optional[int] = None
+    rich_meta: Optional[RichCueMeta] = None
 
     def to_dict(self) -> dict[str, Any]:
         payload: dict[str, Any] = {
@@ -177,6 +267,12 @@ class TimestampCue:
             payload["words"] = [w.to_dict() for w in self.words]
         if self.vocab is not None:
             payload["vocab"] = self.vocab.to_dict()
+        if self.sub_cue_index is not None:
+            payload["subCueIndex"] = self.sub_cue_index
+        if self.sub_cue_total is not None:
+            payload["subCueTotal"] = self.sub_cue_total
+        if self.rich_meta is not None:
+            payload["richMeta"] = self.rich_meta.to_dict()
         return payload
 
 
@@ -245,7 +341,7 @@ class ArticleManifestEntry:
     total_duration_ms: int
     parts: list[AudioPartMeta] = field(default_factory=list)
     preprocessed_by: str = "nlp_fallback"
-    preprocessing_version: str = "v2.2"
+    preprocessing_version: str = "v2.3"
     vocab_term_count: int = 0
 
     def to_dict(self) -> dict[str, Any]:

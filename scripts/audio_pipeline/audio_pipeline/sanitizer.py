@@ -7,10 +7,38 @@ import unicodedata
 
 from .glossary import GlossaryBundle
 
-# Unicode pictographs, emojis, dingbats, arrows, variation selectors, and box-drawing glyphs
+# Unicode pictographs, emojis, dingbats, arrows, variation selectors, and box-drawing glyphs (\u2500-\u259F)
 RE_DECORATIVE_SYMBOLS = re.compile(
-    r"[\U0001F000-\U0001FAFF\u2600-\u27BF\u2300-\u23FF\u2B00-\u2BFF\uFE00-\uFE0F\u200D⭐✅⚠️❌🥇🥈🥉🔲►▶▸•]+"
+    r"[\U0001F000-\U0001FAFF\u2500-\u259F\u2600-\u27BF\u2300-\u23FF\u2B00-\u2BFF\uFE00-\uFE0F\u200D⭐✅⚠️❌🥇🥈🥉🔲►▶▸•]+"
 )
+
+# >=3-char Class-A acronyms verified safe for runtime unspacing before VieNeu-TTS (preserves v2.0 cache)
+CLASS_A_UNSPACE_SAFE = frozenset({
+    "API", "TTS", "STT", "SDK", "CPU", "GPU", "LLM", "SQL", "HTTP", "HTTPS",
+    "SSML", "ACL", "CAM", "WSOLA", "NAR", "TPS", "QPS", "RPS", "JSON", "YAML",
+    "CUDA", "GRPC", "RAG", "KAG", "SDP", "TCP", "UDP", "RTP", "MCP", "EOF",
+    "PDF", "CSV", "XML", "RPC", "OOM", "AUC", "ROC", "GNN", "MLP", "CNN",
+    "RNN", "GAN", "VAE", "PCA", "KNN", "SVM", "BFS", "DFS", "LRU", "FIFO",
+    "LIFO", "SIMD",
+})
+_RE_SPACED_LETTERS = re.compile(r"\b([A-Z](?:\s+[A-Z]){2,})\b")
+
+
+def unspace_class_a_acronyms(text: str) -> str:
+    """Merge >=3-char Class-A spaced acronyms inside <en> at synthesis runtime without mutating cache."""
+    if not text:
+        return text
+
+    def _replace_en(m: re.Match[str]) -> str:
+        inner = m.group(1)
+
+        def _merge(sm: re.Match[str]) -> str:
+            joined = sm.group(0).replace(" ", "")
+            return joined if joined in CLASS_A_UNSPACE_SAFE else sm.group(0)
+
+        return f"<en>{_RE_SPACED_LETTERS.sub(_merge, inner)}</en>"
+
+    return re.sub(r"<en>(.*?)</en>", _replace_en, text, flags=re.IGNORECASE | re.DOTALL)
 
 # Edge-TTS Vietnamese phonetic approximations that degrade VieNeu-TTS when leaked by LLM or old caches
 EDGE_HACK_REPLACEMENTS: list[tuple[re.Pattern[str], str]] = [

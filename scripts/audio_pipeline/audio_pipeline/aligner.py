@@ -19,7 +19,7 @@ MAX_ALIGN_CHUNK_S = 24.0
 def strip_markup_words(text: str) -> list[str]:
     """Extract readable bilingual display words without <en> markup tags."""
     cleaned = re.sub(r"</?en>", " ", text, flags=re.IGNORECASE)
-    cleaned = re.sub(r"\[!?(?:NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]", " ", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"\[!?(?:NOTE|TIP|IMPORTANT|WARNING|CAUTION|DANGER|INFO|DETAILS)\]", " ", cleaned, flags=re.IGNORECASE)
     tokens: list[str] = []
     # Split compound hyphenated/slashed phrases (e.g. Vietnamese-Specific) so MMS_FA scores each word cleanly
     for raw in re.split(r"[\s/—–\-]+", cleaned):

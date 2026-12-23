@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import gc
 import json
 import re
 import subprocess
@@ -12,11 +13,23 @@ from typing import TYPE_CHECKING, Any, Optional
 
 import numpy as np
 import soundfile as sf
+from scipy.signal import sosfilt
 
 if TYPE_CHECKING:
     from .models import VocabCueMeta
 
 SAMPLE_RATE = 48_000
+MAX_PART_DURATION_MS = 1_800_000
+ROOM_TONE_AMPLITUDE = 10.0 ** (-62.0 / 20.0)
+
+# ITU-R BS.1770-4 K-weighting cascaded biquad filters for 48,000 Hz mono PCM
+_BS1770_SOS_48K = np.array(
+    [
+        [1.53512485958697, -2.69169618940638, 1.19839281085285, 1.0, -1.69065929318241, 0.73248077421585],
+        [1.0, -2.0, 1.0, 1.0, -1.99004745483398, 0.99007225036621],
+    ],
+    dtype=np.float64,
+)
 
 
 @dataclass
@@ -36,8 +49,8 @@ class StitchedSegment:
     vocab_meta: Optional[VocabCueMeta] = None
 
 
-def fade_edges(wav: np.ndarray, sr: int = SAMPLE_RATE, ms: float = 5.0) -> np.ndarray:
-    """Apply micro linear fade-in/out to eliminate DC clicks at clip boundaries."""
+def fade_edges(wav: np.ndarray, sr: int = SAMPLE_RATE, ms: float = 15.0) -> np.ndarray:
+    """Apply smooth raised-cosine edge fades to eliminate boundary clicks."""
     wav = np.asarray(wav, dtype=np.float32).flatten()
     if wav.size <= 4 or ms <= 0.0:
         return wav
@@ -45,10 +58,94 @@ def fade_edges(wav: np.ndarray, sr: int = SAMPLE_RATE, ms: float = 5.0) -> np.nd
     if n <= 1:
         return wav
     out = wav.copy()
-    ramp = np.linspace(0.0, 1.0, n, dtype=np.float32)
+    t = np.linspace(0.0, np.pi, n, dtype=np.float32)
+    ramp = 0.5 * (1.0 - np.cos(t))
     out[:n] *= ramp
     out[-n:] *= ramp[::-1]
     return out
+
+
+def make_room_tone(samples: int, seed: int = 42, amplitude: float = ROOM_TONE_AMPLITUDE) -> np.ndarray:
+    """Generate deterministic -62 dBFS subtle room-tone buffer avoiding abrupt digital silence dropouts."""
+    if samples <= 0:
+        return np.zeros(0, dtype=np.float32)
+    rng = np.random.default_rng(seed)
+    noise = rng.standard_normal(samples).astype(np.float32)
+    # Soft 1-pole low-pass tint for warm room ambience without hiss
+    for i in range(1, min(samples, 4)):
+        noise[i] = 0.5 * noise[i] + 0.5 * noise[i - 1]
+    # Fast vectorized IIR-like smoothing using simple box filter
+    if samples >= 8:
+        kernel = np.ones(5, dtype=np.float32) / 5.0
+        noise = np.convolve(noise, kernel, mode="same").astype(np.float32)
+    peak = float(np.max(np.abs(noise))) or 1.0
+    return fade_edges((noise / peak * amplitude).astype(np.float32), ms=4.0)
+
+
+def measure_bs1770_lufs(wav: np.ndarray, sr: int = SAMPLE_RATE) -> float:
+    """Measure integrated ITU-R BS.1770-4 K-weighted loudness cleanly in RAM."""
+    arr = np.asarray(wav, dtype=np.float64).flatten()
+    if arr.size < 64 or float(np.max(np.abs(arr))) < 1e-7:
+        return -70.0
+    filtered = sosfilt(_BS1770_SOS_48K, arr)
+    block = int(0.40 * sr)
+    step = int(0.10 * sr)
+    if filtered.size <= block:
+        ms = float(np.mean(filtered**2))
+        return float(-0.691 + 10.0 * np.log10(max(1e-12, ms)))
+    powers = [
+        float(np.mean(filtered[i : i + block] ** 2))
+        for i in range(0, filtered.size - block + 1, step)
+    ]
+    lufs_blocks = [float(-0.691 + 10.0 * np.log10(max(1e-12, p))) for p in powers]
+    above_abs = [p for p, lu in zip(powers, lufs_blocks) if lu > -70.0]
+    if not above_abs:
+        return -70.0
+    gamma_a = float(-0.691 + 10.0 * np.log10(max(1e-12, float(np.mean(above_abs)))))
+    above_rel = [p for p, lu in zip(powers, lufs_blocks) if lu > gamma_a - 10.0]
+    gated = above_rel if above_rel else above_abs
+    return float(-0.691 + 10.0 * np.log10(max(1e-12, float(np.mean(gated)))))
+
+
+def match_lufs_bs1770_in_ram(chunks: list[np.ndarray], target_lufs: float = -16.0, sr: int = SAMPLE_RATE) -> list[np.ndarray]:
+    """Equalize chunk loudness uniformly in RAM using BS.1770 K-weighting (0 extra subprocesses)."""
+    ceil_amp = 10.0 ** (-1.5 / 20.0)
+    matched: list[np.ndarray] = []
+    for chunk in chunks:
+        arr = np.asarray(chunk, dtype=np.float32).flatten()
+        if arr.size == 0 or float(np.max(np.abs(arr))) < 1e-6:
+            matched.append(arr)
+            continue
+        cur_lufs = measure_bs1770_lufs(arr, sr=sr)
+        gain_db = np.clip(target_lufs - cur_lufs, -18.0, 22.0)
+        gain = float(10.0 ** (gain_db / 20.0))
+        scaled = (arr * gain).astype(np.float32)
+        pk = float(np.max(np.abs(scaled)))
+        if pk > ceil_amp:
+            scaled = (scaled * (ceil_amp / pk)).astype(np.float32)
+        matched.append(scaled)
+    return matched
+
+
+def stitch_clause_wavs(
+    chunks: list[np.ndarray],
+    pause_ms: float = 150.0,
+    fade_ms: float = 15.0,
+    sr: int = SAMPLE_RATE,
+) -> np.ndarray:
+    """Concatenate balanced clause buffers with raised-cosine fades and -62 dBFS room-tone pauses."""
+    valid = [fade_edges(c, sr=sr, ms=fade_ms) for c in chunks if c.size > 0]
+    if not valid:
+        return np.zeros(0, dtype=np.float32)
+    if len(valid) == 1:
+        return valid[0]
+    gap_n = int(round(pause_ms * sr / 1000.0))
+    pieces: list[np.ndarray] = []
+    for idx_c, chunk in enumerate(valid):
+        if idx_c > 0 and gap_n > 0:
+            pieces.append(make_room_tone(gap_n, seed=100 + idx_c))
+        pieces.append(chunk)
+    return np.concatenate(pieces).astype(np.float32)
 
 
 def _active_rms(wav: np.ndarray, sr: int, thresh: float = 0.008) -> float:
@@ -66,7 +163,13 @@ def _active_rms(wav: np.ndarray, sr: int, thresh: float = 0.008) -> float:
     return float(np.sqrt(np.mean(wav**2)))
 
 
-def normalize_utterance_two_pass(wav: np.ndarray, sr: int = SAMPLE_RATE, target_lufs: float = -16.0) -> np.ndarray:
+def normalize_utterance_two_pass(
+    wav: np.ndarray,
+    sr: int = SAMPLE_RATE,
+    target_lufs: float = -16.0,
+    lra: float = 6.5,
+    fade_ms: float = 15.0,
+) -> np.ndarray:
     """Normalize mono utterance to target LUFS (TP=-1.5 dBFS) via pre-conditioned two-pass ffmpeg loudnorm."""
     wav = np.asarray(wav, dtype=np.float32).flatten()
     if wav.size == 0 or float(np.max(np.abs(wav))) < 1e-6:
@@ -97,7 +200,7 @@ def normalize_utterance_two_pass(wav: np.ndarray, sr: int = SAMPLE_RATE, target_
         p1 = subprocess.run(
             [
                 "ffmpeg", "-y", "-hide_banner", "-i", str(in_wav),
-                "-af", f"{pre_af},loudnorm=I={target_lufs}:TP=-1.5:LRA=11:print_format=json",
+                "-af", f"{pre_af},loudnorm=I={target_lufs}:TP=-1.5:LRA={lra}:print_format=json",
                 "-f", "null", "-",
             ],
             capture_output=True,
@@ -112,12 +215,12 @@ def normalize_utterance_two_pass(wav: np.ndarray, sr: int = SAMPLE_RATE, target_
             in_thresh = stats.get("input_thresh", "-34.0")
             offset = stats.get("target_offset", "0.0")
             af_pass2 = (
-                f"{pre_af},loudnorm=I={target_lufs}:TP=-1.5:LRA=11:linear=true:"
+                f"{pre_af},loudnorm=I={target_lufs}:TP=-1.5:LRA={lra}:linear=true:"
                 f"measured_I={in_i}:measured_TP={in_tp}:measured_LRA={in_lra}:"
                 f"measured_thresh={in_thresh}:offset={offset}"
             )
         else:
-            af_pass2 = f"{pre_af},loudnorm=I={target_lufs}:TP=-1.5:LRA=11"
+            af_pass2 = f"{pre_af},loudnorm=I={target_lufs}:TP=-1.5:LRA={lra}"
 
         p2 = subprocess.run(
             [
@@ -138,13 +241,13 @@ def normalize_utterance_two_pass(wav: np.ndarray, sr: int = SAMPLE_RATE, target_
             elif short_pad and out_arr.size > orig_len:
                 trim_left = (out_arr.size - orig_len) // 2
                 out_arr = out_arr[trim_left : trim_left + orig_len]
-            return fade_edges(out_arr, sr=sr, ms=5.0)
+            return fade_edges(out_arr, sr=sr, ms=fade_ms)
 
     # Fallback safe peak clamp (-1.5 dBFS) if ffmpeg loudnorm errored unexpectedly
     peak = float(np.max(np.abs(wav)))
     ceil_amp = 10.0 ** (-1.5 / 20.0)
     clamped = np.clip(wav * min(1.5, ceil_amp / peak), -ceil_amp, ceil_amp).astype(np.float32)
-    return fade_edges(clamped, sr=sr, ms=5.0)
+    return fade_edges(clamped, sr=sr, ms=fade_ms)
 
 
 def trim_utterance_silence(
@@ -199,14 +302,20 @@ def tempo_scale_wav(wav: np.ndarray, sr: int = SAMPLE_RATE, rate: float = 1.20) 
     return wav
 
 
+_RICH_CUE_TYPES = frozenset({
+    "table", "chart", "diagram", "code_summary", "script_narrative", "script_cli", "ascii_diagram", "image", "math",
+})
+
+
 def pause_ms_between(
     prev_type: str | None,
     prev_speaker: str | None,
     next_type: str,
     next_speaker: str,
     next_toc_depth: int | None = None,
+    is_sub_cue_continuation: bool = False,
 ) -> int:
-    """Compute structural pause duration matching natural podcast / section / TOC / vocab pacing."""
+    """Compute structural pause duration matching S1+ cohesive continuity, TOC, and Track B rules."""
     if prev_speaker is None:
         return 0
     if prev_type != "vocab_glossary" and next_type == "vocab_glossary":
@@ -227,10 +336,14 @@ def pause_ms_between(
         return 85 if next_toc_depth == 1 else 210
     if prev_type == "toc" and next_type != "toc":
         return 650
+    if is_sub_cue_continuation:
+        return 300 if next_type == "script_narrative" else 580
     if prev_speaker != next_speaker:
-        return 650
+        return 750 if (next_speaker == "male_host" and next_type in _RICH_CUE_TYPES) else 650
     if next_type == "heading":
         return 750
+    if next_type in _RICH_CUE_TYPES or prev_type in _RICH_CUE_TYPES:
+        return 550
     return 450
 
 
@@ -241,9 +354,9 @@ def stitch_vocab_item(
     sr: int = SAMPLE_RATE,
 ) -> tuple[np.ndarray, int, int, int, int]:
     """Normalize, trim, and stitch Track B shadowing cycle `[EN 1.00x -> 400ms -> EN 0.95x -> 1050ms -> VI]`."""
-    n_en1 = normalize_utterance_two_pass(trim_utterance_silence(wav_en_1, sr=sr, pad_ms=25.0), sr=sr)
-    n_en2 = normalize_utterance_two_pass(trim_utterance_silence(wav_en_2, sr=sr, pad_ms=25.0), sr=sr)
-    n_vi = normalize_utterance_two_pass(trim_utterance_silence(wav_vi, sr=sr, pad_ms=25.0), sr=sr)
+    n_en1 = normalize_utterance_two_pass(trim_utterance_silence(wav_en_1, sr=sr, pad_ms=25.0), sr=sr, lra=11.0, fade_ms=5.0)
+    n_en2 = normalize_utterance_two_pass(trim_utterance_silence(wav_en_2, sr=sr, pad_ms=25.0), sr=sr, lra=11.0, fade_ms=5.0)
+    n_vi = normalize_utterance_two_pass(trim_utterance_silence(wav_vi, sr=sr, pad_ms=25.0), sr=sr, lra=11.0, fade_ms=5.0)
 
     gap_12_samples = int(round(0.400 * sr))
     gap_2v_samples = int(round(1.050 * sr))
@@ -315,8 +428,10 @@ def stitch_part_audio(
     toc_depths: dict[str, int] | None = None,
     toc_rate: float = 1.20,
     vocab_subclips: dict[str, tuple[Any, np.ndarray, np.ndarray, np.ndarray]] | None = None,
+    sub_cue_continuations: set[str] | None = None,
+    skip_alignment_types: set[str] | None = None,
 ) -> tuple[list[StitchedSegment], int]:
-    """Normalize, apply TOC smart-speed or Track B vocab shadowing stitch, and write 48kHz WAV."""
+    """Normalize (once per cue), add -62 dBFS room-tone pauses, assert <= 30m cap, and write 48kHz WAV."""
     chunks: list[np.ndarray] = []
     segments: list[StitchedSegment] = []
     cursor_samples = 0
@@ -324,18 +439,21 @@ def stitch_part_audio(
     prev_speaker: str | None = None
     toc_depth_map = toc_depths or {}
     vocab_map = vocab_subclips or {}
+    cont_set = sub_cue_continuations or set()
+    no_align_set = skip_alignment_types if skip_alignment_types is not None else (_RICH_CUE_TYPES | {"intro_dialogue", "vocab_glossary"})
 
-    for cue_id, block_id, cue_type, speaker, voice_name, raw_text, tts_text, raw_wav in utterances:
+    for u_idx, (cue_id, block_id, cue_type, speaker, voice_name, raw_text, tts_text, raw_wav) in enumerate(utterances):
         gap_ms = pause_ms_between(
             prev_type,
             prev_speaker,
             cue_type,
             speaker,
             next_toc_depth=toc_depth_map.get(cue_id),
+            is_sub_cue_continuation=(cue_id in cont_set),
         )
         if gap_ms > 0:
             gap_samples = int(sr * gap_ms / 1000.0)
-            chunks.append(np.zeros(gap_samples, dtype=np.float32))
+            chunks.append(make_room_tone(gap_samples, seed=1000 + u_idx))
             cursor_samples += gap_samples
 
         start_ms = int(round(cursor_samples * 1000.0 / sr))
@@ -358,8 +476,8 @@ def stitch_part_audio(
                 r_vi_start,
             )
         else:
-            trimmed = trim_utterance_silence(raw_wav, sr=sr, pad_ms=25.0) if cue_type in {"toc", "intro_dialogue", "vocab_glossary"} else raw_wav
-            norm_wav = normalize_utterance_two_pass(trimmed, sr=sr)
+            trimmed = trim_utterance_silence(raw_wav, sr=sr, pad_ms=25.0)
+            norm_wav = normalize_utterance_two_pass(trimmed, sr=sr, lra=6.5, fade_ms=15.0)
             if cue_type == "toc":
                 norm_wav = tempo_scale_wav(norm_wav, sr=sr, rate=toc_rate)
 
@@ -368,6 +486,7 @@ def stitch_part_audio(
         end_ms = int(round(cursor_samples * 1000.0 / sr))
 
         preview = raw_text[:120] + ("..." if len(raw_text) > 120 else "")
+        stored_pcm = np.empty(0, dtype=np.float32) if cue_type in no_align_set else norm_wav
         segments.append(
             StitchedSegment(
                 cue_id=cue_id,
@@ -379,7 +498,7 @@ def stitch_part_audio(
                 end_ms=end_ms,
                 spoken_text=tts_text,
                 text_preview=preview,
-                raw_audio_48k=norm_wav,
+                raw_audio_48k=stored_pcm,
                 vocab_meta=vocab_meta,
             )
         )
@@ -387,7 +506,12 @@ def stitch_part_audio(
         prev_speaker = speaker
 
     full_wav = np.concatenate(chunks) if chunks else np.zeros(0, dtype=np.float32)
+    chunks.clear()
     out_wav_path.parent.mkdir(parents=True, exist_ok=True)
     sf.write(str(out_wav_path), full_wav, sr, subtype="PCM_16")
     total_ms = int(round(len(full_wav) * 1000.0 / sr))
+    del full_wav
+    gc.collect()
+    if total_ms > MAX_PART_DURATION_MS:
+        raise RuntimeError(f"Part WAV exceeded 30-minute hard ceiling ({total_ms} ms > {MAX_PART_DURATION_MS} ms)")
     return segments, total_ms
