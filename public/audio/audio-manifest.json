@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.1",
-  "generatedAt": "2026-12-22T08:21:10+00:00",
+  "generatedAt": "2026-12-23T05:06:19+00:00",
   "baseUrl": "/research_docs/audio",
   "defaults": {
     "codec": "opus",
@@ -119,25 +119,43 @@
       "title": "🔊 Research: Vietnamese Text-to-Speech cho VitePress Documentation",
       "contentHash": "sha256:d2af3593168313ba",
       "languageMix": "vi-en",
-      "preprocessedBy": "llm",
-      "preprocessingVersion": "v2.1",
-      "totalDurationMs": 799663,
-      "partCount": 1,
+      "preprocessedBy": "mixed",
+      "preprocessingVersion": "v2.3",
+      "totalDurationMs": 2212932,
+      "partCount": 2,
+      "vocabTermCount": 20,
       "parts": [
         {
           "partIndex": 0,
-          "title": "🔊 Research: Vietnamese Text-to-Speech cho VitePress Documentation",
+          "title": "Phần 1: 📑 Mục Lục",
           "h2Range": {
-            "startSlug": null,
-            "endSlug": "12-bai-hoc-kinh-nghiem-tu-production"
+            "startSlug": "muc-luc",
+            "endSlug": "5-kien-truc-de-xuat-phuong-an-toi-uu"
           },
           "hasIntroDialogue": true,
+          "hasVocabGlossary": false,
           "audioUrl": "guides/tts-research/vietnamese-tts-research/part-00.opus",
           "seekIndexUrl": "guides/tts-research/vietnamese-tts-research/part-00.seek.json",
           "timestampsUrl": "guides/tts-research/vietnamese-tts-research/part-00.timestamps.json",
-          "durationMs": 799663,
-          "bytes": 2345785,
-          "sha256": "sha256:c973ed52db31ec2fbdeaab54"
+          "durationMs": 1121852,
+          "bytes": 3520237,
+          "sha256": "sha256:5491623ae0336d4ca8cca5f2"
+        },
+        {
+          "partIndex": 1,
+          "title": "Phần 2: 6. 📋 Implementation Roadmap",
+          "h2Range": {
+            "startSlug": "6-implementation-roadmap",
+            "endSlug": "12-bai-hoc-kinh-nghiem-tu-production"
+          },
+          "hasIntroDialogue": false,
+          "hasVocabGlossary": true,
+          "audioUrl": "guides/tts-research/vietnamese-tts-research/part-01.opus",
+          "seekIndexUrl": "guides/tts-research/vietnamese-tts-research/part-01.seek.json",
+          "timestampsUrl": "guides/tts-research/vietnamese-tts-research/part-01.timestamps.json",
+          "durationMs": 1091080,
+          "bytes": 3371272,
+          "sha256": "sha256:ff0db7fac022b7021722f6cf"
         }
       ]
     },
